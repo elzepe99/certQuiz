@@ -121,19 +121,49 @@ function remapTimeOnQ(
   return out;
 }
 
-function remapQuestionOrder(
-  input: number[] | undefined,
+/**
+ * Carry the display order across a deck change, and say where each old display
+ * position landed.
+ *
+ * Two index spaces meet here and must not be confused: `indexMap` is in *deck*
+ * order (old deck position -> new deck position), while everything the learner
+ * did — answers, submissions, time, flags — is keyed by *display* position. So
+ * an old display slot `d` is followed through its deck question,
+ * `oldOrder[d]`, to that question's new deck position, and then to wherever it
+ * sits in the new display order.
+ *
+ * Surviving questions keep their relative display order; questions new to the
+ * deck are appended after them, so an import never reshuffles a set the
+ * learner is half-way through.
+ */
+function remapDisplayOrder(
+  storedOrder: number[] | undefined,
+  oldTotal: number,
   total: number,
   indexMap: Map<number, number>,
-): number[] {
-  if (!Array.isArray(input)) return buildQuestionOrder(total);
-  const mapped = input
-    .map((oldIdx) => indexMap.get(oldIdx))
-    .filter((idx): idx is number => idx !== undefined);
-  if (mapped.length !== total) return buildQuestionOrder(total);
-  const seen = new Set<number>(mapped);
-  if (seen.size !== total) return buildQuestionOrder(total);
-  return mapped;
+): { order: number[]; displayMap: Map<number, number> } {
+  const oldOrder =
+    Array.isArray(storedOrder) &&
+    storedOrder.length === oldTotal &&
+    new Set(storedOrder).size === oldTotal &&
+    storedOrder.every((i) => Number.isInteger(i) && i >= 0 && i < oldTotal)
+      ? storedOrder
+      : buildQuestionOrder(oldTotal);
+
+  const order: number[] = [];
+  const displayMap = new Map<number, number>();
+  const placed = new Set<number>();
+  oldOrder.forEach((oldDeckIdx, oldDisplay) => {
+    const nextDeckIdx = indexMap.get(oldDeckIdx);
+    if (nextDeckIdx === undefined || placed.has(nextDeckIdx)) return;
+    placed.add(nextDeckIdx);
+    displayMap.set(oldDisplay, order.length);
+    order.push(nextDeckIdx);
+  });
+  for (let i = 0; i < total; i++) {
+    if (!placed.has(i)) order.push(i);
+  }
+  return { order, displayMap };
 }
 
 /**
@@ -198,7 +228,10 @@ export function loadProgress(deckId: string, questions: Question[]): DeckProgres
     if (!storedSigs || storedSigs.length === 0) return base;
     const parsedSigs = normalizeStoredSignatures(storedSigs);
 
-    const sameSignatures = parsedSigs.every((sig, i) => sig === signatures[i]);
+    // Length first: a deck that only grew at the end matches every stored
+    // signature, and would otherwise take this branch and lose its order.
+    const sameSignatures =
+      parsedSigs.length === total && parsedSigs.every((sig, i) => sig === signatures[i]);
     if (sameSignatures) {
       return {
         ...base,
@@ -223,18 +256,25 @@ export function loadProgress(deckId: string, questions: Question[]): DeckProgres
     }
 
     const indexMap = buildIndexMap(parsedSigs, signatures);
-    const answers = remapIndexRecord(parsed.answers, indexMap);
-    const submitted = remapIndexRecord(parsed.submitted, indexMap);
-    const notes = remapIndexRecord(parsed.notes, indexMap);
-    const flagged = remapIndexArray(parsed.flagged, indexMap);
-    const skipped = remapIndexArray(parsed.skipped, indexMap);
-    const timeOnQ = remapTimeOnQ(parsed.timeOnQ, total, indexMap);
-    const questionOrder = remapQuestionOrder(parsed.questionOrder, total, indexMap);
+    const { order: questionOrder, displayMap } = remapDisplayOrder(
+      parsed.questionOrder,
+      parsedSigs.length,
+      total,
+      indexMap,
+    );
+    const answers = remapIndexRecord(parsed.answers, displayMap);
+    const submitted = remapIndexRecord(parsed.submitted, displayMap);
+    const notes = remapIndexRecord(parsed.notes, displayMap);
+    const flagged = remapIndexArray(parsed.flagged, displayMap);
+    const skipped = remapIndexArray(parsed.skipped, displayMap);
+    const timeOnQ = remapTimeOnQ(parsed.timeOnQ, total, displayMap);
+    const oldCurrent = Number(parsed.currentIdx) || 0;
+    const currentIdx = displayMap.get(oldCurrent) ?? Math.min(Math.max(oldCurrent, 0), Math.max(0, total - 1));
 
     return {
       ...base,
       ...parsed,
-      currentIdx: Math.min(Math.max(Number(parsed.currentIdx) || 0, 0), Math.max(0, total - 1)),
+      currentIdx,
       accumulatedSessionSeconds: typeof parsed.accumulatedSessionSeconds === 'number' ? parsed.accumulatedSessionSeconds : 0,
       answers,
       submitted,

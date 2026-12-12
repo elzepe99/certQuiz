@@ -587,7 +587,7 @@ html { scroll-behavior: smooth; }
       Built from the 135 questions in the practice deck, cross-checked against the official exam
       outline and the documentation those questions cite. <strong>This exam has not been rebuilt</strong>
       &mdash; it still aligns to Spring '23 &mdash; so several products the deck names are retired, and the
-      exam still tests them. That is &sect;11's subject. The rest of the guide is about shape: the deck
+      exam still tests them. That is <a class="xref" href="#stale">section&nbsp;11</a>'s subject. The rest of the guide is about shape: the deck
       spends <strong>twice the exam's weight on Master Data Management</strong> and never once names an MDM
       implementation style, while <strong>Salesforce Data Management, a quarter of the exam, gets a sixth of
       the practice</strong>.
@@ -694,18 +694,18 @@ html { scroll-behavior: smooth; }
       <em>and</em> explanations.</p>
       <ol class="prose">
         <li><strong>MDM implementation styles</strong> &mdash; registry, consolidation, coexistence,
-        centralised. Zero hits. &sect;4.</li>
+        centralised. Zero hits. <a class="xref" href="#mdm">Section&nbsp;4</a>.</li>
         <li><strong>Survivorship rules, thresholds and weights; canonical modelling; hierarchy
         management.</strong> All named in the MDM bullet. "Canonical" and "hierarchy management" return zero;
-        "survivorship" appears only inside explanations. &sect;4.</li>
+        "survivorship" appears only inside explanations. <a class="xref" href="#mdm">Section&nbsp;4</a>.</li>
         <li><strong>Data lineage and taxonomy</strong>, named in the modelling domain's metadata bullet. Zero
-        hits. Data dictionaries and classification <em>are</em> covered. &sect;3.</li>
+        hits. Data dictionaries and classification <em>are</em> covered. <a class="xref" href="#modeling">Section&nbsp;3</a>.</li>
         <li><strong>Consolidating data across Salesforce orgs</strong> gets two items, under a bullet of its
-        own in a 25% domain. &sect;5.</li>
+        own in a 25% domain. <a class="xref" href="#sdm">Section&nbsp;5</a>.</li>
         <li><strong>Erasure and processing restrictions under GDPR</strong> &mdash; the deck covers consent and
-        classification but never the "forget" and "don't process" side. &sect;6.</li>
+        classification but never the "forget" and "don't process" side. <a class="xref" href="#governance">Section&nbsp;6</a>.</li>
         <li><strong>Protecting personal data outside production</strong> &mdash; zero hits for Data Mask. The
-        Development Lifecycle and Deployment deck covers it. &sect;6.</li>
+        Development Lifecycle and Deployment deck covers it. <a class="xref" href="#governance">Section&nbsp;6</a>.</li>
       </ol>
     </section>
 
@@ -736,7 +736,7 @@ html { scroll-behavior: smooth; }
         <li><strong>Lookup skew</strong> from a lookup to a small reference object is avoided with a
         <strong>picklist</strong>.</li>
         <li><strong>Group-membership locking</strong> during territory and role changes: granular locking
- &mdash; now the default, &sect;11.</li>
+ &mdash; now the default, <a class="xref" href="#stale">section&nbsp;11</a>.</li>
       </ul>
 
       <h4>Big objects versus custom objects</h4>
@@ -746,7 +746,7 @@ html { scroll-behavior: smooth; }
       case. Querying one means filtering its index <strong>left to right, in order</strong>.</p>
 
       <h4>Business and technical metadata</h4>
-      <p>Covered: a data dictionary built from an ERD and the Metadata API; field descriptions plus source control to trace configuration to requirements; data classification fields (&sect;6).</p>
+      <p>Covered: a data dictionary built from an ERD and the Metadata API; field descriptions plus source control to trace configuration to requirements; data classification fields (<a class="xref" href="#governance">section&nbsp;6</a>).</p>
       <div class="call alert">
         <span class="tag">Zero deck questions &mdash; lineage and taxonomy</span>
         <p>The bullet names <strong>data lineage</strong> (where a value came from and every transformation on
@@ -1005,7 +1005,7 @@ html { scroll-behavior: smooth; }
         <li><strong>Upsert as the fast choice.</strong> It is the convenient one. The LDV guide ranks them:
         "insert() is fastest, update() is next, and upsert() is next after that."</li>
         <li><strong>A retired product as the "declarative" option.</strong> On this exam it may still be the
-        key &mdash; see &sect;11.</li>
+        key &mdash; see <a class="xref" href="#stale">section&nbsp;11</a>.</li>
       </ul>
     </section>
 
@@ -1070,10 +1070,10 @@ html { scroll-behavior: smooth; }
 
       <h4>Week 1 &mdash; the under-covered half</h4>
       <ol class="prose">
-        <li><strong>Day 1 &middot; Salesforce Data Management.</strong> The deck's 22 items, then &sect;5's
+        <li><strong>Day 1 &middot; Salesforce Data Management.</strong> The deck's 22 items, then <a class="xref" href="#sdm">section&nbsp;5</a>'s
         multi-org material until you can choose between Heroku Connect, middleware and the cross-org
         adapter.</li>
-        <li><strong>Day 2 &middot; MDM styles and survivorship.</strong> &sect;4's table from memory. Then the
+        <li><strong>Day 2 &middot; MDM styles and survivorship.</strong> <a class="xref" href="#mdm">Section&nbsp;4</a>'s table from memory. Then the
         deck's 14 MDM items in one sitting &mdash; they will take less than an hour.</li>
         <li><strong>Day 3 &middot; Governance.</strong> Classification fields, consent, the privacy flags, and
         what a governance programme measures.</li>
@@ -1085,8 +1085,8 @@ html { scroll-behavior: smooth; }
       <h4>Week 2 &mdash; consolidate, then stop</h4>
       <ol class="prose">
         <li><strong>Day 8 &middot; Data migration</strong>, 25 items. Write the load recipe from memory.</li>
-        <li><strong>Day 9 &middot; &sect;11 in full.</strong> Data.com Clean, Async SOQL, and the renames.</li>
-        <li><strong>Day 10 &middot; &sect;9 and &sect;10.</strong></li>
+        <li><strong>Day 9 &middot; <a class="xref" href="#stale">section&nbsp;11</a> in full.</strong> Data.com Clean, Async SOQL, and the renames.</li>
+        <li><strong>Day 10 &middot; <a class="xref" href="#numbers">section&nbsp;9</a> and <a class="xref" href="#tells">section&nbsp;10</a>.</strong></li>
         <li><strong>Day 11&ndash;12 &middot; full deck in Blitz mode</strong>, in two halves.</li>
         <li><strong>Day 13 &middot; only the misses.</strong></li>
         <li><strong>Day 14 &middot; rest.</strong></li>

@@ -25,7 +25,8 @@ import { create } from 'zustand';
 import type { Question } from '@/types';
 import { isCorrect, requiredAnswerCount, getOptions } from '@/lib/quiz';
 import { diagramFor } from '@/diagrams/registry';
-import { hasCode, scoreAnswer, timeBudgetSeconds } from '@/lib/blitz';
+import { hasCode, readingSeconds, scoreAnswer, timeBudgetSeconds } from '@/lib/blitz';
+import { speechSupported } from '@/lib/speech';
 import {
   DEFAULT_SETTINGS,
   loadSettings,
@@ -171,9 +172,13 @@ export const useBlitz = create<State>((set, get) => ({
     const { questions, order, pos, settings } = get();
     const q = questions[order[pos]];
     if (!q) return;
+    // No speech engine means a silent run, whatever the setting says — the
+    // stage skips the narration on the same test.
+    const mode = speechSupported() ? settings.readAloud : 'off';
     const seconds = timeBudgetSeconds(settings.seconds, {
       hasCode: hasCode(q),
       hasDiagram: !!diagramFor(q.id),
+      readingSeconds: readingSeconds(q, mode),
     });
     set({
       phase: 'reading',

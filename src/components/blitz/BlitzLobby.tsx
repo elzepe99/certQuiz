@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Volume2, VolumeX, Trophy, Info } from 'lucide-react';
 import type { DeckMeta } from '@/types';
@@ -77,6 +77,53 @@ export function BlitzLobby({ deck, total, setIdx, setCount, setStart, setEnd }: 
   // lobby mid-sample left the voice reading over whatever screen came next,
   // with nothing on it able to stop the voice.
   useEffect(() => () => cancelSpeech(), []);
+
+  // What the last "Hear it" actually did. Speech fails silently by design of
+  // the API, so without this a player with a broken voice just hears nothing
+  // and has no idea whether to blame the app, the voice or the volume knob.
+  const [sample, setSample] = useState<
+    | { state: 'idle' | 'waiting' | 'playing' | 'silent' }
+    | { state: 'fallback'; reason: string }
+  >({ state: 'idle' });
+  const silenceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (silenceTimer.current) clearTimeout(silenceTimer.current);
+  }, []);
+
+  const playSample = () => {
+    if (silenceTimer.current) clearTimeout(silenceTimer.current);
+    let fellBack: string | null = null;
+    let heard = false;
+    setSample({ state: 'waiting' });
+    speakSample(
+      'Which two capabilities does this deck test? Option A. Read the question aloud.',
+      {
+        voiceURI: settings.voiceURI,
+        rate: settings.rate,
+        onVoiceFallback: (reason) => {
+          fellBack = reason;
+          setSample({ state: 'fallback', reason });
+        },
+        onFirstSound: () => {
+          heard = true;
+          setSample(fellBack ? { state: 'fallback', reason: fellBack } : { state: 'playing' });
+        },
+      },
+    );
+    // Long enough for a streamed voice and one fallback attempt to start.
+    silenceTimer.current = setTimeout(() => {
+      if (!heard) setSample({ state: 'silent' });
+    }, 10000);
+  };
+
+  // A browser with speech but no voices at all (common on Android without a
+  // speech engine) leaves the picker on "Loading voices…" forever.
+  const [voicesTimedOut, setVoicesTimedOut] = useState(false);
+  useEffect(() => {
+    if (voices.length > 0) return;
+    const t = setTimeout(() => setVoicesTimedOut(true), 3000);
+    return () => clearTimeout(t);
+  }, [voices.length]);
 
   const setSize = Math.max(0, setEnd - setStart);
   const sources: Array<{ id: BlitzSource; label: string; hint: string; disabled?: boolean }> = [
@@ -173,7 +220,9 @@ export function BlitzLobby({ deck, total, setIdx, setCount, setStart, setEnd }: 
         </div>
         <Note>
           Questions carrying code or a figure get {VISUAL_BONUS_SECONDS} extra seconds — the voice
-          can't read those to you, so you have to look.
+          can't read those to you, so you have to look. Anything the voice doesn't read (the whole
+          question with read-aloud off, the options in question-only mode) adds time to read it
+          yourself, scaled by its length.
         </Note>
       </Section>
 
@@ -255,12 +304,7 @@ export function BlitzLobby({ deck, total, setIdx, setCount, setStart, setEnd }: 
 
             <button
               type="button"
-              onClick={() =>
-                speakSample(
-                  'Which two capabilities does this deck test? Option A. Read the question aloud.',
-                  { voiceURI: settings.voiceURI, rate: settings.rate },
-                )
-              }
+              onClick={playSample}
               className="rounded-[8px] border px-3 py-2 text-[13px] transition-colors hover:border-[color:var(--border-strong)]"
               style={{
                 background: 'var(--bg-panel)',
@@ -271,6 +315,29 @@ export function BlitzLobby({ deck, total, setIdx, setCount, setStart, setEnd }: 
               Hear it
             </button>
           </div>
+        ) : null}
+
+        {supported && settings.readAloud !== 'off' && sample.state === 'waiting' ? (
+          <Note>Starting the voice…</Note>
+        ) : null}
+        {supported && settings.readAloud !== 'off' && sample.state === 'fallback' ? (
+          <Note>
+            The selected voice failed ({sample.reason}), so the system default voice was used
+            instead. Streamed voices — the “Online (Natural)” ones — need a working connection;
+            pick another voice if this keeps happening. The game does the same switch on its own.
+          </Note>
+        ) : null}
+        {supported && settings.readAloud !== 'off' && (sample.state === 'silent' || (voicesTimedOut && voices.length === 0)) ? (
+          <Note>
+            {voices.length === 0
+              ? 'This browser reports no voices installed, so there is nothing to read with.'
+              : 'The browser accepted the text but never started speaking.'}{' '}
+            Things that fix it: on Windows, add an English voice under Settings → Time &amp; language
+            → Speech, and check the volume mixer isn’t muting the browser. On Android, install or
+            enable “Speech Recognition &amp; Synthesis by Google” under Settings → Text-to-speech
+            output. On an iPhone, the ring/silent switch mutes the voice — flip it to ring. Trying
+            Microsoft Edge is the quickest test on a computer.
+          </Note>
         ) : null}
 
         {supported && settings.readAloud !== 'off' && voices.length > 0 && !hasNaturalVoice(voices) ? (

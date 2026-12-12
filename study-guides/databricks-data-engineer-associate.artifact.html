@@ -587,7 +587,7 @@ html { scroll-behavior: smooth; }
     <p class="standfirst">
       Built from the 146 questions in the practice deck, cross-checked against the official exam
       guide of 4 May 2026 and the documentation those questions cite. The gap it has to close is wide: <strong>the exam was restructured into seven domains, and four of the products the deck
-      names by their old names have been renamed under it.</strong> &sect;12 carries the whole list.
+      names by their old names have been renamed under it.</strong> <a class="xref" href="#stale">Section&nbsp;12</a> carries the whole list.
     </p>
     <dl class="vitals">
       <div class="vital"><dt>Questions</dt><dd>45<span class="sub">scored</span></dd></div>
@@ -631,7 +631,7 @@ html { scroll-behavior: smooth; }
         <p><strong>The exam is 45 questions</strong>, so one domain percentage point is roughly half a
         question &mdash; a 6% domain is about three questions and a 22% domain is about ten. And
         <strong>the exam version is newer than the deck</strong>, which predates the May 2026
-        restructure. Everything in &sect;12 follows from that second fact.</p>
+        restructure. Everything in <a class="xref" href="#stale">section&nbsp;12</a> follows from that second fact.</p>
       </div>
 
       <p><strong>Code in this exam is SQL wherever SQL can express it, and Python otherwise.</strong> That
@@ -711,7 +711,7 @@ html { scroll-behavior: smooth; }
         <li><strong>Join breadth</strong> &mdash; inner, left, cross, multiple keys, union all. The deck has one <code>UNION</code> item and one broadcast-join item.</li>
         <li><strong><code>approx_count_distinct</code>, <code>mean</code>, <code>summary</code>, and exploding arrays</strong> &mdash; named in Section 3.</li>
       </ol>
-      <p>&sect;4 through &sect;9 teach all thirteen from the documentation.</p>
+      <p><a class="xref" href="#ingestion">Section&nbsp;4</a> through <a class="xref" href="#governance">section&nbsp;9</a> teach all thirteen from the documentation.</p>
 
       <h3>What the deck's 146 do rehearse well</h3>
       <p>Pipeline expectations and their two violation actions (8 items), Auto Loader and Structured
@@ -1068,7 +1068,7 @@ html { scroll-behavior: smooth; }
       <p>The item where an analyst wants only the last query in a daily SQL
       program to run on Sundays &mdash; keys wrapping the queries in PySpark and using Python's control
       flow. That was the only answer once. Today it is an <strong>If/else condition task</strong> on a
-      day-of-week expression, and &sect;12 lists it as such.</p>
+      day-of-week expression, and <a class="xref" href="#stale">section&nbsp;12</a> lists it as such.</p>
     </section>
 
     <!-- 7 -->
@@ -1079,7 +1079,7 @@ html { scroll-behavior: smooth; }
       the promotion mechanics that Section 5 actually names.</p>
 
       <h3>Git folders</h3>
-      <p>A Git folder (<strong>formerly Databricks Repos</strong> &mdash; &sect;12) clones a remote
+      <p>A Git folder (<strong>formerly Databricks Repos</strong> &mdash; <a class="xref" href="#stale">section&nbsp;12</a>) clones a remote
       repository into the workspace and tracks changes against it.</p>
       <div class="tw">
         <table class="kv">
@@ -1099,7 +1099,7 @@ html { scroll-behavior: smooth; }
         Databricks Repos. The Git folders page now documents <em>Merge branches</em>, <em>Resolve merge
         conflicts</em>, <em>Rebase a branch</em> and <em>Reset a branch</em> as in-product operations, and
         says the thing you go to the provider for is to "create a pull request and merge it into the default
-        branch." The boundary moved from the merge to the <strong>pull request</strong>. See &sect;12.</p>
+        branch." The boundary moved from the merge to the <strong>pull request</strong>. See <a class="xref" href="#stale">section&nbsp;12</a>.</p>
       </div>
       <p>The advantage of a Git folder over notebook revision history is <strong>branches</strong>: revision history is linear and per notebook, a repository is branched and
       covers the project.</p>
@@ -1206,7 +1206,7 @@ html { scroll-behavior: smooth; }
         automatically on <strong>Unity Catalog managed tables</strong>, on serverless compute, without a
         maintenance job. It is <strong>enabled by default for accounts created on or after 11 November
         2024</strong>, and it does <strong>not</strong> run on external tables.</p>
-        <p>That is the sentence that makes the managed-versus-external choice (&sect;9) an operational
+        <p>That is the sentence that makes the managed-versus-external choice (<a class="xref" href="#governance">section&nbsp;9</a>) an operational
         decision and not just a governance one &mdash; and it means a modern stem asking "how do you keep
         this table optimised" keys predictive optimization, not a scheduled <code>OPTIMIZE</code> job.</p>
       </div>
@@ -1269,7 +1269,7 @@ html { scroll-behavior: smooth; }
         <strong><code>DENY</code></strong> explicitly refuses a privilege that would otherwise be inherited
         from a higher level &mdash; the tool for carving one schema out of a catalog-wide grant. A
         <strong>service principal</strong> is a non-human identity for automation, and it is the recommended
-        <code>run_as</code> for a production bundle deployment (&sect;7).</p>
+        <code>run_as</code> for a production bundle deployment (<a class="xref" href="#cicd">section&nbsp;7</a>).</p>
       </div>
 
       <h3>Who can do what</h3>
@@ -1368,7 +1368,7 @@ html { scroll-behavior: smooth; }
         <li><strong>A grant that is missing its other half.</strong> <code>CREATE TABLE ON SCHEMA</code> with no <code>USE SCHEMA</code>; a privilege on the table when the reader needs it on the view.</li>
         <li><strong>Copying data when the question says not to.</strong> Replication, ETL into Databricks, or a nightly export, where Delta Sharing or Lakehouse Federation is offered.</li>
         <li><strong>The bigger cluster.</strong> "Increase cluster size" is the distractor of choice for a skew problem &mdash; it is the wrong answer in the exam guide's own sample question 1, because a single oversized partition still runs on one task however many executors you add.</li>
-        <li><strong>The retired tool by its old name.</strong> See &sect;12; on a May 2026 paper, a <em>Databricks Repos</em> or <em>Delta Live Tables</em> option is not automatically wrong, but the <em>current</em> name is the safer read of the intent.</li>
+        <li><strong>The retired tool by its old name.</strong> See <a class="xref" href="#stale">section&nbsp;12</a>; on a May 2026 paper, a <em>Databricks Repos</em> or <em>Delta Live Tables</em> option is not automatically wrong, but the <em>current</em> name is the safer read of the intent.</li>
         <li><strong><code>count(col)</code> treated as <code>count(*)</code>.</strong> The deck's <code>count_if</code> question exists to punish this.</li>
       </ol>
 
@@ -1458,20 +1458,20 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>&sect;4 the four ways to land data; <strong>COPY INTO and Lakeflow Connect from scratch</strong> &mdash; they are pure gap</td></tr>
-            <tr><td class="num">2</td><td>&sect;4 Auto Loader in detail; schema inference and the evolution modes; drill the ingestion items</td></tr>
-            <tr><td class="num">3</td><td>&sect;4 Structured Streaming &mdash; checkpoints, watermarks, the two triggers, output modes</td></tr>
-            <tr><td class="num"><strong>4</strong></td><td><strong>&sect;6 Lakeflow Jobs: the six trigger types and the Run if settings from memory</strong> &mdash; the worst-covered domain</td></tr>
-            <tr><td class="num"><strong>5</strong></td><td><strong>&sect;6 control flow &mdash; If/else, For each, retries, exclusion cascading</strong>; re-answer the Sunday-only SQL item the modern way</td></tr>
-            <tr><td class="num">6</td><td>&sect;5 medallion layers and expectations; write both <code>ON VIOLATION</code> clauses from memory</td></tr>
-            <tr><td class="num">7</td><td>&sect;5 DataFrame operations, the join table, the aggregate gap, and <code>count_if</code> semantics until the counting-nulls item is automatic</td></tr>
-            <tr><td class="num">8</td><td>&sect;5 DDL/DML and the four Gold objects &mdash; <strong>materialized view against view against streaming table</strong></td></tr>
-            <tr><td class="num"><strong>9</strong></td><td><strong>&sect;9 governance: the grant table, managed against external, and the masks/filters/ABAC gap</strong></td></tr>
-            <tr><td class="num">10</td><td>&sect;9 Delta Sharing and federation; &sect;3 the compute table</td></tr>
-            <tr><td class="num">11</td><td>&sect;8 Spark UI &mdash; the skew rule, the spill check, and the maintenance commands; <strong>predictive optimization</strong></td></tr>
-            <tr><td class="num">12</td><td>&sect;7 CI/CD &mdash; Git folders' boundary, bundle targets and deployment modes</td></tr>
-            <tr><td class="num">13</td><td>&sect;10 numbers (cover and reproduce); &sect;12 the rename table until the new names are the reflex</td></tr>
-            <tr><td class="num">14</td><td>Full deck run at 2 minutes a question &mdash; 146 items is two sittings. Re-read &sect;6 and &sect;12. Rest</td></tr>
+            <tr><td class="num">1</td><td><a class="xref" href="#ingestion">Section&nbsp;4</a> the four ways to land data; <strong>COPY INTO and Lakeflow Connect from scratch</strong> &mdash; they are pure gap</td></tr>
+            <tr><td class="num">2</td><td><a class="xref" href="#ingestion">Section&nbsp;4</a> Auto Loader in detail; schema inference and the evolution modes; drill the ingestion items</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#ingestion">Section&nbsp;4</a> Structured Streaming &mdash; checkpoints, watermarks, the two triggers, output modes</td></tr>
+            <tr><td class="num"><strong>4</strong></td><td><strong><a class="xref" href="#jobs">Section&nbsp;6</a> Lakeflow Jobs: the six trigger types and the Run if settings from memory</strong> &mdash; the worst-covered domain</td></tr>
+            <tr><td class="num"><strong>5</strong></td><td><strong><a class="xref" href="#jobs">Section&nbsp;6</a> control flow &mdash; If/else, For each, retries, exclusion cascading</strong>; re-answer the Sunday-only SQL item the modern way</td></tr>
+            <tr><td class="num">6</td><td><a class="xref" href="#transform">Section&nbsp;5</a> medallion layers and expectations; write both <code>ON VIOLATION</code> clauses from memory</td></tr>
+            <tr><td class="num">7</td><td><a class="xref" href="#transform">Section&nbsp;5</a> DataFrame operations, the join table, the aggregate gap, and <code>count_if</code> semantics until the counting-nulls item is automatic</td></tr>
+            <tr><td class="num">8</td><td><a class="xref" href="#transform">Section&nbsp;5</a> DDL/DML and the four Gold objects &mdash; <strong>materialized view against view against streaming table</strong></td></tr>
+            <tr><td class="num"><strong>9</strong></td><td><strong><a class="xref" href="#governance">Section&nbsp;9</a> governance: the grant table, managed against external, and the masks/filters/ABAC gap</strong></td></tr>
+            <tr><td class="num">10</td><td><a class="xref" href="#governance">Section&nbsp;9</a> Delta Sharing and federation; <a class="xref" href="#platform">section&nbsp;3</a> the compute table</td></tr>
+            <tr><td class="num">11</td><td><a class="xref" href="#ops">Section&nbsp;8</a> Spark UI &mdash; the skew rule, the spill check, and the maintenance commands; <strong>predictive optimization</strong></td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#cicd">Section&nbsp;7</a> CI/CD &mdash; Git folders' boundary, bundle targets and deployment modes</td></tr>
+            <tr><td class="num">13</td><td><a class="xref" href="#numbers">Section&nbsp;10</a> numbers (cover and reproduce); <a class="xref" href="#stale">section&nbsp;12</a> the rename table until the new names are the reflex</td></tr>
+            <tr><td class="num">14</td><td>Full deck run at 2 minutes a question &mdash; 146 items is two sittings. Re-read <a class="xref" href="#jobs">section&nbsp;6</a> and <a class="xref" href="#stale">section&nbsp;12</a>. Rest</td></tr>
           </tbody>
         </table>
       </div>

@@ -597,7 +597,7 @@ html { scroll-behavior: smooth; }
       problem is shape, not age: <strong>more than half the deck is record access</strong>, and the
       domain worth 27% of the exam gets 16% of the practice. And the platform moved after the exam
       froze: <strong>Apex now runs in user mode by default</strong>, which changes how two keyed answers
-      read. &sect;9 carries both halves of that.
+      read. <a class="xref" href="#stale">Section&nbsp;9</a> carries both halves of that.
     </p>
     <dl class="vitals">
       <div class="vital"><dt>Questions</dt><dd>60<span class="sub">+5 unscored</span></dd></div>
@@ -699,18 +699,18 @@ html { scroll-behavior: smooth; }
       <ol class="prose">
         <li><strong>Programmatic enforcement the modern way</strong> &mdash; <code>WITH USER_MODE</code>,
         <code>as user</code> DML, <code>stripInaccessible</code>. Zero hits. The deck teaches only
-        <code>isAccessible()</code> and <code>with sharing</code>. &sect;3.</li>
+        <code>isAccessible()</code> and <code>with sharing</code>. <a class="xref" href="#permissions">Section&nbsp;3</a>.</li>
         <li><strong>Permission set groups and muting.</strong> Zero hits in an object-permissions domain.
-        &sect;3.</li>
-        <li><strong>Scoping rules</strong> &mdash; and why they are not security. Zero hits. &sect;3.</li>
+        <a class="xref" href="#permissions">Section&nbsp;3</a>.</li>
+        <li><strong>Scoping rules</strong> &mdash; and why they are not security. Zero hits. <a class="xref" href="#permissions">Section&nbsp;3</a>.</li>
         <li><strong>Regulated data (PCI, PII, HIPAA) as a named requirement.</strong> The outline names all
-        three; the deck names none of them. It does have six encryption items. &sect;3.</li>
+        three; the deck names none of them. It does have six encryption items. <a class="xref" href="#permissions">Section&nbsp;3</a>.</li>
         <li><strong>Restriction rules</strong>, the one mechanism that <em>narrows</em> record access
-        after sharing has granted it. Zero hits. &sect;4.</li>
-        <li><strong>Manager groups.</strong> Zero hits, under a named "groups" bullet. &sect;4.</li>
+        after sharing has granted it. Zero hits. <a class="xref" href="#records">Section&nbsp;4</a>.</li>
+        <li><strong>Manager groups.</strong> Zero hits, under a named "groups" bullet. <a class="xref" href="#records">Section&nbsp;4</a>.</li>
         <li><strong>The external OWD ceiling</strong> &mdash; external access can never be more permissive
         than internal. The deck uses separate external OWDs but never states the
-        rule. &sect;4.</li>
+        rule. <a class="xref" href="#records">Section&nbsp;4</a>.</li>
         <li><strong>Guest users and Knowledge.</strong> Zero hits for either. Named here as gaps; read
         Salesforce's documentation on each before the exam.</li>
       </ol>
@@ -762,7 +762,7 @@ html { scroll-behavior: smooth; }
       </div>
 
       <div class="call trap">
-        <span class="tag">The default has moved &mdash; see &sect;9</span>
+        <span class="tag">The default has moved &mdash; see <a class="xref" href="#stale">section&nbsp;9</a></span>
         <p>Salesforce's page now opens: "Apex database operations run in user mode by default, which means
         that they apply the sharing rules, field-level security (FLS), and object permissions of the
         running user." That is true from API 67.0; in 66.0 and earlier the default was system mode. The
@@ -851,7 +851,7 @@ html { scroll-behavior: smooth; }
           five</strong> in Performance and Unlimited.</li>
         </ul>
         <p>The exam-shaped contrast: a <strong>restriction rule</strong> removes access a user was granted;
-        a <strong>scoping rule</strong> (&sect;3) only changes what they see by default.</p>
+        a <strong>scoping rule</strong> (<a class="xref" href="#permissions">section&nbsp;3</a>) only changes what they see by default.</p>
       </div>
 
       <div class="call alert">
@@ -929,7 +929,7 @@ html { scroll-behavior: smooth; }
 
       <h4>Testing the model</h4>
       <ul>
-        <li><strong><code>runAs()</code></strong> in tests, per user and profile &mdash; read &sect;9 before the two items that ask
+        <li><strong><code>runAs()</code></strong> in tests, per user and profile &mdash; read <a class="xref" href="#stale">section&nbsp;9</a> before the two items that ask
         what it enforces.</li>
         <li><strong>Login As</strong> a sample user in each role and profile; the
         <strong>Sharing</strong> button's access view to troubleshoot; an export of
@@ -1071,10 +1071,10 @@ html { scroll-behavior: smooth; }
       <ol class="prose">
         <li><strong>Day 8&ndash;9 &middot; Access to records</strong>, 75 items across two sittings. Above
         85%, stop.</li>
-        <li><strong>Day 10 &middot; &sect;9 in full.</strong> The two Apex facts and the defective
+        <li><strong>Day 10 &middot; <a class="xref" href="#stale">section&nbsp;9</a> in full.</strong> The two Apex facts and the defective
         items.</li>
-        <li><strong>Day 11 &middot; &sect;7 and &sect;8.</strong> Numbers and distractor tells.</li>
-        <li><strong>Day 12 &middot; the order of access</strong> from &sect;4, written from memory.</li>
+        <li><strong>Day 11 &middot; <a class="xref" href="#numbers">section&nbsp;7</a> and <a class="xref" href="#tells">section&nbsp;8</a>.</strong> Numbers and distractor tells.</li>
+        <li><strong>Day 12 &middot; the order of access</strong> from <a class="xref" href="#records">section&nbsp;4</a>, written from memory.</li>
         <li><strong>Day 13 &middot; full deck in Blitz mode.</strong></li>
         <li><strong>Day 14 &middot; only the misses.</strong></li>
       </ol>
