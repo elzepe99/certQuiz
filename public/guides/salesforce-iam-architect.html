@@ -594,7 +594,7 @@ html { scroll-behavior: smooth; }
     <p class="standfirst">
       Built from the 116 questions in the practice deck, cross-checked against the official exam
       outline and the documentation those questions cite. Every fact here traces to a rendered
-      Salesforce page. <strong>Read &sect;13 before you sit the exam</strong> &mdash; identity is the part
+      Salesforce page. <strong>Read <a class="xref" href="#stale">section&nbsp;13</a> before you sit the exam</strong> &mdash; identity is the part
       of the platform Salesforce has changed most since the item bank was frozen.
     </p>
     <dl class="vitals">
@@ -642,7 +642,7 @@ html { scroll-behavior: smooth; }
         "decides not to set up". The User-Agent flow is still the mobile answer. Person Accounts are
         still enabled by "contacting Salesforce Support". Embedded Login is still a recommended way to
         put Salesforce login on an external site. All four are wrong today and right on the exam
-        &mdash; &sect;13 lists every case. Answer as of Summer '23.</p>
+        &mdash; <a class="xref" href="#stale">section&nbsp;13</a> lists every case. Answer as of Summer '23.</p>
       </div>
 
       <p>The questions are scenario-shaped: a company, a set of systems, a requirement, and four
@@ -758,8 +758,8 @@ html { scroll-behavior: smooth; }
         <li><strong>External Identity licence limits</strong> and the complimentary Identity Only licences.</li>
         <li>The <strong>SAML SSO settings page as a whole</strong> rather than one field per question.</li>
       </ol>
-      <p><a href="#vocab">&sect;3</a>, <a href="#products">&sect;9</a>, <a href="#community">&sect;10</a> and
-      <a href="#troubleshoot">&sect;11</a> cover those from the documentation.</p>
+      <p><a class="xref" href="#vocab">Section&nbsp;3</a>, <a class="xref" href="#products">section&nbsp;9</a>, <a class="xref" href="#community">section&nbsp;10</a> and
+      <a class="xref" href="#troubleshoot">section&nbsp;11</a> cover those from the documentation.</p>
     </section>
 
     <!-- 3 -->
@@ -825,8 +825,8 @@ html { scroll-behavior: smooth; }
           <tbody>
             <tr><td>Purpose</td><td><strong>Browser SSO</strong> into a web app</td><td><strong>Delegated authorization</strong> &mdash; let an app act on a user's (or its own) behalf</td><td><strong>Authentication</strong> layered on OAuth &mdash; who the user is, as an <code>id_token</code></td></tr>
             <tr><td>Artifact</td><td>Signed XML <strong>assertion</strong></td><td><strong>Access token</strong> (+ refresh token)</td><td><strong><code>id_token</code></strong> (a JWT) + the OAuth tokens</td></tr>
-            <tr><td>Salesforce as consumer</td><td>SSO Settings &mdash; Salesforce as <strong>SP</strong> (&sect;4)</td><td>Auth Provider with a custom OAuth 2.0 config (&sect;5)</td><td><strong>Auth Provider</strong> &mdash; OpenID Connect type (&sect;5)</td></tr>
-            <tr><td>Salesforce as issuer</td><td>Identity Provider setup + connected app SAML settings (&sect;7)</td><td>Connected app OAuth settings &mdash; every flow in &sect;7</td><td>Connected app with the <strong><code>openid</code></strong> scope (&sect;7)</td></tr>
+            <tr><td>Salesforce as consumer</td><td>SSO Settings &mdash; Salesforce as <strong>SP</strong> (<a class="xref" href="#sp">section&nbsp;4</a>)</td><td>Auth Provider with a custom OAuth 2.0 config (<a class="xref" href="#accept">section&nbsp;5</a>)</td><td><strong>Auth Provider</strong> &mdash; OpenID Connect type (<a class="xref" href="#accept">section&nbsp;5</a>)</td></tr>
+            <tr><td>Salesforce as issuer</td><td>Identity Provider setup + connected app SAML settings (<a class="xref" href="#idp">section&nbsp;7</a>)</td><td>Connected app OAuth settings &mdash; every flow in <a class="xref" href="#idp">section&nbsp;7</a></td><td>Connected app with the <strong><code>openid</code></strong> scope (<a class="xref" href="#idp">section&nbsp;7</a>)</td></tr>
             <tr><td>Typical exam pairing</td><td>Enterprise IdP (Okta, ADFS, Ping) &rarr; employees</td><td>Mobile / web / server apps &rarr; the API</td><td>Social login, AWS/Azure-hosted identity, mobile apps needing user identity</td></tr>
           </tbody>
         </table>
@@ -855,7 +855,7 @@ html { scroll-behavior: smooth; }
             <tr><td><strong>SAML Identity Location</strong></td><td>Subject <code>NameIdentifier</code> or an <strong>Attribute</strong></td><td>Wrong location &rarr; user not found</td></tr>
             <tr><td><strong>SP-Initiated Request Binding</strong></td><td>HTTP POST or HTTP Redirect</td><td>Must match what the IdP accepts</td></tr>
             <tr><td><strong>IdP Login URL / Logout URL / Custom Error URL</strong></td><td>Where the <code>AuthnRequest</code> goes; where to send the user after logout or a failure</td><td>&mdash;</td></tr>
-            <tr><td><strong>User Provisioning Enabled</strong> &rarr; Standard or Custom SAML JIT</td><td>Create/update users from the assertion at login</td><td>&sect;6</td></tr>
+            <tr><td><strong>User Provisioning Enabled</strong> &rarr; Standard or Custom SAML JIT</td><td>Create/update users from the assertion at login</td><td><a class="xref" href="#provision">Section&nbsp;6</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -937,7 +937,7 @@ html { scroll-behavior: smooth; }
             <tr><td>A SAML-capable corporate IdP, employees, single corporate password</td><td><strong>SAML SSO</strong> &mdash; Salesforce as SP</td></tr>
             <tr><td>Social login, an OIDC provider, a credential store on AWS/Azure, another Salesforce org</td><td><strong>Auth Provider</strong> + registration handler</td></tr>
             <tr><td>"validate the password against LDAP", no IdP in the landscape</td><td><strong>Delegated Authentication</strong></td></tr>
-            <tr><td>Active Directory <em>plus</em> provisioning <em>plus</em> desktop SSO</td><td><strong>Identity Connect</strong> (&sect;9)</td></tr>
+            <tr><td>Active Directory <em>plus</em> provisioning <em>plus</em> desktop SSO</td><td><strong>Identity Connect</strong> (<a class="xref" href="#products">section&nbsp;9</a>)</td></tr>
             <tr><td>"Terminated employee could still log in for 24 hours"</td><td>Federate to an IdP that authenticates against the directory <strong>and disable Login Form authentication</strong> &mdash; the local password is the window; JIT cannot deactivate anyone</td></tr>
           </tbody>
         </table>
@@ -958,7 +958,7 @@ html { scroll-behavior: smooth; }
             <tr><td>Manual / Data Loader / <strong>SOAP or REST API</strong></td><td>Into Salesforce</td><td>Whenever the caller says</td><td>The answer when an external system of record must push on approval</td></tr>
             <tr><td><strong>SAML Just-in-Time</strong> &mdash; standard</td><td>Into Salesforce</td><td><strong>At login</strong>, from assertion attributes</td><td>Creates on first login, updates after; <strong>cannot deprovision</strong> &mdash; a disabled user never logs in, so it never fires</td></tr>
             <tr><td><strong>Custom SAML JIT</strong> &mdash; Apex <code>Auth.SamlJitHandler</code></td><td>Into Salesforce</td><td>At login</td><td>Read <strong>custom</strong> SAML attributes (AD groups) and assign permission sets; pass a profile Id centrally to many orgs</td></tr>
-            <tr><td><strong>Auth Provider registration handler</strong></td><td>Into Salesforce</td><td>At login</td><td>The social / OIDC counterpart of JIT (&sect;5)</td></tr>
+            <tr><td><strong>Auth Provider registration handler</strong></td><td>Into Salesforce</td><td>At login</td><td>The social / OIDC counterpart of JIT (<a class="xref" href="#accept">section&nbsp;5</a>)</td></tr>
             <tr><td><strong>SCIM 2.0</strong> &mdash; <code>/services/scim/v2</code></td><td>Into Salesforce</td><td><strong>When the identity store changes</strong> &mdash; no login needed</td><td>The standard for "a status change triggers provisioning <em>and deprovisioning</em>"; Okta, Entra ID and Identity Connect speak it</td></tr>
             <tr><td><strong>Identity Connect</strong></td><td>AD &rarr; Salesforce</td><td>On AD change, near real time</td><td>Deactivates the user and revokes the session when AD disables the account</td></tr>
             <tr><td><strong>User Provisioning for Connected Apps</strong></td><td>Salesforce &rarr; external app</td><td>On Salesforce user create / freeze / disable / reactivate</td><td>Declarative, flow-based; each push is a <strong><code>UserProvisioningRequest</code></strong>, so an <strong>approval process on that object</strong> gates account creation</td></tr>
@@ -993,7 +993,7 @@ html { scroll-behavior: smooth; }
           <thead><tr><th>Flow</th><th>Grant</th><th>Who</th><th>Refresh token?</th><th>The tell</th></tr></thead>
           <tbody>
             <tr><td><strong>Web Server</strong></td><td>authorization code</td><td>Server-side web apps that can keep a <strong>client secret</strong>; the <strong>recommended</strong> flow for mobile too, with <strong>PKCE</strong></td><td>Yes (with <code>refresh_token</code> scope)</td><td>"server-side code needs to interact with APIs"; concepts: client secret, scopes, access token, authorization code</td></tr>
-            <tr><td><strong>User-Agent</strong></td><td>implicit</td><td>Browser/mobile apps with no secret; token in the URL fragment</td><td>Only with <code>refresh_token</code> scope <strong>and</strong> a custom-scheme or the <code>&hellip;/oauth2/success</code> callback</td><td>"mobile app&hellip; no re-login" <strong>on the exam</strong>; see &sect;13</td></tr>
+            <tr><td><strong>User-Agent</strong></td><td>implicit</td><td>Browser/mobile apps with no secret; token in the URL fragment</td><td>Only with <code>refresh_token</code> scope <strong>and</strong> a custom-scheme or the <code>&hellip;/oauth2/success</code> callback</td><td>"mobile app&hellip; no re-login" <strong>on the exam</strong>; see <a class="xref" href="#stale">section&nbsp;13</a></td></tr>
             <tr><td><strong>JWT Bearer</strong></td><td>JWT signed with a certificate</td><td><strong>Server-to-server</strong>, unattended</td><td>No</td><td>Needs prior authorization: admin pre-approves the app or the user approved once</td></tr>
             <tr><td><strong>SAML Bearer Assertion</strong></td><td>signed SAML assertion &rarr; token endpoint</td><td>Server-to-server where a SAML assertion exists; <strong>connected app with a certificate, administrators authorize the app</strong></td><td>No</td><td>"previously authorized apps"</td></tr>
             <tr><td><strong>SAML Assertion</strong></td><td>the org's <em>web SSO</em> assertion &rarr; token endpoint</td><td>Inbound API clients that already SSO into Salesforce via the org's SAML config</td><td>No</td><td>Uses the SSO Settings, not a connected app certificate &mdash; the distinction one deck item turns on</td></tr>
@@ -1047,17 +1047,17 @@ html { scroll-behavior: smooth; }
             <tr><td><strong>SAML settings</strong> (Entity ID, ACS URL, subject type, name ID format, IdP certificate, <strong>SAML Initiation Method</strong>)</td><td>Makes Salesforce the SAML IdP for this app</td></tr>
             <tr><td><strong>Canvas</strong>: access method (Signed Request / OAuth), <strong>Locations</strong></td><td>Chatter Feed, Chatter Tab, Console, Layouts &amp; Mobile Cards, Lightning Component, Mobile Nav, Open CTI, Publisher, Visualforce Page</td></tr>
             <tr><td><strong>Custom attributes</strong>; <strong>Connected App Handler</strong> (Apex <code>Auth.ConnectedAppPlugin</code>)</td><td>Extra claims; per-login allow/deny logic &mdash; "access only while the user owns an open Classified case"</td></tr>
-            <tr><td><strong>User Provisioning</strong>; <strong>Mobile App settings</strong></td><td>&sect;6; privately distributed native apps</td></tr>
+            <tr><td><strong>User Provisioning</strong>; <strong>Mobile App settings</strong></td><td><a class="xref" href="#provision">Section&nbsp;6</a>; privately distributed native apps</td></tr>
           </tbody>
         </table>
       </div>
 
       <h3>Salesforce as a SAML / OIDC identity provider, and the App Launcher</h3>
       <ol class="prose">
-        <li><strong>Setup &rarr; Identity Provider &rarr; Enable</strong> with a certificate (the current article lists only the certificate as a prerequisite &mdash; the deck's "needs My Domain" step predates universal My Domain; see &sect;13). Download the IdP metadata for the other side.</li>
+        <li><strong>Setup &rarr; Identity Provider &rarr; Enable</strong> with a certificate (the current article lists only the certificate as a prerequisite &mdash; the deck's "needs My Domain" step predates universal My Domain; see <a class="xref" href="#stale">section&nbsp;13</a>). Download the IdP metadata for the other side.</li>
         <li><strong>One connected app per external application</strong> with SAML settings (or OAuth + <code>openid</code> for an OIDC relying party).</li>
         <li>A <strong>Start URL</strong> puts it in the <strong>App Launcher</strong>; visibility per profile / permission set decides who sees the tile. A redirect being acceptable is what makes connected app + App Launcher sufficient; when the external app must appear <em>inside</em> Salesforce with no redirect, it is <strong>Canvas</strong> with a signed request.</li>
-        <li>Employees who need only this take the <strong>Identity Only</strong> licence (&sect;9).</li>
+        <li>Employees who need only this take the <strong>Identity Only</strong> licence (<a class="xref" href="#products">section&nbsp;9</a>).</li>
       </ol>
     </section>
 
@@ -1210,7 +1210,7 @@ html { scroll-behavior: smooth; }
         <strong>without leaving the page</strong>, and want the page to know who they are afterwards.
         <strong>Not</strong> for native mobile apps (Mobile SDK / OAuth), server-side apps that need tokens (a
         connected app OAuth flow directly), or anything where a redirect to the site's login page is
-        acceptable. Read &sect;13 before answering this on the exam.</p>
+        acceptable. Read <a class="xref" href="#stale">section&nbsp;13</a> before answering this on the exam.</p>
       </div>
     </section>
 
@@ -1241,11 +1241,11 @@ html { scroll-behavior: smooth; }
             <tr><td>Assertion valid, <strong>user not found</strong></td><td>Identity type or location wrong; Federation ID blank; no JIT</td><td>Set the identity type to what the IdP sends; populate Federation ID; enable JIT</td></tr>
             <tr><td>Timestamp / "assertion expired"</td><td>Clock skew between IdP and Salesforce</td><td>Fix the IdP's clock</td></tr>
             <tr><td>Login succeeds, lands on <strong>home tab</strong> instead of the record</td><td>IdP not preserving <strong>RelayState</strong></td><td>Fix the IdP</td></tr>
-            <tr><td>SSO users <strong>still asked for MFA twice</strong></td><td>Org MFA setting instead of session levels</td><td>&sect;8</td></tr>
+            <tr><td>SSO users <strong>still asked for MFA twice</strong></td><td>Org MFA setting instead of session levels</td><td><a class="xref" href="#access">Section&nbsp;8</a></td></tr>
             <tr><td>OAuth: <code>redirect_uri_mismatch</code></td><td>Callback URL differs from the request</td><td>Match exactly, including scheme</td></tr>
             <tr><td>OAuth: <strong>"Failed: Not approved for access"</strong></td><td>Admin-approved app, user not granted</td><td>Assign the app via profile / permission set</td></tr>
             <tr><td>OAuth: <code>invalid_grant</code> &mdash; IP restricted / authentication failure</td><td>Login IP ranges, expired authorization code, app blocked</td><td>Check the profile's ranges and the app's IP relaxation</td></tr>
-            <tr><td>Users re-authenticate after a fixed period / after inactivity</td><td>Refresh token policy</td><td>&sect;7</td></tr>
+            <tr><td>Users re-authenticate after a fixed period / after inactivity</td><td>Refresh token policy</td><td><a class="xref" href="#idp">Section&nbsp;7</a></td></tr>
             <tr><td>App Launcher tile missing for everyone</td><td>Not visible in App Launcher, or no Start URL</td><td>Check the connected app's App Launcher settings</td></tr>
           </tbody>
         </table>
@@ -1302,7 +1302,7 @@ html { scroll-behavior: smooth; }
             <tr><td><strong>"UC decides not to set up My Domain"</strong>; My Domain as a <em>prerequisite</em> for Salesforce as IdP</td><td>A real choice with real consequences</td><td><strong>Every org has My Domain</strong> &mdash; required since Winter '22, enhanced domains enforced from Winter '24. The consequences still describe <em>why</em> it matters; the choice no longer exists</td></tr>
             <tr><td><strong>User-Agent flow</strong> for a mobile app</td><td><span class="yes">Keyed</span></td><td>Salesforce recommends the <strong>web server flow with PKCE</strong> for mobile; the implicit grant leaks tokens via the redirect URL and <strong>admins can block it</strong></td></tr>
             <tr><td><strong>Username-Password flow</strong></td><td>What the customer uses</td><td><strong>Being retired for connected apps</strong>; replacements are <strong>client credentials</strong> and web server + PKCE</td></tr>
-            <tr><td><strong>Connected Apps</strong></td><td><span class="yes">The object every OAuth answer names</span></td><td><strong>Creation restricted from Spring '26</strong>; External Client Apps are the recommendation. Existing apps keep working; the settings in &sect;7 keep their names</td></tr>
+            <tr><td><strong>Connected Apps</strong></td><td><span class="yes">The object every OAuth answer names</span></td><td><strong>Creation restricted from Spring '26</strong>; External Client Apps are the recommendation. Existing apps keep working; the settings in <a class="xref" href="#idp">section&nbsp;7</a> keep their names</td></tr>
             <tr><td><strong>Embedded Login</strong> as a way to log in from an external site</td><td>A valid design</td><td><strong>Disabled by default since Summer '24</strong>; Salesforce recommends a redirect-based OAuth flow instead. It relies on <strong>third-party cookies</strong> and works only on Chrome while those are allowed</td></tr>
             <tr><td><strong>"Contact Salesforce Support to enable Person Accounts"</strong></td><td><span class="yes">Keyed</span></td><td>Admins <strong>enable Person Accounts from Setup</strong> themselves (irreversible; preview in a sandbox)</td></tr>
             <tr><td><strong>Two-Factor Authentication (2FA)</strong> wording</td><td>The stems say 2FA</td><td>Renamed <strong>Multi-Factor Authentication</strong>; MFA has been <strong>contractually required for all direct UI logins since February 2022</strong> and is auto-enabled/enforced</td></tr>
@@ -1323,7 +1323,7 @@ html { scroll-behavior: smooth; }
 
       <p class="lede">Patterns in how this exam writes wrong answers, drawn from the deck's questions.</p>
       <ol class="prose">
-        <li><strong>The roles reversed.</strong> "Facebook is the SP and Salesforce the IdP"; "regional orgs as IdPs"; "Salesforce as an authentication provider <em>to</em> the existing IdP". Fix the roles before reading further (&sect;3).</li>
+        <li><strong>The roles reversed.</strong> "Facebook is the SP and Salesforce the IdP"; "regional orgs as IdPs"; "Salesforce as an authentication provider <em>to</em> the existing IdP". Fix the roles before reading further (<a class="xref" href="#vocab">section&nbsp;3</a>).</li>
         <li><strong>The neighbouring flow.</strong> SAML <em>Assertion</em> vs SAML <em>Bearer</em>; JWT bearer for a device; the <strong>Verification URL</strong> listed under the web server flow; "Mobile Agent flow" (does not exist).</li>
         <li><strong>A login-time tool for a no-login problem.</strong> JIT or a login flow for <strong>deprovisioning</strong>; a login flow to validate status for API users.</li>
         <li><strong>A product for the wrong directory.</strong> Identity Connect against a custom database; an Auth Provider "delegating to LDAP"; Delegated Authentication over <strong>REST</strong>.</li>
@@ -1334,7 +1334,7 @@ html { scroll-behavior: smooth; }
         <li><strong>Custom code where a product exists.</strong> Apex triggers on <code>UserLogin</code>, nightly callouts to Facebook, Heroku sign-on apps &mdash; when User Provisioning, <code>updateUser()</code>, SCIM or Identity Connect is the documented feature.</li>
         <li><strong>The adjacent product.</strong> Salesforce Connect to "synchronise LDAP passwords"; Canvas for an App Launcher tile; a separate org per brand when <code>expid</code> exists.</li>
         <li><strong>A licence one tier too rich.</strong> Community licences for customers who only need to log in; a full Salesforce licence for a custom-app-only workforce; member-based when the logins-per-user ratio screams login-based.</li>
-        <li><strong>An invented behaviour of a real product.</strong> "Identity Connect can be deployed as a managed package", "&hellip;disables users FIFO" &mdash; check against &sect;9.</li>
+        <li><strong>An invented behaviour of a real product.</strong> "Identity Connect can be deployed as a managed package", "&hellip;disables users FIFO" &mdash; check against <a class="xref" href="#products">section&nbsp;9</a>.</li>
       </ol>
 
       <h3>Read the question's own verb</h3>
@@ -1357,20 +1357,20 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>&sect;3 roles and building blocks until you can label every system in a stem without reading the options; the protocol table</td></tr>
-            <tr><td class="num">2</td><td>&sect;4 SAML settings field by field; SP- vs IdP-initiated; RelayState. Drill the deck's SSO items</td></tr>
-            <tr><td class="num">3</td><td>&sect;5 Auth Providers vs Delegated Authentication; write <code>createUser</code> / <code>updateUser</code> responsibilities from memory</td></tr>
-            <tr><td class="num"><strong>4</strong></td><td><strong>&sect;6 provisioning table</strong> &mdash; the login-time vs status-change asymmetry; SCIM; User Provisioning outbound</td></tr>
-            <tr><td class="num">5</td><td>&sect;7 OAuth flows table, cover-and-reproduce; scopes; the four refresh token policies</td></tr>
-            <tr><td class="num">6</td><td>&sect;7 connected app settings; Salesforce as IdP; App Launcher; Canvas. Drill the OAuth items &mdash; don't let them crowd out days 4 and 8</td></tr>
-            <tr><td class="num">7</td><td>&sect;8 MFA methods, session security levels, the three IP controls, login flows, audit tools</td></tr>
-            <tr><td class="num"><strong>8</strong></td><td><strong>&sect;9 Salesforce Identity</strong> &mdash; Identity Connect facts, the licence table from memory, the credit arithmetic</td></tr>
-            <tr><td class="num">9</td><td>&sect;10 Experience Cloud user model, login page types, <code>expid</code>, <strong>Embedded Login</strong></td></tr>
-            <tr><td class="num">10</td><td>&sect;11 troubleshooting table; open the SAML Assertion Validator and the Identity Provider Event Log in a dev org</td></tr>
-            <tr><td class="num">11</td><td>&sect;12 numbers; &sect;13 stale answers &mdash; this exam has more of them than any other</td></tr>
-            <tr><td class="num">12</td><td>&sect;14 tells; re-drill every item you missed</td></tr>
+            <tr><td class="num">1</td><td><a class="xref" href="#vocab">Section&nbsp;3</a> roles and building blocks until you can label every system in a stem without reading the options; the protocol table</td></tr>
+            <tr><td class="num">2</td><td><a class="xref" href="#sp">Section&nbsp;4</a> SAML settings field by field; SP- vs IdP-initiated; RelayState. Drill the deck's SSO items</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#accept">Section&nbsp;5</a> Auth Providers vs Delegated Authentication; write <code>createUser</code> / <code>updateUser</code> responsibilities from memory</td></tr>
+            <tr><td class="num"><strong>4</strong></td><td><strong><a class="xref" href="#provision">Section&nbsp;6</a> provisioning table</strong> &mdash; the login-time vs status-change asymmetry; SCIM; User Provisioning outbound</td></tr>
+            <tr><td class="num">5</td><td><a class="xref" href="#idp">Section&nbsp;7</a> OAuth flows table, cover-and-reproduce; scopes; the four refresh token policies</td></tr>
+            <tr><td class="num">6</td><td><a class="xref" href="#idp">Section&nbsp;7</a> connected app settings; Salesforce as IdP; App Launcher; Canvas. Drill the OAuth items &mdash; don't let them crowd out days 4 and 8</td></tr>
+            <tr><td class="num">7</td><td><a class="xref" href="#access">Section&nbsp;8</a> MFA methods, session security levels, the three IP controls, login flows, audit tools</td></tr>
+            <tr><td class="num"><strong>8</strong></td><td><strong><a class="xref" href="#products">Section&nbsp;9</a> Salesforce Identity</strong> &mdash; Identity Connect facts, the licence table from memory, the credit arithmetic</td></tr>
+            <tr><td class="num">9</td><td><a class="xref" href="#community">Section&nbsp;10</a> Experience Cloud user model, login page types, <code>expid</code>, <strong>Embedded Login</strong></td></tr>
+            <tr><td class="num">10</td><td><a class="xref" href="#troubleshoot">Section&nbsp;11</a> troubleshooting table; open the SAML Assertion Validator and the Identity Provider Event Log in a dev org</td></tr>
+            <tr><td class="num">11</td><td><a class="xref" href="#numbers">Section&nbsp;12</a> numbers; <a class="xref" href="#stale">section&nbsp;13</a> stale answers &mdash; this exam has more of them than any other</td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#tells">Section&nbsp;14</a> tells; re-drill every item you missed</td></tr>
             <tr><td class="num">13</td><td>Full deck run, timed at 2 minutes a question</td></tr>
-            <tr><td class="num">14</td><td>Re-read &sect;3, &sect;9 and &sect;13. Rest</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#vocab">section&nbsp;3</a>, <a class="xref" href="#products">section&nbsp;9</a> and <a class="xref" href="#stale">section&nbsp;13</a>. Rest</td></tr>
           </tbody>
         </table>
       </div>

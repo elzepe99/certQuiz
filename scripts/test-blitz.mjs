@@ -37,6 +37,8 @@ const {
   speechScript,
   splitForSpeech,
   timeBudgetSeconds,
+  readingSeconds,
+  MAX_READING_SECONDS,
 } = await loadTs('src/lib/blitz.ts');
 
 
@@ -105,6 +107,24 @@ check(
   30 + VISUAL_BONUS_SECONDS,
 );
 check('a nonsense budget falls back rather than going negative', timeBudgetSeconds(-5), 5);
+check(
+  'the reading allowance is added on top',
+  timeBudgetSeconds(30, { hasCode: true, readingSeconds: 40 }),
+  30 + VISUAL_BONUS_SECONDS + 40,
+);
+{
+  // 20-word stem, four 5-word options.
+  const w = (n) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
+  const q = { question: w(20), optionA: w(5), optionB: w(5), optionC: w(5), optionD: w(5), correct: 'A' };
+  check('everything read aloud needs no reading time', readingSeconds(q, 'all'), 0);
+  check('question-only leaves the options to read', readingSeconds(q, 'question'), 10);
+  check('read-aloud off leaves stem and options to read', readingSeconds(q, 'off'), 20);
+  check(
+    'a huge stem is capped',
+    readingSeconds({ ...q, question: w(2000) }, 'off'),
+    MAX_READING_SECONDS,
+  );
+}
 
 // ------------------------------------------------------------ spoken text ---
 console.log('Spoken text');

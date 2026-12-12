@@ -206,7 +206,13 @@ notices, and this file. Delete yours once the pass has merged.
 npm run typecheck        # tsc --noEmit
 npm run test:richtext    # 28 tests; run after ANY richtext.ts rule change
 npm run test:sets        # 423 tests; the set-chunking arithmetic
-npm run test:blitz       # 39 tests; Blitz scoring and the spoken script
+npm run test:blitz       # 44 tests; Blitz scoring, time budget and the spoken script
+npm run test:progress    # 13 tests; saved progress surviving a deck change. Progress
+                         # is keyed by DISPLAY position, deck changes are detected in
+                         # DECK order — until 2026-12-12 the remap mixed the two, so a
+                         # shuffled deck ("Restart deck") plus any import or dedupe
+                         # re-attached answers to other questions and the results
+                         # screen graded nonsense
 npm run build            # tsc -b && vite build
 ```
 

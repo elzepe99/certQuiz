@@ -38,7 +38,7 @@ export const STREAK_BONUS_STEP = 100;
 export const MAX_STREAK_STEPS = 5;
 
 /** Seconds per question offered in the lobby. */
-export const SECONDS_OPTIONS = [15, 20, 30, 45, 60];
+export const SECONDS_OPTIONS = [15, 20, 30, 45, 60, 90];
 export const DEFAULT_SECONDS = 30;
 
 /**
@@ -47,6 +47,17 @@ export const DEFAULT_SECONDS = 30;
  * everyone else.
  */
 export const VISUAL_BONUS_SECONDS = 10;
+
+/**
+ * Reading pace assumed for text the voice does NOT read, in words per second.
+ * Two is 120 words a minute: comfortable for someone reading technical English
+ * as a second language, which is most of the people who use this. A native
+ * reader skims faster, and simply answers early.
+ */
+export const READING_WORDS_PER_SECOND = 2;
+
+/** Ceiling on the reading allowance, so a 1,200-character stem stays a game. */
+export const MAX_READING_SECONDS = 120;
 
 /** How long the verdict is held before the run moves on. `0` means "wait for me". */
 export const FEEDBACK_SECONDS_OPTIONS = [3, 5, 8, 0];
@@ -191,18 +202,47 @@ export function speechScript(q: Question, includeOptions = true): SpeechChunk[] 
 }
 
 /**
- * Seconds allowed for one question. A figure or a snippet buys extra time,
- * because that content is the one part the narrator cannot hand over.
+ * Seconds to read whatever the narrator will NOT read — the whole question with
+ * read-aloud off (or no speech in this browser), the options alone in
+ * "question only" mode, nothing when every word is spoken.
+ *
+ * The clock waits for the voice, so narrated text costs no clock time. Silent
+ * text used to: with read-aloud off, a 300-word item had to be read AND
+ * answered inside the same 30 seconds a spoken one got just for answering.
+ * Scaled by length rather than flat, so a one-line item doesn't hand out a
+ * minute of slack and a long scenario isn't still a sprint.
+ */
+export function readingSeconds(q: Question, mode: ReadAloudMode): number {
+  if (mode === 'all') return 0;
+  const silent = getOptions(q).map((o) => o.text);
+  if (mode === 'off') silent.unshift(q.question);
+  const words = silent
+    .map(speakableText)
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  if (words === 0) return 0;
+  return Math.min(MAX_READING_SECONDS, Math.ceil(words / READING_WORDS_PER_SECOND));
+}
+
+/**
+ * Seconds allowed for one question: the chosen answering time, plus a bonus for
+ * a figure or a snippet (content the narrator cannot hand over), plus the
+ * reading allowance from `readingSeconds` for text nobody reads aloud.
  */
 export function timeBudgetSeconds(
   baseSeconds: number,
-  opts: { hasCode?: boolean; hasDiagram?: boolean } = {},
+  opts: { hasCode?: boolean; hasDiagram?: boolean; readingSeconds?: number } = {},
 ): number {
   const base = Number.isFinite(baseSeconds)
     ? Math.max(5, Math.floor(baseSeconds))
     : DEFAULT_SECONDS;
   const bonus = opts.hasCode || opts.hasDiagram ? VISUAL_BONUS_SECONDS : 0;
-  return base + bonus;
+  const reading =
+    Number.isFinite(opts.readingSeconds) && (opts.readingSeconds ?? 0) > 0
+      ? Math.floor(opts.readingSeconds as number)
+      : 0;
+  return base + bonus + reading;
 }
 
 export type Score = {

@@ -637,8 +637,8 @@ html { scroll-behavior: smooth; }
         <span class="tag">A small, accurate deck for a wide exam</span>
         <p>The deck is sound, and where it teaches, it teaches the exam's own phrasing. But 28 questions cannot
         cover 30 task statements, and they do not try evenly: <strong>tool design has twelve, Claude
-        Code has two, agentic architecture has two.</strong> Read &sect;2 before you drill, and treat
-        &sect;3, &sect;5, &sect;6 and &sect;7 as the main course rather than the appendix.</p>
+        Code has two, agentic architecture has two.</strong> Read <a class="xref" href="#weights">section&nbsp;2</a> before you drill, and treat
+        <a class="xref" href="#arch">Section&nbsp;3</a>, <a class="xref" href="#code">section&nbsp;5</a>, <a class="xref" href="#prompt">section&nbsp;6</a> and <a class="xref" href="#context">section&nbsp;7</a> as the main course rather than the appendix.</p>
       </div>
 
       <div class="tw">
@@ -686,7 +686,7 @@ html { scroll-behavior: smooth; }
       <p>"Deck items" counts stems that open with the scenario's published preamble. Many more
       customer-support items (refunds, <code>lookup_order</code>, escalation) sit inside Scenario 1
       without the preamble. <strong>Scenario 6 has nothing</strong>, and with four of six drawn it
-      appears on two exams in three. &sect;6 and &sect;7 cover what it tests.</p>
+      appears on two exams in three. <a class="xref" href="#prompt">Section&nbsp;6</a> and <a class="xref" href="#context">section&nbsp;7</a> cover what it tests.</p>
 
       <div class="call">
         <span class="tag">The out-of-scope list is a distractor filter</span>
@@ -730,8 +730,8 @@ html { scroll-behavior: smooth; }
         <p><strong>Agentic Architecture and Claude Code are about 28 of 60 questions, and the deck has
         four items between them.</strong> The agentic loop, coordinator design, handoffs, task
         decomposition, sessions, the CLAUDE.md hierarchy, path rules, plan mode and iterative
-        refinement are all missing. You cannot drill your way to these from this deck; &sect;3 and
-        &sect;5 teach them.</p>
+        refinement are all missing. You cannot drill your way to these from this deck; <a class="xref" href="#arch">section&nbsp;3</a> and
+        <a class="xref" href="#code">Section&nbsp;5</a> teach them.</p>
       </div>
 
       <div class="call trap">
@@ -748,11 +748,11 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th>Domain</th><th>Uncovered task statements</th><th>Where</th></tr></thead>
           <tbody>
-            <tr><td>1 &middot; Architecture</td><td>1.1 agentic loop &middot; 1.2 coordinator design &middot; 1.4 enforcement and handoff &middot; 1.6 decomposition &middot; 1.7 sessions</td><td>&sect;3</td></tr>
-            <tr><td>2 &middot; Tools and MCP</td><td>2.3 tool distribution and <code>tool_choice</code> &middot; 2.5 built-in tools</td><td>&sect;4</td></tr>
-            <tr><td>3 &middot; Claude Code</td><td>3.1 CLAUDE.md hierarchy &middot; 3.3 path rules &middot; 3.4 plan mode &middot; 3.5 iterative refinement</td><td>&sect;5</td></tr>
-            <tr><td>4 &middot; Prompting</td><td>4.1 explicit criteria &middot; 4.4 validation and retry &middot; 4.5 batches &middot; 4.6 multi-instance review</td><td>&sect;6</td></tr>
-            <tr><td>5 &middot; Context</td><td>5.3 error propagation &middot; 5.5 human review and calibration</td><td>&sect;7</td></tr>
+            <tr><td>1 &middot; Architecture</td><td>1.1 agentic loop &middot; 1.2 coordinator design &middot; 1.4 enforcement and handoff &middot; 1.6 decomposition &middot; 1.7 sessions</td><td><a class="xref" href="#arch">Section&nbsp;3</a></td></tr>
+            <tr><td>2 &middot; Tools and MCP</td><td>2.3 tool distribution and <code>tool_choice</code> &middot; 2.5 built-in tools</td><td><a class="xref" href="#tools">Section&nbsp;4</a></td></tr>
+            <tr><td>3 &middot; Claude Code</td><td>3.1 CLAUDE.md hierarchy &middot; 3.3 path rules &middot; 3.4 plan mode &middot; 3.5 iterative refinement</td><td><a class="xref" href="#code">Section&nbsp;5</a></td></tr>
+            <tr><td>4 &middot; Prompting</td><td>4.1 explicit criteria &middot; 4.4 validation and retry &middot; 4.5 batches &middot; 4.6 multi-instance review</td><td><a class="xref" href="#prompt">Section&nbsp;6</a></td></tr>
+            <tr><td>5 &middot; Context</td><td>5.3 error propagation &middot; 5.5 human review and calibration</td><td><a class="xref" href="#context">Section&nbsp;7</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -810,7 +810,7 @@ html { scroll-behavior: smooth; }
 
       <h4>1.3 &middot; Spawning and context passing &mdash; the deck's one item</h4>
       <p>Subagents are spawned through a tool the exam guide calls <strong>Task</strong> and the
-      current SDK calls <strong>Agent</strong> (&sect;11). The coordinator's allowed tools must include
+      current SDK calls <strong>Agent</strong> (<a class="xref" href="#stale">section&nbsp;11</a>). The coordinator's allowed tools must include
       it. To run two subagents in parallel, <strong>emit both calls in one response</strong>; consecutive turns serialise them. Pass prior findings
       <strong>in the prompt</strong>, as structured data that separates content from metadata (URL,
       document, page), and give the coordinator goals and quality criteria rather than a step-by-step
@@ -869,7 +869,7 @@ html { scroll-behavior: smooth; }
       tool rather than its neighbour</strong>. The deck drills this four ways: descriptions over schema
       constraints, accepting the id the caller already has, a composite tool that keeps the judgment
       with the agent, and showing the full input in the confirmation. Splitting and consolidating have
-      a section of their own &mdash; &sect;8.</p>
+      a section of their own &mdash; <a class="xref" href="#tension">section&nbsp;8</a>.</p>
       <div class="call trap">
         <span class="tag">Check the system prompt, not just the tools</span>
         <p>The guide names a failure the deck does not: <strong>keyword-sensitive wording in the system
@@ -970,7 +970,7 @@ html { scroll-behavior: smooth; }
         <code>/review</code> command goes in the project's <code>.claude/commands/</code>.</li>
         <li><strong>Skill frontmatter</strong>: <code>context: fork</code> runs the skill in its own
         subagent context so verbose output does not flood the session; <code>allowed-tools</code>
-        governs tools during the skill (see &sect;11 on what it now means); <code>argument-hint</code>
+        governs tools during the skill (see <a class="xref" href="#stale">section&nbsp;11</a> on what it now means); <code>argument-hint</code>
         prompts for the argument.</li>
         <li><strong>Skill versus CLAUDE.md</strong>: a skill is invoked on demand for a task;
         CLAUDE.md is always loaded, for standards that always apply.</li>
@@ -1321,32 +1321,32 @@ html { scroll-behavior: smooth; }
       <ol class="prose">
         <li><strong>Day 1 &middot; Diagnostic.</strong> Read the exam guide's sections 4&ndash;6 end to
         end. Do all 28 deck questions and all 12 sample questions. Note every miss.</li>
-        <li><strong>Day 2&ndash;3 &middot; Agentic architecture.</strong> &sect;3. Write an agentic loop
+        <li><strong>Day 2&ndash;3 &middot; Agentic architecture.</strong> <a class="xref" href="#arch">Section&nbsp;3</a>. Write an agentic loop
         by hand on <code>stop_reason</code>. Build the guide's Exercise 1: tools, a hook blocking over a
         threshold, a multi-concern request.</li>
-        <li><strong>Day 4&ndash;5 &middot; Claude Code.</strong> &sect;5. Do Exercise 2 on a real repo:
+        <li><strong>Day 4&ndash;5 &middot; Claude Code.</strong> <a class="xref" href="#code">Section&nbsp;5</a>. Do Exercise 2 on a real repo:
         project CLAUDE.md, a <code>@</code> import, two <code>.claude/rules/</code> files with
         <code>paths:</code>, a skill with <code>context: fork</code>, a <code>.mcp.json</code> with an
         env-var token. Try plan mode on a multi-file change.</li>
-        <li><strong>Day 6 &middot; Structured extraction.</strong> &sect;6. Exercise 3: a nullable
+        <li><strong>Day 6 &middot; Structured extraction.</strong> <a class="xref" href="#prompt">Section&nbsp;6</a>. Exercise 3: a nullable
         schema, a validation-retry loop, a batch of documents by <code>custom_id</code>. This is
         Scenario 6.</li>
-        <li><strong>Day 7 &middot; Consolidate.</strong> Re-read &sect;9 and &sect;10.</li>
+        <li><strong>Day 7 &middot; Consolidate.</strong> Re-read <a class="xref" href="#numbers">section&nbsp;9</a> and <a class="xref" href="#tells">section&nbsp;10</a>.</li>
       </ol>
 
       <h4>Week 2 &mdash; the rest, then the deck again</h4>
       <ol class="prose">
         <li><strong>Day 8 &middot; Multi-agent research.</strong> Exercise 4: parallel subagents,
         structured errors from a timed-out subagent, conflicting sources kept with attribution.</li>
-        <li><strong>Day 9 &middot; Context and reliability.</strong> &sect;7, especially 5.3 and 5.5,
+        <li><strong>Day 9 &middot; Context and reliability.</strong> <a class="xref" href="#context">Section&nbsp;7</a>, especially 5.3 and 5.5,
         which the deck does not test.</li>
-        <li><strong>Day 10 &middot; Tool design.</strong> &sect;4 and &sect;8. The deck's twelve tool
+        <li><strong>Day 10 &middot; Tool design.</strong> <a class="xref" href="#tools">Section&nbsp;4</a> and <a class="xref" href="#tension">section&nbsp;8</a>. The deck's twelve tool
         items, then write the split-or-consolidate rule from memory.</li>
-        <li><strong>Day 11 &middot; &sect;11 in full</strong>, and the out-of-scope list in &sect;1.</li>
+        <li><strong>Day 11 &middot; <a class="xref" href="#stale">section&nbsp;11</a> in full</strong>, and the out-of-scope list in <a class="xref" href="#exam">section&nbsp;1</a>.</li>
         <li><strong>Day 12 &middot; The sample questions again</strong>, reading only the explanations
         of the wrong options.</li>
         <li><strong>Day 13 &middot; Full deck in Blitz mode</strong>, options read aloud off.</li>
-        <li><strong>Day 14 &middot; Only the misses</strong>, and the uncovered-task table in &sect;2
+        <li><strong>Day 14 &middot; Only the misses</strong>, and the uncovered-task table in <a class="xref" href="#weights">section&nbsp;2</a>
         as a checklist.</li>
       </ol>
     </section>
@@ -1369,7 +1369,7 @@ html { scroll-behavior: smooth; }
 
         <p><a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons">Stop reasons and fallback</a>
         <span class="why"><code>end_turn</code>, <code>tool_use</code>, <code>pause_turn</code> and the
-        rest &mdash; &sect;3's loop.</span></p>
+        rest &mdash; <a class="xref" href="#arch">section&nbsp;3</a>'s loop.</span></p>
 
         <p><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools">Define tools</a>
         <span class="why">Descriptions as "by far the most important factor", consolidation behind an
@@ -1409,7 +1409,7 @@ html { scroll-behavior: smooth; }
         <span class="why">What plan mode does and does not do.</span></p>
 
         <p><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for AI agents</a>
-        <span class="why">"A clear, distinct purpose" &mdash; the split half of &sect;8.</span></p>
+        <span class="why">"A clear, distinct purpose" &mdash; the split half of <a class="xref" href="#tension">section&nbsp;8</a>.</span></p>
       </div>
 
       <p>Per-question citations live in the deck itself: every one of the 28 explanations ends in a

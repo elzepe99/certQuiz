@@ -33,6 +33,14 @@ export type SpeakOptions = {
   onChunkStart?: (index: number) => void;
   /** Called once when the last chunk finishes — never after `cancel()`. */
   onDone?: () => void;
+  /**
+   * The chosen voice failed (an error, or silence where speech should have
+   * started) and the run fell back to the engine's default voice. Called at
+   * most once per run, with the engine's reason when it gave one.
+   */
+  onVoiceFallback?: (reason: string) => void;
+  /** At least one chunk actually began playing. */
+  onFirstSound?: () => void;
 };
 
 export type SpeakHandle = { cancel: () => void };
@@ -90,6 +98,8 @@ export function cancelSpeech() {
  * the rest of their effect.
  */
 export function speak(chunks: Array<{ text: string }>, opts: SpeakOptions = {}): SpeakHandle {
+  const wasBusy =
+    speechSupported() && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
   cancelSpeech();
   const myGeneration = generation;
   const mine = () => generation === myGeneration;
@@ -108,8 +118,27 @@ export function speak(chunks: Array<{ text: string }>, opts: SpeakOptions = {}):
   }
 
   const synth = window.speechSynthesis;
-  const voice = opts.voiceURI ? findVoice(opts.voiceURI) : null;
+  let voice = opts.voiceURI ? findVoice(opts.voiceURI) : null;
   const rate = clampRate(opts.rate);
+  /** Whether the chunk now in flight has fired `onstart`. */
+  let started = false;
+  let heardAnything = false;
+
+  /**
+   * Drop the chosen voice and use the engine's default for the rest of the run.
+   *
+   * The failure this exists for is a voice that never makes a sound: Edge's
+   * "Online (Natural)" voices are streamed per utterance, and on a flaky or
+   * filtered network every chunk errors or hangs. Skipping chunks — the old
+   * behaviour — turned that into a completely silent game with no hint why.
+   * The default voice is local, so it nearly always plays.
+   */
+  const fallBack = (reason: string): boolean => {
+    if (!voice) return false;
+    voice = null;
+    opts.onVoiceFallback?.(reason);
+    return true;
+  };
 
   let index = -1;
   let lastActivity = Date.now();
@@ -124,6 +153,7 @@ export function speak(chunks: Array<{ text: string }>, opts: SpeakOptions = {}):
       return;
     }
     index = i;
+    started = false;
     markActive();
 
     const u = new SpeechSynthesisUtterance(chunks[i].text);
@@ -134,7 +164,13 @@ export function speak(chunks: Array<{ text: string }>, opts: SpeakOptions = {}):
     u.rate = rate;
     u.onstart = () => {
       markActive();
-      if (mine()) opts.onChunkStart?.(i);
+      if (!mine() || i !== index) return;
+      started = true;
+      if (!heardAnything) {
+        heardAnything = true;
+        opts.onFirstSound?.();
+      }
+      opts.onChunkStart?.(i);
     };
     // Both handlers check `i === index`: an utterance the stall watch has
     // already stepped past must not move the pointer a second time. Without
@@ -152,12 +188,22 @@ export function speak(chunks: Array<{ text: string }>, opts: SpeakOptions = {}):
       // us stopping the run, not a fault, and must not restart it.
       const reason = (event as SpeechSynthesisErrorEvent).error;
       if (reason === 'canceled' || reason === 'interrupted') return;
+      // The chosen voice failing is usually the voice, not this chunk: retry
+      // the same chunk once on the default voice before giving up on it.
+      if (fallBack(reason || 'error')) {
+        speakAt(i);
+        return;
+      }
       // Anything else is one bad chunk. Keep reading.
       speakAt(i + 1);
     };
 
     liveUtterance.length = 0;
     liveUtterance.push(u);
+    // A synthesiser left paused (a backgrounded tab, an interrupted run)
+    // accepts new utterances and never plays them. Resuming is harmless when
+    // it is not paused.
+    if (synth.paused) synth.resume();
     synth.speak(u);
   };
 
@@ -189,9 +235,26 @@ export function speak(chunks: Array<{ text: string }>, opts: SpeakOptions = {}):
     // behind the chunk we just moved on to. Its `canceled` error is ignored by
     // the handler above.
     live.cancel();
+    // A chunk that never even started on the chosen voice is the voice hanging
+    // (a streamed voice that cannot reach its server): retry it on the default.
+    if (!started && fallBack('no-start')) {
+      speakAt(index);
+      return;
+    }
     speakAt(index + 1);
   }, STALL_POLL_MS);
 
+  // Chrome can silently drop an utterance queued in the same tick as a
+  // `cancel()` that had something to cancel. Give the engine a beat first.
+  if (wasBusy) {
+    const t = setTimeout(() => speakAt(0), 60);
+    return {
+      cancel: () => {
+        clearTimeout(t);
+        cancelSpeech();
+      },
+    };
+  }
   speakAt(0);
 
   return { cancel: cancelSpeech };

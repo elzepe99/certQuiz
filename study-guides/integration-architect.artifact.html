@@ -587,7 +587,7 @@ html { scroll-behavior: smooth; }
     <p class="standfirst">
       Built from the 146 questions in the practice deck, cross-checked against the official exam
       outline and the documentation those questions cite. Every fact here traces to a rendered
-      Salesforce page. <strong>Read &sect;13 before you sit the exam</strong> &mdash; it is the likeliest
+      Salesforce page. <strong>Read <a class="xref" href="#stale">section&nbsp;13</a> before you sit the exam</strong> &mdash; it is the likeliest
       place to lose a point you thought you had.
     </p>
     <dl class="vitals">
@@ -632,7 +632,7 @@ html { scroll-behavior: smooth; }
       <div class="call">
         <span class="tag">The most useful fact on this page</span>
         <p>The item bank is pinned to the <strong>Summer '23</strong> release. Features Salesforce
-        has since retired, restricted, or renamed are still tested the old way. This is why &sect;13
+        has since retired, restricted, or renamed are still tested the old way. This is why <a class="xref" href="#stale">section&nbsp;13</a>
         exists, and why <em>"but that changed last year"</em> is never a reason to move your
         answer.</p>
       </div>
@@ -754,7 +754,7 @@ html { scroll-behavior: smooth; }
         thoroughly rehearsed the pattern-picking half of the exam and barely touched the
         requirements-gathering half.</p>
         <p>Those 25 questions are not about APIs. They are about <em>what an architect does before
-        choosing an API</em>. <a href="#gap">&sect;12</a> covers that ground, because the deck can't.</p>
+        choosing an API</em>. <a class="xref" href="#gap">Section&nbsp;12</a> covers that ground, because the deck can't.</p>
       </div>
 
       <h3>&ldquo;Isn&rsquo;t this just bad tagging?&rdquo; &mdash; tested, and no</h3>
@@ -1197,7 +1197,7 @@ html { scroll-behavior: smooth; }
         flow</strong> (access token + refresh token).</li>
         <li>Salesforce now recommends the <strong>web server flow with PKCE</strong> instead. If PKCE
         appears as an option, it wins; if it doesn't, user-agent is the intended answer. See
-        <a href="#stale">&sect;13</a>.</li>
+        <a class="xref" href="#stale">section&nbsp;13</a>.</li>
         <li><strong>Never</strong>: embedding a shared integration user's credentials in app code, or
         the username-password flow.</li>
       </ul>
@@ -1571,7 +1571,7 @@ html { scroll-behavior: smooth; }
         <span class="tag">The general form</span>
         <p><strong>Argue from what centralising gives you, not from what the code can do.</strong>
         Anything a competent developer could hand-roll per interface is not a reason to buy a
-        platform. See <a href="#logic">&sect;10</a> for when middleware is the answer to a
+        platform. See <a class="xref" href="#logic">section&nbsp;10</a> for when middleware is the answer to a
         <em>design</em> question.</p>
       </div>
 
@@ -1778,18 +1778,18 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td class="num">1&ndash;2</td><td>&sect;3 patterns + &sect;4 mechanisms, until the signal-word table is automatic. Drill the deck's Design questions</td></tr>
-            <tr><td class="num">3</td><td>&sect;5 API picker + Enterprise/Partner WSDL. Drill Design questions again</td></tr>
-            <tr><td class="num">4</td><td>&sect;6 events. Write out the retention / replay table from memory</td></tr>
-            <tr><td class="num">5</td><td>&sect;7 numbers. Cover the tables and reproduce them</td></tr>
-            <tr><td class="num">6&ndash;7</td><td>&sect;8 security. Drill the deck's Build questions</td></tr>
-            <tr><td class="num">8</td><td>&sect;9 data loads and locking</td></tr>
-            <tr><td class="num">9</td><td>&sect;10 middleware vs Salesforce; &sect;11 error handling and monitoring. Drill Maintain questions</td></tr>
-            <tr><td class="num">10</td><td><strong>&sect;12 &mdash; the under-trained 41%.</strong> Requirements checklist until you can produce it unprompted, then the ranking ladder. Drills 1 and 2. Your highest-yield day</td></tr>
-            <tr><td class="num">11</td><td><strong>&sect;12 continued</strong> &mdash; landscape triage on all three deck items until the four rules are automatic; the middleware and privacy shapes. Drills 3 and 4</td></tr>
-            <tr><td class="num">12</td><td>&sect;13 stale answers + &sect;14 distractor tells</td></tr>
+            <tr><td class="num">1&ndash;2</td><td><a class="xref" href="#patterns">Section&nbsp;3</a> patterns + <a class="xref" href="#mechanisms">section&nbsp;4</a> mechanisms, until the signal-word table is automatic. Drill the deck's Design questions</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#apis">Section&nbsp;5</a> API picker + Enterprise/Partner WSDL. Drill Design questions again</td></tr>
+            <tr><td class="num">4</td><td><a class="xref" href="#events">Section&nbsp;6</a> events. Write out the retention / replay table from memory</td></tr>
+            <tr><td class="num">5</td><td><a class="xref" href="#numbers">Section&nbsp;7</a> numbers. Cover the tables and reproduce them</td></tr>
+            <tr><td class="num">6&ndash;7</td><td><a class="xref" href="#security">Section&nbsp;8</a> security. Drill the deck's Build questions</td></tr>
+            <tr><td class="num">8</td><td><a class="xref" href="#volume">Section&nbsp;9</a> data loads and locking</td></tr>
+            <tr><td class="num">9</td><td><a class="xref" href="#logic">Section&nbsp;10</a> middleware vs Salesforce; <a class="xref" href="#errors">section&nbsp;11</a> error handling and monitoring. Drill Maintain questions</td></tr>
+            <tr><td class="num">10</td><td><strong><a class="xref" href="#gap">Section&nbsp;12</a> &mdash; the under-trained 41%.</strong> Requirements checklist until you can produce it unprompted, then the ranking ladder. Drills 1 and 2. Your highest-yield day</td></tr>
+            <tr><td class="num">11</td><td><strong><a class="xref" href="#gap">Section&nbsp;12</a> continued</strong> &mdash; landscape triage on all three deck items until the four rules are automatic; the middleware and privacy shapes. Drills 3 and 4</td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#stale">Section&nbsp;13</a> stale answers + <a class="xref" href="#tells">section&nbsp;14</a> distractor tells</td></tr>
             <tr><td class="num">13</td><td>Full deck run, timed at 90 s per question</td></tr>
-            <tr><td class="num">14</td><td>Re-read &sect;12 and &sect;13. Rest</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#gap">section&nbsp;12</a> and <a class="xref" href="#stale">section&nbsp;13</a>. Rest</td></tr>
           </tbody>
         </table>
       </div>

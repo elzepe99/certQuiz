@@ -636,7 +636,7 @@ html { scroll-behavior: smooth; }
         <p>Every answer in the deck has been checked against Salesforce's documentation, and its
         retriever and Data Library material is genuinely strong. But at 227
         questions against an exam of 60, <strong>35% of the deck is Prompt Engineering</strong>, a
-        20% domain, and a few named concepts are still absent. &sect;2 and &sect;11 are the sections
+        20% domain, and a few named concepts are still absent. <a class="xref" href="#weights">Section&nbsp;2</a> and <a class="xref" href="#stale">section&nbsp;11</a> are the sections
         that tell you where to spend your time.</p>
       </div>
 
@@ -721,12 +721,12 @@ html { scroll-behavior: smooth; }
         <p><strong>Governance and Observability plus Multi-Agent Orchestration are 15% of the exam
         &mdash; about nine questions &mdash; and 14 deck questions.</strong> In
         absolute terms the deck has more practice here than the exam has questions, but they are
-        still only 6% of the deck, so drilling in order meets them rarely. &sect;7 and &sect;8 still
+        still only 6% of the deck, so drilling in order meets them rarely. <a class="xref" href="#governance">Section&nbsp;7</a> and <a class="xref" href="#multiagent">section&nbsp;8</a> still
         carry what the deck does not.</p>
         <p><strong>AI Agents is matched in content as well as volume.</strong> The deck has Agent Script items (<code>run</code> versus
         <code>reasoning.actions</code>, <code>mutable</code>, <code>before_reasoning</code>,
         <code>available when</code>) and hybrid reasoning. Still missing: NGA by name, template
-        expressions, standard topics and the Voice channel. See &sect;5.</p>
+        expressions, standard topics and the Voice channel. See <a class="xref" href="#agents">section&nbsp;5</a>.</p>
       </div>
 
       <h4>How the boundaries were drawn</h4>
@@ -738,7 +738,7 @@ html { scroll-behavior: smooth; }
         analytics, optimization, event logs. Collapsing the two would hide how thin a 10% domain still
         is.</li>
         <li>The deck's <strong>fourteen packaged-Einstein-feature questions</strong> &mdash; map to <strong>no current sub-objective</strong>. They are filed under AI Agents as the nearest domain rather than put in
-        an escape-hatch bucket, and &sect;11 names them as the deck's stalest block.</li>
+        an escape-hatch bucket, and <a class="xref" href="#stale">section&nbsp;11</a> names them as the deck's stalest block.</li>
       </ol>
     </section>
 
@@ -1501,16 +1501,16 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th>Concept</th><th class="num-col">Deck items</th><th>Where to learn it</th></tr></thead>
           <tbody>
-            <tr><td><strong>Agent Script</strong> and its building blocks</td><td class="num">8</td><td>&sect;5</td></tr>
-            <tr><td><strong>Hybrid reasoning</strong></td><td class="num">2</td><td>&sect;5</td></tr>
-            <tr><td><strong>Multi-Agent architecture</strong> (SOMA)</td><td class="num">1</td><td>&sect;8</td></tr>
-            <tr><td><strong>A2A</strong> as an answer, not a distractor</td><td class="num">3</td><td>&sect;8</td></tr>
-            <tr><td><strong>Testing Center evaluations</strong></td><td class="num">3</td><td>&sect;6</td></tr>
-            <tr><td><strong>Canvas view and Script view</strong></td><td class="num">0</td><td>&sect;5 &mdash; wrong options only</td></tr>
-            <tr><td><strong>Next-generation authoring (NGA)</strong></td><td class="num">0</td><td>&sect;5</td></tr>
-            <tr><td><strong>Template expressions</strong> as a determinism mechanism</td><td class="num">0</td><td>&sect;5 &mdash; one wrong option</td></tr>
-            <tr><td><strong>Voice channel</strong></td><td class="num">0</td><td>&sect;5</td></tr>
-            <tr><td><strong>Standard topics</strong></td><td class="num">0</td><td>&sect;5</td></tr>
+            <tr><td><strong>Agent Script</strong> and its building blocks</td><td class="num">8</td><td><a class="xref" href="#agents">Section&nbsp;5</a></td></tr>
+            <tr><td><strong>Hybrid reasoning</strong></td><td class="num">2</td><td><a class="xref" href="#agents">Section&nbsp;5</a></td></tr>
+            <tr><td><strong>Multi-Agent architecture</strong> (SOMA)</td><td class="num">1</td><td><a class="xref" href="#multiagent">Section&nbsp;8</a></td></tr>
+            <tr><td><strong>A2A</strong> as an answer, not a distractor</td><td class="num">3</td><td><a class="xref" href="#multiagent">Section&nbsp;8</a></td></tr>
+            <tr><td><strong>Testing Center evaluations</strong></td><td class="num">3</td><td><a class="xref" href="#testing">Section&nbsp;6</a></td></tr>
+            <tr><td><strong>Canvas view and Script view</strong></td><td class="num">0</td><td><a class="xref" href="#agents">Section&nbsp;5</a> &mdash; wrong options only</td></tr>
+            <tr><td><strong>Next-generation authoring (NGA)</strong></td><td class="num">0</td><td><a class="xref" href="#agents">Section&nbsp;5</a></td></tr>
+            <tr><td><strong>Template expressions</strong> as a determinism mechanism</td><td class="num">0</td><td><a class="xref" href="#agents">Section&nbsp;5</a> &mdash; one wrong option</td></tr>
+            <tr><td><strong>Voice channel</strong></td><td class="num">0</td><td><a class="xref" href="#agents">Section&nbsp;5</a></td></tr>
+            <tr><td><strong>Standard topics</strong></td><td class="num">0</td><td><a class="xref" href="#agents">Section&nbsp;5</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -1572,21 +1572,21 @@ html { scroll-behavior: smooth; }
         Agent Script pages: Get Started, Language Characteristics, Agent Script Blocks, Flow of Control.
         Write a short script by hand with a variable, an if/else on <code>-&gt;</code>, an LLM
         instruction on <code>|</code>, and a subagent transition. Then drill the Agent Script items in
-        &sect;5's table. Learn NGA, template expressions and the Canvas and Script views from the docs;
+        <a class="xref" href="#agents">Section&nbsp;5</a>'s table. Learn NGA, template expressions and the Canvas and Script views from the docs;
         the deck does not test them.</li>
         <li><strong>Day 3 &middot; Multi-Agent Orchestration.</strong> Read the SOMA/MCP knowledge
         article end to end. Learn the five-term map, the ~8&ndash;10 topic threshold, Agent Cards, and
-        inbound-versus-outbound A2A. Then the deck's six items (&sect;8). Three exam questions.</li>
+        inbound-versus-outbound A2A. Then the deck's six items (<a class="xref" href="#multiagent">section&nbsp;8</a>). Three exam questions.</li>
         <li><strong>Day 4 &middot; Governance and Observability.</strong> Read the Observability
         articles. Memorise the two use cases, the effectiveness metrics, the four refresh cadences and
-        the agent-type support matrix. Then the deck's eight items (&sect;7). Six exam questions.</li>
+        the agent-type support matrix. Then the deck's eight items (<a class="xref" href="#governance">section&nbsp;7</a>). Six exam questions.</li>
         <li><strong>Day 5 &middot; Testing Center evaluations.</strong> Read <em>Choose Evaluations</em>.
         Three defaults, five quality metrics, the LLM judge, the Expected Response trap, and the Summer
-        '26 unmetered change. Then the three evaluation items in &sect;6.</li>
+        '26 unmetered change. Then the three evaluation items in <a class="xref" href="#testing">section&nbsp;6</a>.</li>
         <li><strong>Day 6 &middot; Retriever shapes the deck lacks.</strong> Ensemble, dynamic, the
         Playground, citations, image processing. Then work the deck's 39 Data 360 items.</li>
         <li><strong>Day 7 &middot; Consolidate week 1.</strong> Re-read your Agent Script notes and
-        &sect;8's decision rule.</li>
+        <a class="xref" href="#multiagent">Section&nbsp;8</a>'s decision rule.</li>
       </ol>
 
       <h4>Week 2 &mdash; the rest of the deck</h4>
@@ -1598,11 +1598,11 @@ html { scroll-behavior: smooth; }
         halves. It is 20% of the exam and 35% of the deck &mdash; above 85%, do not return to it.</li>
         <li><strong>Day 11 &middot; Testing and deployment.</strong> The deck's 19 items, then re-read
         Day 5.</li>
-        <li><strong>Day 12 &middot; &sect;11 in full.</strong> The renames, the concepts still missing,
+        <li><strong>Day 12 &middot; <a class="xref" href="#stale">section&nbsp;11</a> in full.</strong> The renames, the concepts still missing,
         the fourteen stale items, and the two exam-right, production-wrong questions.</li>
         <li><strong>Day 13 &middot; full deck in Blitz mode</strong>, options read aloud off. Note every
         miss.</li>
-        <li><strong>Day 14 &middot; only the misses</strong>, plus &sect;8's five-term map and &sect;7's
+        <li><strong>Day 14 &middot; only the misses</strong>, plus <a class="xref" href="#multiagent">section&nbsp;8</a>'s five-term map and <a class="xref" href="#governance">section&nbsp;7</a>'s
         cadence table.</li>
       </ol>
     </section>

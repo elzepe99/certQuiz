@@ -596,7 +596,7 @@ html { scroll-behavior: smooth; }
       outline and the documentation those questions cite. The exam is aligned to <strong>Summer '26</strong>
       &mdash; the most current of any exam in this app &mdash; so the risk runs the same way as the
       Administrator guide: not that the exam tests retired features, but that <strong>the deck still keys
-      some</strong>. &sect;11 lists all ten.
+      some</strong>. <a class="xref" href="#stale">Section&nbsp;11</a> lists all ten.
     </p>
     <dl class="vitals">
       <div class="vital"><dt>Questions</dt><dd>60<span class="sub">+5 unscored</span></dd></div>
@@ -700,7 +700,7 @@ html { scroll-behavior: smooth; }
         Reading all 222 against the Summer '26 sub-objectives, <strong>seven have no deck item</strong>, and
         all seven are the objectives added or reworded in the last two years. And in the other direction,
         <strong>ten deck items key Workflow Rules or Process Builder</strong> &mdash; 4.5% of the deck on features
-        the outline has dropped (&sect;11).</p>
+        the outline has dropped (<a class="xref" href="#stale">section&nbsp;11</a>).</p>
       </div>
 
       <h3>Seven objectives with no deck item</h3>
@@ -713,7 +713,7 @@ html { scroll-behavior: smooth; }
         <li>A <strong>deployment plan</strong> as a sequence &mdash; order, validation, testing, back-out.</li>
         <li><strong>External data sources</strong> beyond one indirect-lookup item &mdash; Salesforce Connect adapters and external-object limits.</li>
       </ol>
-      <p>&sect;6 and &sect;9 carry the uncovered objectives from the documentation.</p>
+      <p><a class="xref" href="#flow">Section&nbsp;6</a> and <a class="xref" href="#deploy">section&nbsp;9</a> carry the uncovered objectives from the documentation.</p>
 
       <h3>What the deck's 222 do rehearse well</h3>
       <p>Relationship selection and its implications (24 items &mdash; the single strongest area), roll-up
@@ -1073,7 +1073,7 @@ html { scroll-behavior: smooth; }
         <li><strong>A roll-up across a lookup.</strong> Any option that summarises through a lookup, uses AVG, or rolls up a formula with <code>TODAY()</code> in it.</li>
         <li><strong>A formula for a value that must not change</strong> &mdash; or a formula that reads child records.</li>
         <li><strong>Required in the wrong place.</strong> Layout-required for a conditional requirement; a validation rule for a delete.</li>
-        <li><strong>Retired automation offered as current.</strong> Workflow Rules and Process Builder in a Summer '26 option set are distractors; Flow is the answer (&sect;11). "Before-save flow" for anything beyond the triggering record's fields.</li>
+        <li><strong>Retired automation offered as current.</strong> Workflow Rules and Process Builder in a Summer '26 option set are distractors; Flow is the answer (<a class="xref" href="#stale">section&nbsp;11</a>). "Before-save flow" for anything beyond the triggering record's fields.</li>
         <li><strong>Approval process capabilities invented.</strong> "Automatic submission in the entry criteria", creating or deleting records as an approval action.</li>
         <li><strong>Access one layer off.</strong> A sharing rule for a field; FLS for a component; a permission set for a <em>default</em> record type; sharing the detail instead of the master; OWD Public when the aim is restriction.</li>
         <li><strong>Profile edit for one user.</strong> A permission set is always the answer for one person's extra access.</li>
@@ -1122,7 +1122,7 @@ html { scroll-behavior: smooth; }
             <tr><td>Process Builder capabilities, recursion, considerations</td><td>Process Builder</td><td>The principles &mdash; avoid loops, combine actions, one automation per context &mdash; apply to <strong>Flow</strong>; the tool itself is retired</td></tr>
             <tr><td>Workflow rule limits and re-evaluation loops</td><td>Workflow rules</td><td>Same shape in flows: entry conditions and <em>run only when a record is updated to meet the condition</em></td></tr>
             <tr><td>Workflow field update vs validation rule, what field updates ignore</td><td>Workflow field updates</td><td>Field updates in <strong>flows</strong> behave the same way in the save order</td></tr>
-            <tr><td>Classic approval processes (many items)</td><td>Still correct</td><td>The outline keeps "approval process" and adds <strong>Flow Approval Processes</strong> for multi-stage, multi-system reviews (&sect;6)</td></tr>
+            <tr><td>Classic approval processes (many items)</td><td>Still correct</td><td>The outline keeps "approval process" and adds <strong>Flow Approval Processes</strong> for multi-stage, multi-system reviews (<a class="xref" href="#flow">section&nbsp;6</a>)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1141,20 +1141,20 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>&sect;4 relationships table until every row's implications are automatic; conversions. Drill data-modeling items</td></tr>
-            <tr><td class="num">2</td><td>&sect;4 field types and type changes; import/export; Salesforce Connect. Drill the rest of the domain</td></tr>
-            <tr><td class="num">3</td><td>&sect;3 access layers and the sharing table; troubleshoot "who can see what" from the deck</td></tr>
-            <tr><td class="num">4</td><td>&sect;3 report types, formats, dashboards &mdash; the dynamic-dashboard limits from memory</td></tr>
-            <tr><td class="num"><strong>5</strong></td><td><strong>&sect;5 formulas, roll-ups, validation rules</strong> &mdash; write the roll-up rules and the validation-rule truth table from memory</td></tr>
-            <tr><td class="num"><strong>6</strong></td><td><strong>&sect;6 flow types and the after-save catalogue</strong>; re-answer every Process Builder item the Flow way</td></tr>
-            <tr><td class="num"><strong>7</strong></td><td><strong>&sect;6 approvals &mdash; classic and Flow Approval Processes; monitoring and troubleshooting; Agentforce</strong></td></tr>
-            <tr><td class="num">8</td><td>&sect;7 App Builder components, visibility, activation. Drill UI items</td></tr>
-            <tr><td class="num">9</td><td>&sect;7 buttons, actions, mobile; the utility bar. Drill again</td></tr>
-            <tr><td class="num"><strong>10</strong></td><td><strong>&sect;9 deployment</strong> &mdash; the sandbox table, change-set rules, packages, and the deployment plan from memory</td></tr>
-            <tr><td class="num">11</td><td>&sect;8 numbers (cover and reproduce); &sect;11 the deck-older-than-exam list</td></tr>
-            <tr><td class="num">12</td><td>&sect;10 tells; re-drill every item you missed</td></tr>
+            <tr><td class="num">1</td><td><a class="xref" href="#data">Section&nbsp;4</a> relationships table until every row's implications are automatic; conversions. Drill data-modeling items</td></tr>
+            <tr><td class="num">2</td><td><a class="xref" href="#data">Section&nbsp;4</a> field types and type changes; import/export; Salesforce Connect. Drill the rest of the domain</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#fundamentals">Section&nbsp;3</a> access layers and the sharing table; troubleshoot "who can see what" from the deck</td></tr>
+            <tr><td class="num">4</td><td><a class="xref" href="#fundamentals">Section&nbsp;3</a> report types, formats, dashboards &mdash; the dynamic-dashboard limits from memory</td></tr>
+            <tr><td class="num"><strong>5</strong></td><td><strong><a class="xref" href="#logic">Section&nbsp;5</a> formulas, roll-ups, validation rules</strong> &mdash; write the roll-up rules and the validation-rule truth table from memory</td></tr>
+            <tr><td class="num"><strong>6</strong></td><td><strong><a class="xref" href="#flow">Section&nbsp;6</a> flow types and the after-save catalogue</strong>; re-answer every Process Builder item the Flow way</td></tr>
+            <tr><td class="num"><strong>7</strong></td><td><strong><a class="xref" href="#flow">Section&nbsp;6</a> approvals &mdash; classic and Flow Approval Processes; monitoring and troubleshooting; Agentforce</strong></td></tr>
+            <tr><td class="num">8</td><td><a class="xref" href="#ui">Section&nbsp;7</a> App Builder components, visibility, activation. Drill UI items</td></tr>
+            <tr><td class="num">9</td><td><a class="xref" href="#ui">Section&nbsp;7</a> buttons, actions, mobile; the utility bar. Drill again</td></tr>
+            <tr><td class="num"><strong>10</strong></td><td><strong><a class="xref" href="#deploy">Section&nbsp;9</a> deployment</strong> &mdash; the sandbox table, change-set rules, packages, and the deployment plan from memory</td></tr>
+            <tr><td class="num">11</td><td><a class="xref" href="#numbers">Section&nbsp;8</a> numbers (cover and reproduce); <a class="xref" href="#stale">section&nbsp;11</a> the deck-older-than-exam list</td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#tells">Section&nbsp;10</a> tells; re-drill every item you missed</td></tr>
             <tr><td class="num">13</td><td>Full deck run, timed at 105 seconds a question &mdash; 222 items is two sittings</td></tr>
-            <tr><td class="num">14</td><td>Re-read &sect;6 and &sect;11. Rest</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#flow">section&nbsp;6</a> and <a class="xref" href="#stale">section&nbsp;11</a>. Rest</td></tr>
           </tbody>
         </table>
       </div>

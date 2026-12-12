@@ -587,7 +587,7 @@ html { scroll-behavior: smooth; }
     <p class="standfirst">
       Built from the 154 questions in the practice deck, cross-checked against the official exam
       outline and the documentation those questions cite. This guide runs the opposite way from the
-      others: the exam is <strong>newer</strong> than much of the deck, so <strong>read &sect;12 before you sit
+      others: the exam is <strong>newer</strong> than much of the deck, so <strong>read <a class="xref" href="#stale">section&nbsp;12</a> before you sit
       it</strong> &mdash; that is where the deck still keys features the exam has moved past.
     </p>
     <dl class="vitals">
@@ -711,7 +711,7 @@ html { scroll-behavior: smooth; }
         <li><strong>Campaign</strong> mechanics &mdash; member statuses, hierarchies.</li>
         <li>Salesforce <strong>mobile app branding</strong> and the app menu.</li>
       </ol>
-      <p><a href="#productivity">&sect;7</a>, <a href="#data">&sect;8</a> and <a href="#agentforce">&sect;10</a>
+      <p><a class="xref" href="#productivity">Section&nbsp;7</a>, <a class="xref" href="#data">section&nbsp;8</a> and <a class="xref" href="#agentforce">section&nbsp;10</a>
       cover those from the documentation. The deck is strongest on sharing and security controls
       (20+ items), relationships and field behaviour (12), the case toolkit (10) and Flow selection
       (12) &mdash; know why each of those is keyed the way it is and the Configuration, Object Manager and
@@ -861,7 +861,7 @@ html { scroll-behavior: smooth; }
       <ul>
         <li><strong>Conversion</strong> creates an Account, Contact and (optionally) Opportunity; standard fields map automatically, <strong>custom fields need a mapping</strong> in Lead Settings and a matching target field. Converting from the <strong>campaign member</strong> page keeps the campaign history.</li>
         <li><strong>Lead assignment rules</strong> route on create to a user or queue; one active rule, ordered entries, first match wins. Web-to-Lead (500 per day) and the API can invoke it.</li>
-        <li>Lead auto-response rules, queues, Path, duplicate rules (&sect;8).</li>
+        <li>Lead auto-response rules, queues, Path, duplicate rules (<a class="xref" href="#data">section&nbsp;8</a>).</li>
       </ul>
 
       <h3>Opportunities and the sales process</h3>
@@ -907,7 +907,7 @@ html { scroll-behavior: smooth; }
         </table>
       </div>
       <p><strong>Einstein for Service</strong> adds case classification, reply and article recommendations, and
-      Agentforce Service Agent (&sect;10). Case teams, case hierarchies, the Service Console and Case Path
+      Agentforce Service Agent (<a class="xref" href="#agentforce">section&nbsp;10</a>). Case teams, case hierarchies, the Service Console and Case Path
       round out the toolkit.</p>
     </section>
 
@@ -941,7 +941,7 @@ html { scroll-behavior: smooth; }
       <ul>
         <li><strong>Managed packages</strong> are upgradeable, namespaced and locked; <strong>unmanaged</strong> packages are editable templates with no upgrade path. Publishers are Salesforce partners who pass security review; <strong>Salesforce Labs</strong> apps are free.</li>
         <li>Install for admins only / all users / specific profiles; in a <strong>sandbox</strong>, change <code>login</code> to <code>test</code> in the install URL, and the package disappears on refresh unless production has it.</li>
-        <li>Beyond apps: <strong>consultants and developers</strong>, industry <strong>solution templates</strong>, flow solutions; pre-built <strong>CRM Dashboards</strong>. <strong>AgentExchange</strong> publishes agent templates, topics, actions and prompt templates (&sect;10).</li>
+        <li>Beyond apps: <strong>consultants and developers</strong>, industry <strong>solution templates</strong>, flow solutions; pre-built <strong>CRM Dashboards</strong>. <strong>AgentExchange</strong> publishes agent templates, topics, actions and prompt templates (<a class="xref" href="#agentforce">section&nbsp;10</a>).</li>
       </ul>
     </section>
 
@@ -1010,8 +1010,8 @@ html { scroll-behavior: smooth; }
             <tr><td>Sign-off by specific people, in order, with rejection handling</td><td><strong>Approval process</strong></td></tr>
             <tr><td>Anything else &mdash; records, email, actions, screens, schedules, reacting to a change</td><td><strong>Flow</strong></td></tr>
             <tr><td>Block a bad save</td><td><strong>Validation rule</strong> (not automation)</td></tr>
-            <tr><td>Conversational, natural-language help</td><td><strong>Agentforce</strong> (&sect;10)</td></tr>
-            <tr><td>Workflow Rules / Process Builder</td><td><strong>Not on the Summer '25 outline</strong> &mdash; see &sect;12</td></tr>
+            <tr><td>Conversational, natural-language help</td><td><strong>Agentforce</strong> (<a class="xref" href="#agentforce">section&nbsp;10</a>)</td></tr>
+            <tr><td>Workflow Rules / Process Builder</td><td><strong>Not on the Summer '25 outline</strong> &mdash; see <a class="xref" href="#stale">section&nbsp;12</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -1150,7 +1150,7 @@ html { scroll-behavior: smooth; }
             <tr><td>"Two-factor authentication for User Interface / API Logins"</td><td>2FA permission names</td><td><strong>Multi-Factor Authentication</strong> permissions; MFA is required and auto-enabled for direct logins</td></tr>
             <tr><td>"Stage Setup Flow"</td><td>Leads and Opportunities</td><td>No longer documented under that name; lead status and opportunity stage setup live with Path</td></tr>
             <tr><td>"Einstein Analytics" as a dashboard option</td><td>Distractor</td><td>The product is <strong>CRM Analytics</strong></td></tr>
-            <tr><td>The seven Agentforce items</td><td>Instructions, prompts, deactivation</td><td>Current &mdash; but the outline also tests <strong>permissions, security and testing</strong>, which the deck does not (&sect;10)</td></tr>
+            <tr><td>The seven Agentforce items</td><td>Instructions, prompts, deactivation</td><td>Current &mdash; but the outline also tests <strong>permissions, security and testing</strong>, which the deck does not (<a class="xref" href="#agentforce">section&nbsp;10</a>)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1172,7 +1172,7 @@ html { scroll-behavior: smooth; }
         <li><strong>The relationship that does the opposite.</strong> Master-detail when children must survive; lookup when orphans must be impossible.</li>
         <li><strong>Required in the wrong place.</strong> Layout-required for "every record however created"; field-required for a conditional rule.</li>
         <li><strong>The running-user confusion.</strong> A specified running user shows <em>their</em> data to everyone &mdash; the cure for restricted reps needing totals and the cause of reps seeing too much.</li>
-        <li><strong>Retired automation offered as current.</strong> Workflow Rules and Process Builder on a Summer '25 exam are distractors &mdash; Flow is the answer (&sect;12).</li>
+        <li><strong>Retired automation offered as current.</strong> Workflow Rules and Process Builder on a Summer '25 exam are distractors &mdash; Flow is the answer (<a class="xref" href="#stale">section&nbsp;12</a>).</li>
         <li><strong>Delete instead of deactivate; deactivate instead of freeze.</strong> Users are never deleted; freezing is the temporary block.</li>
         <li><strong>Login IP vs trusted IP.</strong> Profile ranges <em>deny</em>; trusted ranges <em>skip verification</em>.</li>
         <li><strong>A product name that does not exist.</strong> "Private Chatter Channel", "Ticket", "Request", "Custom variable", "Search Layout Editor" for related-list columns.</li>
@@ -1204,20 +1204,20 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>&sect;3 company settings, users and what blocks deactivation; the security controls table. Drill Configuration items</td></tr>
-            <tr><td class="num">2</td><td>&sect;3 sharing model steps 1&ndash;8 and profiles vs permission sets until both tables are automatic</td></tr>
-            <tr><td class="num">3</td><td>&sect;4 relationships, field behaviour, record types and Lightning pages. Drill Object Manager items</td></tr>
-            <tr><td class="num">4</td><td>&sect;5 leads, opportunities, campaigns; &sect;6 the case toolkit table cover-and-reproduce</td></tr>
-            <tr><td class="num"><strong>5</strong></td><td><strong>&sect;8 moving data and validation tools</strong> &mdash; the import/export table and the duplicate-rule limits from memory</td></tr>
-            <tr><td class="num"><strong>6</strong></td><td><strong>&sect;8 reports and dashboards</strong> &mdash; report types, joined reports, cross filters, running user, dynamic dashboard limits. The exam's biggest domain</td></tr>
-            <tr><td class="num">7</td><td>&sect;9 tool-selection table, Flow types, order of execution. Drill Automation items &mdash; and re-answer every Process Builder item the Summer '25 way</td></tr>
-            <tr><td class="num">8</td><td>&sect;9 approval processes; the Default Workflow User</td></tr>
-            <tr><td class="num"><strong>9</strong></td><td><strong>&sect;7 Productivity</strong> &mdash; Chatter group types, mobile navigation and branding, managed vs unmanaged packages</td></tr>
-            <tr><td class="num"><strong>10</strong></td><td><strong>&sect;10 Agentforce</strong> &mdash; agent anatomy, instruction rules, deactivation behaviour, permissions and testing</td></tr>
-            <tr><td class="num">11</td><td>&sect;11 numbers (cover and reproduce); &sect;12 the deck-older-than-exam list</td></tr>
-            <tr><td class="num">12</td><td>&sect;13 tells; re-drill every item you missed</td></tr>
+            <tr><td class="num">1</td><td><a class="xref" href="#config">Section&nbsp;3</a> company settings, users and what blocks deactivation; the security controls table. Drill Configuration items</td></tr>
+            <tr><td class="num">2</td><td><a class="xref" href="#config">Section&nbsp;3</a> sharing model steps 1&ndash;8 and profiles vs permission sets until both tables are automatic</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#objects">Section&nbsp;4</a> relationships, field behaviour, record types and Lightning pages. Drill Object Manager items</td></tr>
+            <tr><td class="num">4</td><td><a class="xref" href="#sales">Section&nbsp;5</a> leads, opportunities, campaigns; <a class="xref" href="#service">section&nbsp;6</a> the case toolkit table cover-and-reproduce</td></tr>
+            <tr><td class="num"><strong>5</strong></td><td><strong><a class="xref" href="#data">Section&nbsp;8</a> moving data and validation tools</strong> &mdash; the import/export table and the duplicate-rule limits from memory</td></tr>
+            <tr><td class="num"><strong>6</strong></td><td><strong><a class="xref" href="#data">Section&nbsp;8</a> reports and dashboards</strong> &mdash; report types, joined reports, cross filters, running user, dynamic dashboard limits. The exam's biggest domain</td></tr>
+            <tr><td class="num">7</td><td><a class="xref" href="#automation">Section&nbsp;9</a> tool-selection table, Flow types, order of execution. Drill Automation items &mdash; and re-answer every Process Builder item the Summer '25 way</td></tr>
+            <tr><td class="num">8</td><td><a class="xref" href="#automation">Section&nbsp;9</a> approval processes; the Default Workflow User</td></tr>
+            <tr><td class="num"><strong>9</strong></td><td><strong><a class="xref" href="#productivity">Section&nbsp;7</a> Productivity</strong> &mdash; Chatter group types, mobile navigation and branding, managed vs unmanaged packages</td></tr>
+            <tr><td class="num"><strong>10</strong></td><td><strong><a class="xref" href="#agentforce">Section&nbsp;10</a> Agentforce</strong> &mdash; agent anatomy, instruction rules, deactivation behaviour, permissions and testing</td></tr>
+            <tr><td class="num">11</td><td><a class="xref" href="#numbers">Section&nbsp;11</a> numbers (cover and reproduce); <a class="xref" href="#stale">section&nbsp;12</a> the deck-older-than-exam list</td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#tells">Section&nbsp;13</a> tells; re-drill every item you missed</td></tr>
             <tr><td class="num">13</td><td>Full deck run, timed at 105 seconds a question</td></tr>
-            <tr><td class="num">14</td><td>Re-read &sect;8, &sect;10 and &sect;12. Rest</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#data">section&nbsp;8</a>, <a class="xref" href="#agentforce">section&nbsp;10</a> and <a class="xref" href="#stale">section&nbsp;12</a>. Rest</td></tr>
           </tbody>
         </table>
       </div>
@@ -1268,7 +1268,7 @@ html { scroll-behavior: smooth; }
       <ul class="linklist">
         <li><a href="https://help.salesforce.com/s/articleView?id=sf.faq_data_import_wizard_what_kind_objects.htm&language=en_US&type=5">What Kind of Objects Can I Import?</a>, <a href="https://help.salesforce.com/s/articleView?id=sf.admin_massdelete.htm&language=en_US&type=5">Delete Multiple Records and Reports</a>, <a href="https://help.salesforce.com/s/articleView?id=xcloud.admin_exportdata.htm&language=en_US&type=5">Export Backup Data from Salesforce</a></li>
         <li><a href="https://help.salesforce.com/s/articleView?id=sf.duplicate_rules_overview.htm&language=en_US&type=5">Things to Know About Duplicate Rules</a> &mdash; <span class="why">5 rules per object, 3 matching rules per rule.</span></li>
-        <li><a href="https://help.salesforce.com/s/articleView?id=analytics.rd_reports_dashboards_limits.htm&language=en_US&type=5">Reports and Dashboards Limits and Allocations</a> &mdash; <span class="why">the allocations table and every report and dashboard limit in &sect;11.</span></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=analytics.rd_reports_dashboards_limits.htm&language=en_US&type=5">Reports and Dashboards Limits and Allocations</a> &mdash; <span class="why">the allocations table and every report and dashboard limit in <a class="xref" href="#numbers">section&nbsp;11</a>.</span></li>
         <li><a href="https://help.salesforce.com/s/articleView?id=analytics.dashboards_dynamic_overview.htm&language=en_US&type=5">Dynamic Dashboards</a> &mdash; <span class="why">5 / 10 / 3 and the four considerations</span> &mdash; and <a href="https://help.salesforce.com/s/articleView?id=analytics.dashboards_view_as_overview.htm&language=en_US&type=5">View Dashboards As</a></li>
         <li><a href="https://help.salesforce.com/s/articleView?id=sf.reports_bucketing_overview.htm&language=en_US&type=5">Bucket Your Report Data</a>, <a href="https://help.salesforce.com/s/articleView?id=sf.reports_hide_report_types.htm&language=en_US&type=5">Hide Report Types</a>, <a href="https://help.salesforce.com/s/articleView?id=analytics.analytics_sharing_permissions.htm&language=en_US&type=5">Report and Dashboard Folder Sharing Permissions</a></li>
       </ul>

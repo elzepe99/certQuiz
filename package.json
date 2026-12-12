@@ -16,7 +16,8 @@
     "test:richtext": "node scripts/test-richtext.mjs",
     "test:sets": "node scripts/test-sets.mjs",
     "test:blitz": "node scripts/test-blitz.mjs",
-    "test:rush": "node scripts/test-rush.mjs"
+    "test:rush": "node scripts/test-rush.mjs",
+    "test:progress": "node scripts/test-progress.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

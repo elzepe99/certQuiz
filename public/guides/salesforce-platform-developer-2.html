@@ -594,7 +594,7 @@ html { scroll-behavior: smooth; }
     <p class="standfirst">
       Built from the 145 questions in the practice deck, cross-checked against the official exam
       outline and the documentation those questions cite. Every fact here traces to a rendered
-      Salesforce page. <strong>Read &sect;8 and &sect;12 before you sit the exam</strong> &mdash; they
+      Salesforce page. <strong>Read <a class="xref" href="#fundamentals">section&nbsp;8</a> and <a class="xref" href="#performance">section&nbsp;12</a> before you sit the exam</strong> &mdash; they
       cover the third of the outline the deck never asks about.
     </p>
     <dl class="vitals">
@@ -642,7 +642,7 @@ html { scroll-behavior: smooth; }
         <p>The item bank is pinned to the <strong>Winter '24</strong> release (API 59.0). Anything
         Salesforce has since retired, renamed or reversed is still tested the old way: Process
         Builder is still a valid automation answer, <code>WITH SECURITY_ENFORCED</code> is still the
-        security clause the exam keys, and Apex still "runs in system mode by default". &sect;14
+        security clause the exam keys, and Apex still "runs in system mode by default". <a class="xref" href="#stale">Section&nbsp;14</a>
         lists every case. Answer as of Winter '24.</p>
       </div>
 
@@ -756,7 +756,7 @@ html { scroll-behavior: smooth; }
         rehearsed trigger patterns, async Apex and Lightning components thoroughly, and seen almost
         nothing on multi-currency, sharing objects, custom settings, Platform Cache, Continuations
         or query selectivity thresholds.</p>
-        <p><a href="#fundamentals">&sect;8</a> and <a href="#performance">&sect;12</a> cover that ground
+        <p><a class="xref" href="#fundamentals">Section&nbsp;8</a> and <a class="xref" href="#performance">section&nbsp;12</a> cover that ground
         from the documentation, because the deck can't.</p>
       </div>
 
@@ -997,7 +997,7 @@ html { scroll-behavior: smooth; }
             <tr><td><code>FOR UPDATE</code></td><td>Locks the returned records for the transaction; others wait</td><td><strong>No <code>ORDER BY</code></strong> with <code>FOR UPDATE</code>; locks release at commit</td></tr>
             <tr><td><code>FOR VIEW</code> / <code>FOR REFERENCE</code></td><td>Updates <code>LastViewedDate</code> / <code>LastReferencedDate</code> for Recent Items</td><td>&mdash;</td></tr>
             <tr><td><code>TYPEOF &hellip; WHEN &hellip; THEN &hellip; END</code></td><td>Polymorphic fields (<code>Task.What</code>, <code>Event.Who</code>) select different fields per type</td><td>SELECT only</td></tr>
-            <tr><td><code>WITH SECURITY_ENFORCED</code></td><td>Throws <code>QueryException</code> if any selected field or object is not accessible</td><td><strong>The exam's answer</strong> for FLS in a query; see &sect;14 for <code>WITH USER_MODE</code></td></tr>
+            <tr><td><code>WITH SECURITY_ENFORCED</code></td><td>Throws <code>QueryException</code> if any selected field or object is not accessible</td><td><strong>The exam's answer</strong> for FLS in a query; see <a class="xref" href="#stale">section&nbsp;14</a> for <code>WITH USER_MODE</code></td></tr>
             <tr><td><code>WITH USER_MODE</code> / <code>WITH SYSTEM_MODE</code></td><td>Enforce (or bypass) sharing <strong>and</strong> FLS on the query, whatever the class keyword</td><td>Newer; the recommended clause today</td></tr>
             <tr><td><code>USING SCOPE mine / team / everything</code></td><td>Ownership scopes</td><td>&mdash;</td></tr>
             <tr><td><code>GROUP BY</code> / <code>ROLLUP</code> / <code>CUBE</code>, <code>HAVING</code></td><td>Aggregates into <code>AggregateResult</code>; <code>ar.get('expr0')</code> or aliases</td><td>2,000-row cap on grouped results</td></tr>
@@ -1072,7 +1072,7 @@ html { scroll-behavior: smooth; }
         <li><strong>SOAP callouts</strong>: import the WSDL with <strong>WSDL2Apex</strong>; mock with <code>WebServiceMock</code>.</li>
         <li><strong>JSON</strong>: <code>JSON.serialize</code>, <code>JSON.deserialize(str, Type.class)</code>, <code>JSON.deserializeUntyped</code> &rarr; <code>Map&lt;String, Object&gt;</code>, <code>JSONParser</code> / <code>JSONGenerator</code>. <strong>XML</strong>: <code>Dom.Document</code>, <code>XmlStreamReader</code>.</li>
         <li>Limits: <strong>100</strong> callouts, <strong>120 s</strong> cumulative, <strong>10 s default</strong> timeout raised by <code>setTimeout()</code> to 120 s; request/response <strong>6 MB</strong> sync / <strong>12 MB</strong> async, counted toward heap.</li>
-        <li>Never synchronously from a trigger; never with pending DML; fine from a controller, Queueable, future, batch <code>execute</code>, or a <strong>Continuation</strong> (&sect;12).</li>
+        <li>Never synchronously from a trigger; never with pending DML; fine from a controller, Queueable, future, batch <code>execute</code>, or a <strong>Continuation</strong> (<a class="xref" href="#performance">section&nbsp;12</a>).</li>
       </ul>
 
       <h3>Inbound: exposing Salesforce</h3>
@@ -1273,7 +1273,7 @@ html { scroll-behavior: smooth; }
       <code>loadScript(this, lib + '/x.js')</code> / <code>loadStyle</code> from
       <code>lightning/platformResourceLoader</code>. Other modules: <code>@salesforce/schema/Account.Name</code>,
       <code>@salesforce/user/Id</code>, <code>@salesforce/client/formFactor</code> (<code>Large</code> /
-      <code>Medium</code> / <code>Small</code>), <code>@salesforce/apexContinuation/&hellip;</code> (&sect;12).</p>
+      <code>Medium</code> / <code>Small</code>), <code>@salesforce/apexContinuation/&hellip;</code> (<a class="xref" href="#performance">section&nbsp;12</a>).</p>
 
       <p><strong>Form factor</strong>:
       <code>lightning-layout</code> + <code>lightning-layout-item</code> are a mobile-first 12-column grid;
@@ -1556,7 +1556,7 @@ html { scroll-behavior: smooth; }
         <li>Nested loops where a <code>Map</code> lookup would do; <code>List.contains()</code> in a loop instead of a <code>Set</code>.</li>
         <li><code>Schema.getGlobalDescribe()</code> per iteration; describes not cached.</li>
         <li>Selecting fields never used; loading rows to count them; loading everything to update some.</li>
-        <li>Non-selective filters on large objects (&sect;12b).</li>
+        <li>Non-selective filters on large objects (<a class="xref" href="#performance">section&nbsp;12b</a>).</li>
         <li>Large collections in Visualforce view state; batch instance variables without needing <code>Database.Stateful</code>.</li>
         <li>A recursion guard declared but never checked; a static flag never reset across a batch <code>execute</code>.</li>
         <li>Synchronous callouts where the user is not waiting, or in a loop.</li>
@@ -1676,7 +1676,7 @@ html { scroll-behavior: smooth; }
       <p class="lede">Patterns in how this exam writes wrong answers, drawn from the deck's questions.</p>
       <ol class="prose">
         <li><strong>A fabricated API member.</strong> <code>Test.fixedSearchResults()</code>, <code>@createData</code>, <code>Date.paras</code>, <code>Schema.getCustomObjects()</code>, <code>getObjectType()</code> returning 'Custom', <code>lightning-error</code>, <code>aura:messages</code>, <code>tablet-device-size</code>. If you have never seen the identifier, it does not exist &mdash; the real one is usually one option away.</li>
-        <li><strong>A fabricated number stated confidently.</strong> "50 records per future call", "10-second ceiling", "100 (sync), 200 (async) DML statements". Every number in an option is checkable against &sect;13.</li>
+        <li><strong>A fabricated number stated confidently.</strong> "50 records per future call", "10-second ceiling", "100 (sync), 200 (async) DML statements". Every number in an option is checkable against <a class="xref" href="#numbers">section&nbsp;13</a>.</li>
         <li><strong>The right tool in the wrong place.</strong> <code>Test.setMock</code> <em>after</em> the call; <code>startTest</code> around the <em>insert</em> instead of the callout; <code>@AuraEnabled</code> on the class or on line 08 instead of the method; <code>actionFunction</code> <em>inside</em> <code>selectOptions</code>. Position is part of the answer on code items.</li>
         <li><strong>Broader than needed.</strong> "Make the class <code>global</code>" when <code>public static</code> is the defect; "delete and recreate the component"; "refresh the sandbox"; "disable all flows and re-enable one at a time".</li>
         <li><strong>Fixing security by weakening it.</strong> <code>without sharing</code> to make a query return rows; <code>SeeAllData=true</code> to make a test pass; "remove the Apex class from the integration user's profile"; "deactivate the trigger before the integration runs". When the stem says "preserving security" or "minimal impact to business logic", the option that removes a safeguard is wrong.</li>
@@ -1709,20 +1709,20 @@ html { scroll-behavior: smooth; }
         <table>
           <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>&sect;3 order of execution until you can write the 18 steps from memory; &sect;4 trigger rules. Drill the deck's trigger items</td></tr>
-            <tr><td class="num">2</td><td>&sect;4 error handling and the callout/DML rule; &sect;5 async table. Drill async items</td></tr>
-            <tr><td class="num">3</td><td>&sect;6 SOQL keywords and dynamic Apex; &sect;7 platform events. Drill integration items</td></tr>
-            <tr><td class="num"><strong>4</strong></td><td><strong>&sect;8a localization and multi-currency</strong> &mdash; no deck items exist; write out the <code>CurrencyIsoCode</code> / <code>convertCurrency</code> / ACM rules and the label and locale surfaces from memory</td></tr>
-            <tr><td class="num"><strong>5</strong></td><td><strong>&sect;8b sharing objects</strong> &mdash; draw a <code>__Share</code> row with its four fields and the <code>RowCause</code> rules; &sect;8c custom metadata vs settings, cover and reproduce</td></tr>
-            <tr><td class="num">6</td><td>&sect;9a LWC wiring, lifecycle, events, LMS, surfacing. Drill UI items</td></tr>
-            <tr><td class="num">7</td><td>&sect;9b Aura, &sect;9c Visualforce actions and view state, &sect;9d framework choice. Drill UI items again</td></tr>
-            <tr><td class="num">8</td><td>&sect;10 testing choreography; <strong>write a <code>StubProvider</code></strong> from memory; Jest structure</td></tr>
-            <tr><td class="num">9</td><td>&sect;11 debugging tools and deployment; scratch orgs, packages, test levels</td></tr>
-            <tr><td class="num"><strong>10</strong></td><td><strong>&sect;12 Performance</strong> &mdash; selectivity thresholds, Platform Cache, and a <code>Continuation</code> written from memory. Your highest-yield day after day 4</td></tr>
-            <tr><td class="num">11</td><td>&sect;12e inefficiency checklist against every code item in the deck</td></tr>
-            <tr><td class="num">12</td><td>&sect;13 numbers (cover and reproduce), &sect;14 stale answers, &sect;15 tells</td></tr>
+            <tr><td class="num">1</td><td><a class="xref" href="#order">Section&nbsp;3</a> order of execution until you can write the 18 steps from memory; <a class="xref" href="#triggers">section&nbsp;4</a> trigger rules. Drill the deck's trigger items</td></tr>
+            <tr><td class="num">2</td><td><a class="xref" href="#triggers">Section&nbsp;4</a> error handling and the callout/DML rule; <a class="xref" href="#async">section&nbsp;5</a> async table. Drill async items</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#soql">Section&nbsp;6</a> SOQL keywords and dynamic Apex; <a class="xref" href="#integration">section&nbsp;7</a> platform events. Drill integration items</td></tr>
+            <tr><td class="num"><strong>4</strong></td><td><strong><a class="xref" href="#fundamentals">Section&nbsp;8a</a> localization and multi-currency</strong> &mdash; no deck items exist; write out the <code>CurrencyIsoCode</code> / <code>convertCurrency</code> / ACM rules and the label and locale surfaces from memory</td></tr>
+            <tr><td class="num"><strong>5</strong></td><td><strong><a class="xref" href="#fundamentals">Section&nbsp;8b</a> sharing objects</strong> &mdash; draw a <code>__Share</code> row with its four fields and the <code>RowCause</code> rules; <a class="xref" href="#fundamentals">section&nbsp;8c</a> custom metadata vs settings, cover and reproduce</td></tr>
+            <tr><td class="num">6</td><td><a class="xref" href="#ui">Section&nbsp;9a</a> LWC wiring, lifecycle, events, LMS, surfacing. Drill UI items</td></tr>
+            <tr><td class="num">7</td><td><a class="xref" href="#ui">Section&nbsp;9b</a> Aura, <a class="xref" href="#ui">section&nbsp;9c</a> Visualforce actions and view state, <a class="xref" href="#ui">section&nbsp;9d</a> framework choice. Drill UI items again</td></tr>
+            <tr><td class="num">8</td><td><a class="xref" href="#testing">Section&nbsp;10</a> testing choreography; <strong>write a <code>StubProvider</code></strong> from memory; Jest structure</td></tr>
+            <tr><td class="num">9</td><td><a class="xref" href="#debug">Section&nbsp;11</a> debugging tools and deployment; scratch orgs, packages, test levels</td></tr>
+            <tr><td class="num"><strong>10</strong></td><td><strong><a class="xref" href="#performance">Section&nbsp;12</a> Performance</strong> &mdash; selectivity thresholds, Platform Cache, and a <code>Continuation</code> written from memory. Your highest-yield day after day 4</td></tr>
+            <tr><td class="num">11</td><td><a class="xref" href="#performance">Section&nbsp;12e</a> inefficiency checklist against every code item in the deck</td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#numbers">Section&nbsp;13</a> numbers (cover and reproduce), <a class="xref" href="#stale">section&nbsp;14</a> stale answers, <a class="xref" href="#tells">section&nbsp;15</a> tells</td></tr>
             <tr><td class="num">13</td><td>Full deck run, timed at 2 minutes a question</td></tr>
-            <tr><td class="num">14</td><td>Re-read &sect;8 and &sect;12 &mdash; the 33% the deck does not train. Rest</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#fundamentals">section&nbsp;8</a> and <a class="xref" href="#performance">section&nbsp;12</a> &mdash; the 33% the deck does not train. Rest</td></tr>
           </tbody>
         </table>
       </div>
@@ -1742,11 +1742,11 @@ html { scroll-behavior: smooth; }
 
       <h4>Transactions, triggers, order of execution</h4>
       <ul class="linklist">
-        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm">Triggers and Order of Execution</a> &mdash; <span class="why">the sequence in &sect;3, including the field-update re-fire rule.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm">Triggers and Order of Execution</a> &mdash; <span class="why">the sequence in <a class="xref" href="#order">section&nbsp;3</a>, including the field-update re-fire rule.</span></li>
         <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_context_variables.htm">Trigger Context Variables</a> and <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_context_variables_considerations.htm">Context Variable Considerations</a> &mdash; <span class="why"><code>Trigger.new</code> cannot be updated with DML.</span></li>
         <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_bestpract.htm">Trigger and Bulk Request Best Practices</a></li>
         <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_transaction_control.htm">Transaction Control</a> &mdash; <span class="why">savepoint invalidation.</span></li>
-        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm">Execution Governors and Limits</a> &mdash; <span class="why">every number in &sect;13's first two tables.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm">Execution Governors and Limits</a> &mdash; <span class="why">every number in <a class="xref" href="#numbers">section&nbsp;13</a>'s first two tables.</span></li>
       </ul>
 
       <h4>Asynchronous Apex</h4>
