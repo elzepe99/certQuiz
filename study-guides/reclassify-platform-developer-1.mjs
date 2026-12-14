@@ -79,6 +79,41 @@ export const SUB = {
   '671abc13': 'PAL5', b99ed6a9: 'TDD4', '98bb8606': 'UI2', '7db38a27': 'TDD1', '54bb522c': 'TDD3',
   c8472253: 'UI2', '9c709f4c': 'TDD2', '2e994c2c': 'PAL1', '542fa57f': 'PAL3', cd761062: 'PAL4',
   ed2ceb80: 'PAL4',
+  // Copied from the Platform Developer II deck to cover two outline gaps
+  '9d81f45b': 'PAL4', '3598b33b': 'UI3',
+  // From a practice-question sample the owner supplied, to cover outline gaps
+  '1d7084ca': 'DF4', '9d163924': 'TDD2', '48e01a8e': 'UI1', '98fa4474': 'TDD1',
+'5306e02d': 'UI1',
+  'a619adef': 'PAL6',
+  'e24b5d0f': 'UI2',
+  'a438c52d': 'TDD3',
+  '06c5ee15': 'TDD3',
+  'c3c2dc9b': 'UI4',
+  '7809127b': 'DF2',
+  'ee52d5aa': 'UI4',
+  '046890f1': 'DF1',
+  '47f753e7': 'PAL6',
+  '2b268178': 'DF3',
+  'e9698368': 'UI2',
+  'ccbff4b2': 'DF4',
+  '1a6e0286': 'TDD1',
+  '283f79af': 'UI2',
+  '9e561dc8': 'PAL1',
+  'e87dc9cb': 'DF4',
+  'e59668e0': 'UI2',
+  'f5437620': 'UI2',
+  '7f691b40': 'DF3',
+  'ac63b12f': 'PAL8',
+  'b9ecdafc': 'UI1',
+  '59415a28': 'DF1',
+  '287f631b': 'DF4',
+  '6b07422d': 'PAL9',
+  '49298c3a': 'UI3',
+  '4f1a4d5c': 'TDD4',
+  '3027633d': 'DF3',
+  '808e64e3': 'UI4',
+  'ca4a0ea4': 'PAL7',
+  'b3c77438': 'PAL6',
 };
 
 export const CALLS = Object.fromEntries(
@@ -120,15 +155,12 @@ export const SUB_NAMES = {
 
 // Sub-objectives, or named parts of one, that NO deck item exercises.
 export const UNCOVERED = [
-  'DF4  Agentforce for Developers (now the Agentforce Vibes extension): 0 items',
-  'UI4  Apex as an Agentforce action (@InvocableMethod / @InvocableVariable descriptions): 0 items',
+  'UI4  Apex as an Agentforce action (@InvocableMethod / @InvocableVariable descriptions): 0 items (one item on the primitive-type limit for custom actions)',
   'TDD1 flow tests: Test Mode, assertions, isolated test data: 0 items (one item on flow COVERAGE only)',
-  'TDD1 Assert class, Test.startTest/stopTest running async work, HttpCalloutMock: only as distractors',
+  'TDD1 Assert class: only as a distractor (one item keys HttpCalloutMock)',
   'TDD3 monitoring failed and paused flow interviews, flow error emails: 0 items',
   'TDD2 Salesforce CLI commands (sf org create scratch, sf project deploy start): 0 items',
-  'PAL4 Database class methods, allOrNone and SaveResult: 0 items',
-  'UI3 LWC decorators @api and @track, and lifecycle hooks by name: 0 items (one item on @wire syntax)',
-  'UI1 WITH USER_MODE and API 67.0 user-mode default: 0 items',
+  'UI3 LWC decorators @api and @track by name: 0 items (one item each on @wire syntax and connectedCallback)',
 ];
 
 import { isMain, runReport } from './lib/report.mjs';
