@@ -2890,3 +2890,56 @@ salesforce.com: /agentforce/ai-agents/agent2agent-protocol/, /blog/how-to-choose
 Trailhead: data-cloud-process-content/use-rag-to-bring-unstructured-data-to-agentforce (Docling), prompt-engineering-techniques/improve-prompts-using-different-prompt-techniques (few-shot).
 
 Unresolved: `sales.sales_agent_sdr_setup_assign_agent_perms.htm` rendered only the cookie banner. Treat it as unverified, not dead.
+
+## 2026-12-14 — Platform Developer import (freecram PDI v2025-12-04.q96, new deck, 90 questions)
+
+**developer.salesforce.com changed shape.** Every atlas URL tried this pass
+(`atlas.en-us.apexcode.meta`, `.lightning.meta`, `.pages.meta`, `.soql_sosl.meta`,
+`.sfdx_dev.meta`, `.api_tooling.meta`, `.apexref.meta`, `.daas.meta`,
+`.sfdx_cli_reference.meta`) now **redirects server-side** to a `/docs/platform/...`
+page and **returns a real HTTP 404** for an invented id. Bulk checking therefore works
+with an in-page `fetch()` plus `DOMParser`, run from any developer.salesforce.com tab.
+Read `<title>` and grep the `main` text. **Fetch sequentially, about 1.5 s apart.** A burst
+of ~40 parallel fetches got HTTP 403 on every non-Apex book, and top-level navigation
+was briefly blocked too; it cleared within minutes. The Apex atlas URLs below are
+cited in their old form because they redirect cleanly. The others are cited at the
+URL they land on.
+
+Apex Developer Guide (`atlas.en-us.apexcode.meta/apexcode/<id>.htm`), title and phrase confirmed:
+- apex_gov_limits — "a runtime exception that can't be handled"; 150 DML statements, 10,000 DML rows, 50,000 SOQL rows, 2,000 SOSL rows
+- apex_triggers_order_of_execution — browser JavaScript validation first "if the record contains any dependent picklist fields"; multiple triggers on one event "isn't guaranteed"
+- apex_triggers_ignoring_operations — mass address update, picklist rename/replace do not fire triggers
+- apex_classes_keywords_sharing — inherited sharing runs as with sharing from an @AuraEnabled LWC entry point
+- apex_classes_enforce_usermode — now titled "Set an Access Mode for Database Operations"; API 67.0+ Apex runs in user mode by default. WITH SECURITY_ENFORCED is not allowed in API 67.0+ and appears on no current page found this pass
+- apex_classes_annotation_InvocableMethod (static, public or global, one per class, at most one parameter), apex_classes_annotation_rest_resource ("URL mapping is case-sensitive"), apex_queueing_jobs (AsyncApexJob, Apex Jobs page), apex_testing_testsetup_using (not with SeeAllData), apex_testing_data, apex_triggers_context_variables (old "only available in update and delete"), apex_classes_keywords_final ("mark a variable as both static and final"), langCon_apex_constants, langCon_apex_dml_examples_upsert (ID, external ID or idLookup as key), apex_code_coverage_intro (Developer Console Tests tab coverage pane), apex_classes_annotation_isTest ("Non-test requests can't call public methods"), apex_invoking_future_methods, apex_classes_with_security_stripInaccessible
+- also rendered: apex_triggers, apex_triggers_bestpract, apex_exception_custom, apex_rest_intro, langCon_apex_variables, apex_classes_extending, apex_classes_interfaces, apex_classes_annotation_isTest, apex_testing_unit_tests_running, apex_batch_interface, langCon_apex_if_else, langCon_apex_switch, langCon_apex_loops_for_lists, langCon_apex_loops_do_while, apex_callouts, apex_dynamic_soql, apex_classes_annotation_future, apex_classes_annotation_AuraEnabled, apex_classes_annotation_testsetup, apex_classes_annotation_ReadOnly, apex_classes_perms_enforcing, apex_intro_when_use_apex
+- DEAD (404): apex_classes_with_security_enforced, apex_classes_with_security_enforced_soql, apex_interfaces (use apex_classes_interfaces), apex_classes_constants (use langCon_apex_constants), apex_testing_tools_start_stop. apex_classes_exception_methods returned 403 mid-burst and is unverified
+
+Other developer.salesforce.com pages (`/docs/platform/...`):
+- lwc/guide/: create-resources, create-content-assets, use-svg-in-component, create-use-third-party-intro, create-javascript-methods, apex-wire-method (cacheable=true), data-ui-api (LDS respects CRUD, FLS, sharing), events-create-dispatch (detail property), events-propagation (bubbles/composed table), security-intro, create-components-compose-intro, lightning-out-intro (Lightning Out 2.0). DEAD: create-resources-asset, create-resources-svg, js-props-public, data-service, use-visualforce-lo
+- aura-platform/guide/components-visualforce.html — includeLightning, $Lightning.use, $Lightning.createComponent; LWC embeddable
+- aura-platform/guide/components-using-flow.html — lightning:flow, screen and autolaunched flows only
+- salesforce-pages-developers-guide/guide/: pages-security-tips-xss (escape="false" example), pages-controller-extension, pages-compref-slds, pages-security-tips-soql-injection, pages-intro-what-is-it. DEAD: pages-slds, pages-mvc
+- salesforce-soql-sosl/guide/: sforce-api-calls-sosl-in (search groups), sforce-api-calls-soql-relationships-query-using, sforce-api-calls-soql-relationships-and-polymorph-keys, sforce-api-calls-soql-select-with (still links a WITH SECURITY_ENFORCED section that 404s)
+- sfdx-dev/guide/sfdx-setup-enable-devhub.html; salesforce-cli-reference/guide/cli_reference_project.html; api-tooling/references/tooling-objects/tooling-flowtestcoverage.html; apex-ref/references/apex-ref/apex-methods-system-sobject-describe.html (isDeletable)
+- salesforce-migration-guide/guide/meta-development.html — "The Ant Migration Tool is retired with Spring '24", still functions, unsupported
+
+Help (type=5, `language=en_US`): platform.fields_about_roll_up_summary_fields, platform.relationships_manytomany, platform.relationships_considerations (MD→lookup blocked by roll-ups; junction sharing from both masters), platform.flow_ref_elements_custom_error (blocks deletes), xcloud.data_import_wizard (no Opportunities; 50,000 records; the `platform.` id redirects here), platform.fields_creating_global_picklists ("restricted picklist by nature"), platform.fields_about_field_validation, platform.custom_perms_overview, platform.predefined_field_values, sales.leads_notes ("During lead conversion, triggers fire"), platform.lightning_app_builder_create_dynamic_action (the `sf.` id redirects here), platform.data_sandbox_environments (Developer 200 MB, Developer Pro 1 GB), platform.changesets, platform.code_dev_console, platform.flow_concepts_type, platform.flow_concepts_trigger_record, platform.flow_ref_elements_data_create, platform.customize_formulas, platform.custom_field_attributes.
+Unresolved: platform.lightning_app_builder_customize_lex_dynamic_actions (empty body).
+Knowledge article 005298965 (type=1): "Salesforce Certified Platform Developer Exam Guide", Summer '25, 60 questions, 105 min, 68%.
+
+## 2026-12-14 — Platform Developer second import (rendered in the browser; `developer.salesforce.com` atlas ids redirect to `/docs/platform/...`)
+
+| URL | Settles |
+|---|---|
+| `developer.salesforce.com/docs/platform/lwc/guide/use-svg-in-component.html` | SVG as a static resource: import it, assign it to a field, reference the **field** (`<use href={svgURL}>`) |
+| `developer.salesforce.com/docs/platform/lightning-component-reference/guide/lightning-layout-item.html` | "The device sizing attributes are additive and apply to devices of the specified size and larger" — medium = tablet, large = desktop. Client-rendered: read it in the page, `fetch` returns no body text |
+| `apexcode` `apex_classes_annotation_testvisible`, `apex_testing_load_data`, `langCon_apex_SOQL_single_row`, `apex_triggers`, `apex_testing_tools_runas`, `apex_testing_seealldata_using`, `apex_classes_extending`, `apex_classes_annotation_isTest`, `langCon_apex_loops_do_while` | all live. Single-row: "A runtime exception results if zero sObjects or more than one sObject is found" |
+| `apexref` `apex_methods_system_limits`, `apex_class_Schema_RecordTypeInfo` | Limits class; `isDefaultRecordTypeMapping()` "Returns true if this is the default record type for the user". (`apex_methods_system_recordtypeinfo` is a real 404) |
+| `lightning` `events_application_propagation`, `events_application_fire` | Aura application events: capture, bubble, default; `fire()` |
+| `pages` `pages_controller_error_handling`, `pages_compref_pageMessages` | `Test.setCurrentPage(PageReference)` in the VF test example; `<apex:pageMessages>`. (`pages_controller_testing` is a real 404) |
+| `sfdx_dev` `sfdx_dev_ci`; `salesforce-soql-sosl/guide/sforce-api-calls-soql-select-count.html` | Continuous Integration; COUNT() |
+| `aura-platform/guide/intro-framework.html` | "Lightning makes it easier to build responsive applications for any device" — orienting only |
+| Help `platform.code_apex_job` | Apex Jobs lists future methods and queueables as well as batch and scheduled jobs |
+| Help `platform.code_add_users_debug_log` (redirects to `xcloud.`) | trace flags for users, Apex classes and Apex triggers |
+| Help `platform.users_fields_fls` | Set Field-Level Security for a Field on All Profiles. (`platform.admin_fls` does not resolve) |

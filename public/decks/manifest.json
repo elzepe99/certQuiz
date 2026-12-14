@@ -73,6 +73,15 @@
       "guide": "guides/salesforce-sharing-visibility.html"
     },
     {
+      "id": "salesforce-platform-developer-1",
+      "name": "Salesforce Certified Platform Developer",
+      "shortName": "Platform Developer",
+      "description": "Developer certification (formerly Platform Developer I) covering Apex, SOQL and DML, triggers and governor limits, Lightning Web Components, Visualforce, testing, and deployment.",
+      "file": "salesforce_platform_developer_1.json",
+      "guide": "guides/salesforce-platform-developer-1.html",
+      "accentColor": "#0A84FF"
+    },
+    {
       "id": "salesforce-platform-developer-2",
       "name": "Salesforce Certified Platform Developer II",
       "shortName": "Developer II",

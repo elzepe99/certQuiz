@@ -1,0 +1,1292 @@
+<title>Platform Developer Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --paper:      #F1F4F6;
+  --surface:    #FFFFFF;
+  --surface-2:  #E8ECEF;
+  --ink:        #121A21;
+  --ink-2:      #37444F;
+  --muted:      #5E6C78;
+  --rule:       #D3DBE1;
+  --rule-soft:  #E3E9ED;
+
+  --primary:    #12494F;
+  --primary-2:  #1C6C71;
+  --primary-wash:#E2EEEE;
+
+  --amber:      #8F550A;
+  --amber-wash: #FAEEDC;
+  --amber-rule: #DFB877;
+
+  --crimson:    #962E2E;
+  --crimson-wash:#F9E7E5;
+  --crimson-rule:#DDA39C;
+
+  --good:       #2C6440;
+
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-prose:   "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui:      "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow: 0 1px 2px rgba(18,26,33,.05), 0 8px 24px -12px rgba(18,26,33,.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0C1216;
+    --surface:    #131B20;
+    --surface-2:  #1B252B;
+    --ink:        #DCE4E8;
+    --ink-2:      #B4C1C9;
+    --muted:      #8496A1;
+    --rule:       #263238;
+    --rule-soft:  #1C262C;
+
+    --primary:    #66C4BC;
+    --primary-2:  #8AD6CE;
+    --primary-wash:#15292C;
+
+    --amber:      #DFA45C;
+    --amber-wash: #221A0F;
+    --amber-rule: #5A431F;
+
+    --crimson:    #E28C80;
+    --crimson-wash:#231314;
+    --crimson-rule:#5C2E2C;
+
+    --good:       #6FBE8B;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper:      #0C1216;
+  --surface:    #131B20;
+  --surface-2:  #1B252B;
+  --ink:        #DCE4E8;
+  --ink-2:      #B4C1C9;
+  --muted:      #8496A1;
+  --rule:       #263238;
+  --rule-soft:  #1C262C;
+
+  --primary:    #66C4BC;
+  --primary-2:  #8AD6CE;
+  --primary-wash:#15292C;
+
+  --amber:      #DFA45C;
+  --amber-wash: #221A0F;
+  --amber-rule: #5A431F;
+
+  --crimson:    #E28C80;
+  --crimson-wash:#231314;
+  --crimson-rule:#5C2E2C;
+
+  --good:       #6FBE8B;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-prose);
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- shell ---------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  column-gap: 56px;
+  row-gap: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+  align-items: start;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  grid-column: 1 / -1;
+  padding: 64px 0 40px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.eyebrow .sep { color: var(--rule); }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  margin: 0 0 20px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.standfirst {
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 62ch;
+  margin: 0 0 32px;
+}
+
+.standfirst strong { color: var(--ink); font-weight: 600; }
+
+/* exam vitals strip */
+.vitals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.vital {
+  background: var(--surface);
+  padding: 14px 16px 15px;
+}
+
+.vital dt {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.vital dd {
+  font-family: var(--font-mono);
+  font-size: 1.16rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.vital dd .sub {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+.vital.flag { background: var(--amber-wash); }
+.vital.flag dd { color: var(--amber); }
+
+/* ---------- toc rail ---------- */
+
+.rail {
+  position: sticky;
+  top: 28px;
+  font-family: var(--font-ui);
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+
+.rail h2 {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  counter-reset: toc;
+}
+
+.rail a {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 8px 5px 4px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: 3px;
+  border-left: 2px solid transparent;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+
+.rail a::before {
+  counter-increment: toc;
+  content: counter(toc);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail a:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-left-color: var(--primary);
+}
+
+.rail a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.rail a.key { color: var(--crimson); font-weight: 500; }
+.rail a.key::before { color: var(--crimson); }
+
+.rail .note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- content ---------- */
+
+.content { min-width: 0; }
+
+section { margin: 0 0 64px; scroll-margin-top: 24px; }
+
+h2.sect {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  line-height: 1.14;
+  letter-spacing: -.018em;
+  margin: 0 0 8px;
+  text-wrap: balance;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+h2.sect .num {
+  font-family: var(--font-mono);
+  font-size: .58em;
+  font-weight: 500;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.sect-rule {
+  height: 2px;
+  background: var(--ink);
+  margin: 0 0 24px;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.13rem;
+  letter-spacing: -.008em;
+  margin: 36px 0 12px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 26px 0 10px;
+}
+
+p { margin: 0 0 16px; max-width: 68ch; }
+
+a { color: var(--primary); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: .855em;
+  background: var(--surface-2);
+  padding: .1em .34em;
+  border-radius: 3px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+ul, ol.prose { margin: 0 0 18px; padding-left: 20px; max-width: 68ch; }
+ul li, ol.prose li { margin-bottom: 8px; }
+ul li::marker { color: var(--primary); }
+ol.prose li::marker { color: var(--muted); font-family: var(--font-mono); font-size: .85em; }
+
+/* ---------- tables ---------- */
+
+.tw {
+  overflow-x: auto;
+  margin: 0 0 22px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 14.2px;
+  line-height: 1.48;
+}
+
+thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  color: var(--ink-2);
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody td:first-child { color: var(--ink); font-weight: 500; }
+
+tbody td strong { color: var(--ink); font-weight: 600; }
+
+td code, th code { background: transparent; padding: 0; font-size: .9em; }
+
+.num-col, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* two-col comparison tables read better with an emphasized first col */
+table.kv tbody td:first-child { width: 34%; }
+
+/* ---------- weight bars (domain table) ---------- */
+
+.bar {
+  display: block;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--primary);
+  min-width: 2px;
+}
+.bar.deck { background: var(--muted); opacity: .55; }
+.bar-cell { width: 120px; }
+.bar-cell .lab {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.bar + .lab { margin-top: 6px; }
+
+.verdict {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.verdict.gap  { background: var(--crimson-wash); color: var(--crimson); border: 1px solid var(--crimson-rule); }
+.verdict.over { background: var(--surface-2); color: var(--muted); border: 1px solid var(--rule); }
+.verdict.ok   { background: var(--primary-wash); color: var(--primary); border: 1px solid var(--primary); }
+
+/* ---------- callouts ---------- */
+
+.call {
+  border-left: 3px solid var(--primary);
+  background: var(--surface);
+  padding: 16px 20px;
+  margin: 0 0 22px;
+  border-radius: 0 4px 4px 0;
+  max-width: 70ch;
+}
+.call p { margin: 0 0 10px; }
+.call p:last-child { margin-bottom: 0; }
+.call .tag {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.call.trap { border-left-color: var(--amber-rule); background: var(--amber-wash); }
+.call.trap .tag { color: var(--amber); }
+.call.trap strong { color: var(--ink); }
+
+.call.alert { border-left-color: var(--crimson-rule); background: var(--crimson-wash); }
+.call.alert .tag { color: var(--crimson); }
+
+/* ---------- misc ---------- */
+
+.lede {
+  font-size: 1.06rem;
+  color: var(--ink-2);
+  max-width: 66ch;
+  margin: 0 0 24px;
+}
+
+.yes { color: var(--good); font-weight: 600; }
+.no  { color: var(--crimson); font-weight: 600; }
+.warn{ color: var(--amber); font-weight: 600; }
+
+.linklist { list-style: none; padding: 0; margin: 0 0 20px; max-width: 72ch; }
+.linklist li { margin-bottom: 9px; padding-left: 14px; position: relative; font-size: 15px; }
+.linklist li::before {
+  content: "";
+  position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--rule);
+}
+.linklist .why { color: var(--muted); font-size: 14px; }
+
+.prompts { display: flex; flex-direction: column; gap: 12px; margin: 0 0 22px; max-width: 72ch; }
+.prompt {
+  font-family: var(--font-ui);
+  font-size: 14.3px;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 13px 16px;
+  color: var(--ink-2);
+}
+.prompt::before {
+  content: "Prompt";
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.colophon {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 74ch;
+}
+
+.colophon code { font-size: 11.5px; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 20px 80px;
+  }
+  .rail {
+    position: static;
+    max-height: none;
+    margin-bottom: 44px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .rail ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0; }
+  .masthead { padding-top: 44px; margin-bottom: 32px; }
+  body { font-size: 16.5px; }
+  section { margin-bottom: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="shell">
+
+  <header class="masthead">
+    <p class="eyebrow">
+      <span>Salesforce Certified Platform Developer</span>
+      <span class="sep">/</span>
+      <span>Summer '25 item bank</span>
+    </p>
+    <h1>Platform Developer Field Guide</h1>
+    <p class="standfirst">
+      Built from the 131 questions in the practice deck, measured against the official exam outline
+      and the Salesforce documentation behind it. Every fact here traces to a rendered Salesforce
+      page. <strong>Read <a class="xref" href="#weights">section&nbsp;2</a> and <a class="xref" href="#testing">section&nbsp;6</a> before you sit the exam</strong> &mdash; they
+      cover the objectives the deck never asks about, including everything the outline now says about Agentforce.
+    </p>
+    <dl class="vitals">
+      <div class="vital"><dt>Questions</dt><dd>60<span class="sub">+5 unscored</span></dd></div>
+      <div class="vital"><dt>Time</dt><dd>105<span class="sub">minutes</span></dd></div>
+      <div class="vital"><dt>Pass mark</dt><dd>68%<span class="sub">41 of 60</span></dd></div>
+      <div class="vital"><dt>Prerequisite</dt><dd>None<span class="sub">admin cert recommended</span></dd></div>
+      <div class="vital flag"><dt>Aligned to</dt><dd>Summer '25<span class="sub">answer as of then</span></dd></div>
+    </dl>
+  </header>
+
+  <nav class="rail" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#exam">The exam, factually</a></li>
+      <li><a href="#weights" class="key">Where the points are</a></li>
+      <li><a href="#fundamentals">Developer Fundamentals</a></li>
+      <li><a href="#logic">Process Automation and Logic</a></li>
+      <li><a href="#ui">User Interface</a></li>
+      <li><a href="#testing" class="key">Testing, Debugging, Deployment</a></li>
+      <li><a href="#numbers">Numbers to memorise</a></li>
+      <li><a href="#tells">Distractor tells</a></li>
+      <li><a href="#stale" class="key">Deck older than the platform</a></li>
+      <li><a href="#plan">Two-week plan</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+    <p class="note">Sections in red are the ones the practice deck does not train you for.</p>
+  </nav>
+
+  <main class="content">
+
+    <!-- 1 -->
+    <section id="exam">
+      <h2 class="sect"><span class="num">01</span><span>The exam, factually</span></h2>
+      <div class="sect-rule"></div>
+
+      <div class="call">
+        <span class="tag">The most useful fact on this page</span>
+        <p>The certification has been renamed. What used to be <strong>Platform Developer I</strong> is now
+        simply <strong>Salesforce Certified Platform Developer</strong>, and its questions align to the
+        <strong>Summer '25</strong> release. The outline now names <strong>Agentforce</strong> twice &mdash; once
+        as a developer tool, once as a page component Apex has to serve &mdash; and the practice deck
+        has no question on either. <a class="xref" href="#fundamentals">Section&nbsp;3</a> and <a class="xref" href="#ui">section&nbsp;5</a> teach them.</p>
+      </div>
+
+      <p>At 105 minutes for 60 scored items you have about <strong>1&nbsp;minute 45&nbsp;seconds a
+      question</strong>. About a quarter of this deck's items are code you have to read: a trigger, a
+      loop, a class declaration, a line of Visualforce markup. On those, decide what the correct line
+      looks like <em>before</em> reading the options, because the distractors usually differ from the
+      answer by a single token &mdash; <code>extends</code> for <code>implements</code>,
+      <code>controller</code> for <code>standardController</code>, a missing <code>static</code>.</p>
+
+      <div class="tw">
+        <table class="kv">
+          <tbody>
+            <tr><td>Official name</td><td>Salesforce Certified Platform Developer (formerly Platform Developer I)</td></tr>
+            <tr><td>Content</td><td><strong>60 scored</strong> multiple-choice / multiple-select + up to 5 unscored</td></tr>
+            <tr><td>Time</td><td><strong>105 minutes</strong></td></tr>
+            <tr><td>Passing score</td><td><strong>68%</strong> &rarr; <strong>41 of 60</strong></td></tr>
+            <tr><td>Prerequisite</td><td>None. Platform Administrator is recommended, not required</td></tr>
+            <tr><td>Fee</td><td>US$200 (retake US$100)</td></tr>
+            <tr><td>Release alignment</td><td><strong>Summer '25</strong></td></tr>
+            <tr><td>Leads to</td><td>It is the prerequisite for Platform Developer II</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What the exam says it does <em>not</em> test</h3>
+      <p>The guide is explicit: a candidate is not expected to administer standard applications, build
+      mobile apps, publish managed packages, perform tuning, <strong>or design integrations such as
+      callouts, APIs and email services</strong>. Keep that last clause in mind when you drill the deck
+      &mdash; see <a class="xref" href="#weights">section&nbsp;2</a>.</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="weights">
+      <h2 class="sect"><span class="num">02</span><span>Where the points actually are</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">Official outline weightings against what the practice deck contains. Every
+      one of the 131 questions in this deck was re-read and placed on one of the outline's 21
+      sub-objectives; the domain counts below add those up.</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th class="num-col">Exam</th>
+              <th class="num-col">&asymp; Qs</th>
+              <th class="bar-cell">Exam vs deck</th>
+              <th class="num-col">Deck</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Developer Fundamentals</td>
+              <td class="num">27%</td><td class="num">~16</td>
+              <td class="bar-cell">
+                <span class="bar" style="width:77%"></span>
+                <span class="bar deck" style="width:46%"></span>
+              </td>
+              <td class="num">21 &middot; 16.0%</td>
+              <td><span class="verdict gap">under-trained</span></td>
+            </tr>
+            <tr>
+              <td>Process Automation and Logic</td>
+              <td class="num">28%</td><td class="num">~17</td>
+              <td class="bar-cell">
+                <span class="bar" style="width:80%"></span>
+                <span class="bar deck" style="width:100%"></span>
+              </td>
+              <td class="num">46 &middot; 35.1%</td>
+              <td><span class="verdict over">over-represented</span></td>
+            </tr>
+            <tr>
+              <td>User Interface</td>
+              <td class="num">25%</td><td class="num">~15</td>
+              <td class="bar-cell">
+                <span class="bar" style="width:71%"></span>
+                <span class="bar deck" style="width:76%"></span>
+              </td>
+              <td class="num">35 &middot; 26.7%</td>
+              <td><span class="verdict ok">about right</span></td>
+            </tr>
+            <tr>
+              <td>Testing, Debugging, and Deployment</td>
+              <td class="num">20%</td><td class="num">~12</td>
+              <td class="bar-cell">
+                <span class="bar" style="width:57%"></span>
+                <span class="bar deck" style="width:63%"></span>
+              </td>
+              <td class="num">29 &middot; 22.1%</td>
+              <td><span class="verdict ok">about right by count</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-family:var(--font-ui);font-size:12.5px;color:var(--muted);margin-top:-8px;">
+        Teal bar = share of the exam. Grey bar = share of the deck. Both scaled to the largest value.
+      </p>
+
+      <div class="call alert">
+        <span class="tag">The gap you need to close</span>
+        <p><strong>Developer Fundamentals is over a quarter of the exam and under a fifth of the
+        deck</strong>, and within it the deck spends thirteen of its twenty-one items on relationships,
+        field types and external IDs. Process Automation and Logic is the reverse: more than a third
+        of the deck for 28% of the exam. Drill this deck to 100% and you will know your governor limits and trigger
+        rules cold, and will have seen nothing at all on Agentforce for Developers, flow tests, or
+        how to monitor a failed flow.</p>
+        <p>Testing reads "about right" by count and is not: its twenty-nine items cluster on Apex test data
+        and deployment, and the outline's newer half &mdash; <strong>tests for flows</strong> and
+        <strong>monitoring flows</strong> &mdash; has no item. <a class="xref" href="#testing">Section&nbsp;6</a> covers it.</p>
+      </div>
+
+      <h3>Nine topics with no deck item at all</h3>
+      <p>Reading all 131 questions against the outline's sub-objectives, these have nothing behind them,
+      or appear only as a wrong option. They are the material you have not rehearsed.</p>
+      <ol class="prose">
+        <li><strong>Agentforce for Developers</strong> &mdash; its use cases and limits are a named Developer Fundamentals objective (<a class="xref" href="#fundamentals">&sect;3</a>)</li>
+        <li><strong>Apex as an Agentforce action</strong> &mdash; named in the User Interface domain (<a class="xref" href="#ui">&sect;5</a>)</li>
+        <li><strong>Flow tests</strong>: Test Mode, assertions, isolated test data (<a class="xref" href="#testing">&sect;6</a>)</li>
+        <li><strong>Monitoring failed and paused flow interviews</strong> and flow error emails (<a class="xref" href="#testing">&sect;6</a>)</li>
+        <li><code>Test.startTest()</code> / <code>Test.stopTest()</code> running asynchronous work, the <code>Assert</code> class, <code>HttpCalloutMock</code> &mdash; distractors only</li>
+        <li>Salesforce CLI commands: <code>sf org create scratch</code>, <code>sf project deploy start</code></li>
+        <li><code>Database</code> class methods with partial success (<code>allOrNone = false</code>)</li>
+        <li>LWC decorators <code>@api</code> and <code>@track</code>, and lifecycle hooks by name (one item covers <code>@wire</code> syntax)</li>
+        <li><code>WITH USER_MODE</code> and Apex's user-mode default (<a class="xref" href="#stale">&sect;9</a>)</li>
+      </ol>
+
+      <div class="call trap">
+        <span class="tag">Where the deck over-spends</span>
+        <p>Five deck items turn on <strong>callouts</strong>: exposing a class with
+        <code>@RestResource</code>, a Queueable that calls an ERP, a quick action that posts to an order
+        system, a flow that fetches orders through an invocable method. The exam guide says integration
+        design &mdash; "callouts, APIs, and email services" &mdash; is out of scope. Keep the Apex lessons
+        those items teach (which annotation, which async type, which keyword) and do not spend revision
+        time on the integration patterns themselves. Platform Developer II is where those are tested.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="fundamentals">
+      <h2 class="sect"><span class="num">03</span><span>Developer Fundamentals</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">Four objectives: multi-tenancy and design frameworks; declarative versus
+      programmatic; the data model; and Agentforce for Developers. The deck covers the first three
+      and is strongest on the data model.</p>
+
+      <h3>3a &middot; Declarative first, then code</h3>
+      <p>The exam's default answer is the declarative one whenever it fully meets the requirement. The
+      deck's items rehearse the standard ladder:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Requirement</th><th>Reach for</th><th>Why not code</th></tr></thead>
+          <tbody>
+            <tr><td>Total of child records under a master-detail</td><td><strong>Roll-up summary field</strong></td><td>Recalculates on its own; can sum a formula on the child</td></tr>
+            <tr><td>Total across a <em>lookup</em></td><td>Trigger on the <strong>child</strong> with an aggregate <code>SUM()</code> query</td><td>Roll-ups need master-detail; this is where code is justified</td></tr>
+            <tr><td>A value computed from fields on the same record</td><td><strong>Formula field</strong></td><td>Nothing to keep in sync</td></tr>
+            <tr><td>Field always populated</td><td><strong>Required on the field definition</strong></td><td>A page-layout requirement is bypassed by the API</td></tr>
+            <tr><td>Values restricted and shared across objects</td><td><strong>Global value set</strong></td><td>"A global picklist is a restricted picklist by nature"</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3b &middot; Relationships, in one table</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Need</th><th>Model</th></tr></thead>
+          <tbody>
+            <tr><td>Many-to-many (bugs and accounts, applicants and jobs)</td><td>A <strong>junction object</strong> with a master-detail to each side</td></tr>
+            <tr><td>Who can see a junction record</td><td>Access to <strong>both</strong> master records; detail records cannot be shared directly</td></tr>
+            <tr><td>Move a child to another parent</td><td>Master-detail with <strong>Allow reparenting</strong></td></tr>
+            <tr><td>Many records share one parent-like record (a common address)</td><td>A <strong>lookup on the many side</strong> pointing at the shared record</td></tr>
+            <tr><td>Change master-detail to lookup</td><td>Blocked while the master has <strong>roll-up summary fields</strong> on that relationship</td></tr>
+            <tr><td>One field, several possible parent types</td><td>A <strong>polymorphic</strong> lookup &mdash; <code>WhatId</code> and <code>WhoId</code> on Task and Event</td></tr>
+            <tr><td>Stop an integration creating duplicates</td><td>A unique <strong>external ID</strong>, and <code>upsert</code> on it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Account is a standard object and can never be the detail side of a master-detail relationship.</p>
+
+      <h3>3c &middot; Multi-tenancy and MVC</h3>
+      <p>Multi-tenancy is why governor limits exist: every org shares the same servers, so each
+      transaction gets a fixed budget (<a class="xref" href="#numbers">section&nbsp;7</a>). MVC is the design framework the
+      exam names. In a Lightning web component the HTML template is the <strong>view</strong>, the
+      JavaScript file and the Apex it calls are the <strong>controller</strong>, and the records are
+      the <strong>model</strong>. The XML configuration file is none of the three.</p>
+
+      <h3>3d &middot; Agentforce for Developers <span class="verdict gap">no deck items</span></h3>
+      <p>This is a named objective &mdash; "use cases and limitations of using Agentforce for Developers" &mdash;
+      and the deck never mentions it. What the Apex Developer Guide says the tool does:</p>
+      <ul>
+        <li>It is "an AI-powered developer tool that <strong>generates Apex code from natural language
+        prompts</strong> and automatically <strong>suggests code completions</strong> as you type".</li>
+        <li>You can use it "to easily <strong>create unit test cases</strong> for your Apex code and get to the
+        required Apex test coverage".</li>
+        <li>It ships as a VS Code extension in the Salesforce Extension Pack, and is <strong>enabled by
+        default</strong> in VS Code.</li>
+      </ul>
+      <div class="call trap">
+        <span class="tag">The limitation the exam is fishing for</span>
+        <p>Generated code is a suggestion. It still has to compile, pass your tests, meet 75% coverage
+        and respect governor limits, and a generated test that only raises coverage without asserting
+        behaviour is a bad test. If an option claims the tool removes the need to review, test or
+        understand the code, it is the wrong option.</p>
+      </div>
+      <p>The tool has since been renamed: current Salesforce documentation calls the extension
+      <strong>Agentforce Vibes</strong>. On the exam, expect the Summer '25 name.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="logic">
+      <h2 class="sect"><span class="num">04</span><span>Process Automation and Logic</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The deck's strongest domain, with 35 items. What follows is the short form of
+      what they teach, plus the three pieces they leave out.</p>
+
+      <h3>4a &middot; Which automation</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Requirement</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td>Update a field on the record being saved</td><td>Before-save (<strong>Fast Field Updates</strong>) record-triggered flow, or a before trigger</td></tr>
+            <tr><td>Create a related record when a record is created</td><td>After-save record-triggered flow on the <strong>triggering</strong> object</td></tr>
+            <tr><td>Guide a user through many inputs</td><td><strong>Screen flow</strong></td></tr>
+            <tr><td>Block a save on a field condition</td><td><strong>Validation rule</strong></td></tr>
+            <tr><td>Block a <strong>delete</strong></td><td>Record-triggered flow on delete with a <strong>Custom Error</strong>, or a before delete trigger &mdash; validation rules do not run on delete</td></tr>
+            <tr><td>Flow needs logic it cannot express</td><td><code>@InvocableMethod</code> Apex, called as an action</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>4b &middot; Declaring things</h3>
+      <ul>
+        <li><strong>Constant</strong>: <code>static final</code>. Apex has no <code>constant</code> keyword.</li>
+        <li><strong>Assign once</strong>: <code>final</code>, set at declaration, in an initializer block or in the constructor.</li>
+        <li><strong>Interface</strong>: <code>implements</code>, and every method gets a body.</li>
+        <li><strong>Virtual or abstract class</strong>: <code>extends</code>, and a replaced method carries <code>override</code>.</li>
+        <li><strong>Invocable method</strong>: <code>static</code>, <code>public</code> or <code>global</code>, one per class, at most one parameter (usually a list).</li>
+      </ul>
+
+      <h3>4c &middot; Queries and DML</h3>
+      <ul>
+        <li><strong>SOSL</strong> searches text across many objects at once; its search groups are
+        <code>ALL FIELDS</code>, <code>NAME FIELDS</code>, <code>EMAIL FIELDS</code>, <code>PHONE FIELDS</code>
+        and <code>SIDEBAR FIELDS</code>. Anything else is invalid.</li>
+        <li><strong>SOQL</strong> returns more rows: 50,000 per transaction against SOSL's 2,000.</li>
+        <li>Parent-to-child subquery uses the <strong>relationship</strong> name (<code>__r</code>, plural);
+        child-to-parent uses the lookup name (<code>Account.Industry</code>).</li>
+        <li><code>upsert records Field__c;</code> matches on the named external ID. Leave the field off
+        and it matches on the record <strong>Id</strong>.</li>
+      </ul>
+      <h4>Not in the deck: Database methods and partial success</h4>
+      <p>A DML statement such as <code>insert accts;</code> is all-or-nothing: one bad record throws and
+      the whole statement fails. The equivalent <code>Database</code> method takes a second Boolean.
+      In the Apex guide's words, "If you specify false for this parameter and if a record fails, the
+      remainder of DML operations can still succeed". Instead of an exception, you get back an array
+      of result objects (<code>Database.SaveResult</code> for insert and update) to inspect record by
+      record. That is the answer whenever a question says "process the good records and log the bad ones".</p>
+
+      <h3>4d &middot; Governor limits, as the exam asks them</h3>
+      <p>The deck's code items all turn on the same three facts:</p>
+      <ol class="prose">
+        <li><strong>DML or SOQL inside a loop</strong> breaks a limit at bulk volume. The 151st DML
+        statement or the 101st synchronous query fails.</li>
+        <li>A governor limit throws <code>System.LimitException</code>, which <strong>cannot be caught</strong>.
+        A <code>try</code>/<code>catch</code> around it does nothing.</li>
+        <li>Because it is uncaught, the <strong>whole transaction rolls back</strong>. A loop that inserts
+        150 records and then fails inserts <strong>0</strong>, not 150.</li>
+      </ol>
+      <p>The fix is always the same: collect the Ids, query once outside the loop, build a list, run
+      one DML statement.</p>
+
+      <h3>4e &middot; Save order, recursion and cascading</h3>
+      <ul>
+        <li>The very first step, when a record with dependent picklists is saved from a standard edit
+        page, is <strong>JavaScript validation in the browser</strong>. Then the server loads the record.</li>
+        <li>Several triggers on the same object and event run in an order that <strong>"isn't
+        guaranteed"</strong>. Hence one trigger per object, with logic in handler classes.</li>
+        <li>A roll-up summary recalculation saves the <strong>parent</strong> again, so a trigger may fire
+        more than once in a transaction.</li>
+        <li>Lead conversion and Data Loader imports both fire triggers. Mass address updates and
+        picklist renames do not.</li>
+      </ul>
+      <h4>The static-variable recursion guard</h4>
+      <p>A static variable lives for the whole transaction, and the Apex guide says that "if an Apex DML
+      request causes a trigger to fire multiple times, the static variables persist across these trigger
+      invocations". So a trigger can check a static Boolean in a helper class, skip its work if it is
+      already set, and set it before doing that work. The guide's own example is a class
+      <code>P</code> with <code>public static boolean firstRun = true;</code>. A Boolean flag is the
+      textbook answer; real code often keeps a static <code>Set&lt;Id&gt;</code> of records already handled,
+      so that a second chunk of 200 records is not skipped.</p>
+
+      <h3>4f &middot; Exceptions</h3>
+      <p>A custom exception is a class whose name ends in <code>Exception</code> and that
+      <code>extends Exception</code>. It is fired only with <code>throw</code>: <code>new
+      MyException()</code> on its own creates the object and does nothing.</p>
+    </section>
+
+    <!-- 5 -->
+    <section id="ui">
+      <h2 class="sect"><span class="num">05</span><span>User Interface</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The deck matches the exam's weight here and is heavy on security, which is the
+      right emphasis. The gaps are the LWC framework basics by name and the Agentforce clause.</p>
+
+      <h3>5a &middot; Security: which tool does which job</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Concern</th><th>Tool</th></tr></thead>
+          <tbody>
+            <tr><td>Only records the user may see</td><td><code>with sharing</code> on the class</td></tr>
+            <tr><td>Hide fields the user may not read, without an error</td><td><code>Security.stripInaccessible()</code></td></tr>
+            <tr><td>Can this user delete Accounts?</td><td><code>Schema.sObjectType.Account.isDeletable()</code></td></tr>
+            <tr><td>Forms that respect field-level security with no code</td><td><code>lightning-input-field</code> in <code>lightning-record-edit-form</code> (Lightning Data Service)</td></tr>
+            <tr><td>SOQL injection</td><td>Static SOQL with a bind variable, or <code>String.escapeSingleQuotes()</code></td></tr>
+            <tr><td>XSS in Visualforce</td><td>Leave escaping on: <code>escape="false"</code> is the vulnerability</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="call trap">
+        <span class="tag">Sharing is not field security</span>
+        <p><code>WITH SECURITY_ENFORCED</code> checks object and field permissions and throws when one is
+        missing. It does <em>not</em> filter records by sharing. A question about "only records the user
+        can access" wants <code>with sharing</code>; a question about "hide the field without an error"
+        wants <code>stripInaccessible</code>.</p>
+      </div>
+
+      <h3>5b &middot; Surfacing components</h3>
+      <ul>
+        <li><strong>Lightning component in Visualforce</strong> (and so in Classic): three steps, all
+        required &mdash; <code>&lt;apex:includeLightning/&gt;</code>, <code>$Lightning.use()</code>,
+        <code>$Lightning.createComponent()</code>. It works for Lightning web components as well as Aura.</li>
+        <li><strong>A flow in an Aura component</strong>: <code>lightning:flow</code>, screen and
+        autolaunched flows only.</li>
+        <li><strong>JavaScript buttons</strong> do not exist in Lightning Experience; quick actions replace
+        them, with predefined field values for pre-filled creates.</li>
+        <li><strong>Dynamic actions</strong> are configured on the Lightning record page in Lightning App
+        Builder, not on page layouts, and can be filtered by a custom permission.</li>
+        <li><strong>Lightning look in Visualforce</strong>: the Lightning Design System, loaded with
+        <code>&lt;apex:slds/&gt;</code>.</li>
+        <li>A <strong>custom object's standard controller</strong> is named with
+        <code>standardController="Notice__c"</code>; <code>controller=</code> takes an Apex class.</li>
+      </ul>
+
+      <h3>5c &middot; Lightning web components <span class="verdict gap">basics not in the deck</span></h3>
+      <p>The deck asks about events, resources and the syntax of a wired Apex call, but never
+      names the decorators or the lifecycle. All of it is short:</p>
+      <div class="tw">
+        <table class="kv">
+          <tbody>
+            <tr><td><code>@api</code></td><td>Makes a property or method <strong>public</strong>, which is how a parent passes data down to a child</td></tr>
+            <tr><td><code>@track</code></td><td>Largely unneeded since Spring '20: "all fields in a LWC class are reactive". Still used to observe changes <em>inside</em> an object or array</td></tr>
+            <tr><td><code>@wire</code></td><td>Reads data reactively from a wire adapter or an Apex method marked <code>@AuraEnabled(cacheable=true)</code></td></tr>
+            <tr><td>Lifecycle hooks</td><td><code>constructor()</code>, <code>connectedCallback()</code> and <code>disconnectedCallback()</code>, <code>renderedCallback()</code>, <code>errorCallback()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Events go up, data goes down.</strong> A child talks to its parent with a
+      <code>CustomEvent</code>, carrying data in <code>detail</code>. By default the event neither bubbles
+      nor crosses the shadow boundary; <code>bubbles: true, composed: true</code> is what lets it do both.
+      A parent talks to a child through <code>@api</code> properties and methods.</p>
+      <p>A component can reach three kinds of Salesforce resource: static resources, content asset files
+      and SVG resources.</p>
+
+      <h3>5d &middot; Apex for components, flows and Agentforce <span class="verdict gap">Agentforce not in the deck</span></h3>
+      <ul>
+        <li><strong>LWC</strong>: <code>@AuraEnabled</code>, plus <code>cacheable=true</code> if it is to be wired.</li>
+        <li><strong>Flow</strong>: <code>@InvocableMethod</code>, with inputs and outputs as classes of
+        <code>@InvocableVariable</code> fields.</li>
+        <li><strong>Agentforce</strong>: the same <code>@InvocableMethod</code>. The Agentforce Developer Guide
+        says annotating the method makes it available as a custom action in Agentforce Builder, and its
+        example puts a plain-language <code>description</code> on the annotation. That description matters
+        more here than in a flow: it is what the agent reads to decide when to call the action, so
+        write it, and each <code>@InvocableVariable</code> description, for a reader with no other context.</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section id="testing">
+      <h2 class="sect"><span class="num">06</span><span>Testing, Debugging, and Deployment</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The deck rehearses Apex test data and deployment well. The outline also asks
+      about <strong>tests for flows</strong> and <strong>monitoring flows</strong>, and neither has a
+      deck item.</p>
+
+      <h3>6a &middot; Apex tests</h3>
+      <ul>
+        <li>Tests <strong>cannot see org data</strong> by default, and their DML is never committed. A test
+        that passes in Execute Anonymous and fails in a test run is relying on existing data.</li>
+        <li><code>@testSetup</code> creates data once per class; each test method sees it fresh, because
+        changes roll back. It cannot be combined with <code>SeeAllData=true</code>.</li>
+        <li>Put <code>@isTest</code> on a <strong>class</strong> of test-data helpers: its public methods
+        can then only be called from a running test.</li>
+        <li>Deployment to production needs <strong>75%</strong> overall coverage, every test passing, and
+        some coverage on <em>every trigger</em>: a helper class at 95% does not cover the trigger that calls it.</li>
+      </ul>
+      <h4>Not in the deck: three test tools</h4>
+      <ol class="prose">
+        <li><code>Test.startTest()</code> / <code>Test.stopTest()</code>: "All asynchronous calls made after
+        the startTest method are collected by the system. When stopTest is executed, all asynchronous
+        processes are run synchronously." That is how you test a future method, a Queueable or a batch
+        &mdash; assert <em>after</em> <code>stopTest()</code>.</li>
+        <li>The <code>Assert</code> class: the testing best-practices page says to "use the methods of the
+        Assert class to prove that the code behaves properly". Coverage without assertions proves nothing.</li>
+        <li><code>HttpCalloutMock</code>: tests cannot make real callouts, so you implement this interface
+        to supply the response.</li>
+      </ol>
+
+      <h3>6b &middot; Testing flows <span class="verdict gap">no deck items</span></h3>
+      <p>For <strong>record-triggered and autolaunched</strong> flows, Salesforce's current answer is
+      <strong>Test Mode</strong> in Flow Builder. "In Test Mode, you can configure a test scenario with a
+      triggering record or input values, and save the scenario to reuse it." To make it automated,
+      "turn on Scenario Testing Automation and add assertions". Every other flow type is tested with
+      the Flow Builder <strong>debugger</strong>.</p>
+      <p>A flow test can also run on <strong>isolated test data</strong>: an Apex class with
+      <code>@isTest</code> and a <code>@testSetup</code> method inserts the records, and afterwards "the
+      isolated test data rolls back like an Apex unit test, so your org's live data stays as it was".</p>
+      <p>Flow <em>coverage</em> is a different thing: the Tooling API's <code>FlowTestCoverage</code> object,
+      queried with SOQL, reports which flow versions Apex tests exercise.</p>
+
+      <h3>6c &middot; Debugging and monitoring</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>What went wrong</th><th>Where to look first</th></tr></thead>
+          <tbody>
+            <tr><td>A queueable, batch or future job</td><td><strong>Apex Jobs</strong> page, or query <code>AsyncApexJob</code></td></tr>
+            <tr><td>A slow query</td><td>Developer Console: Query Editor and <strong>Query Plan</strong></td></tr>
+            <tr><td>What a transaction actually did</td><td><strong>Debug log</strong>: database changes, callouts, errors, resources used</td></tr>
+            <tr><td>A flow failed or paused</td><td><strong>Automation app &rarr; Monitor</strong> tab: "all failed and paused flow interviews and why they failed or paused"</td></tr>
+            <tr><td>A flow failed for a user</td><td>The <strong>flow error email</strong>, sent to the admin who last modified the flow or the Apex exception email recipients, with a link into Flow Builder</td></tr>
+            <tr><td>Per-class coverage</td><td>Developer Console &rarr; Tests tab &rarr; Overall Code Coverage</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>6d &middot; Tools and environments</h3>
+      <ul>
+        <li><strong>Dev Hub</strong> must be enabled to create scratch orgs. A scratch org lasts 1&ndash;30
+        days, default 7, and cannot be restored once expired.</li>
+        <li>Salesforce CLI, the commands to recognise: <code>sf org create scratch</code> (with
+        <code>--definition-file</code> and <code>--target-dev-hub</code>) and <code>sf project deploy start</code>.</li>
+        <li><strong>Change sets</strong> move Setup customizations between connected orgs, by hand. They
+        cannot be scripted and cannot carry data.</li>
+        <li>Scripted deploys: <strong>Salesforce CLI</strong>, or the Ant Migration Tool (retired; see
+        <a class="xref" href="#stale">section&nbsp;9</a>).</li>
+        <li>Sandbox storage: Developer <strong>200 MB</strong>, Developer Pro <strong>1 GB</strong>.</li>
+        <li><strong>Data Import Wizard</strong> runs in the browser, handles up to 50,000 records, and does
+        <strong>not</strong> import Opportunities. Data Loader is the installed client and does.</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section id="numbers">
+      <h2 class="sect"><span class="num">07</span><span>Numbers to memorise</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">Per-transaction governor limits from the Apex Developer Guide, synchronous then
+      asynchronous where they differ.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Limit</th><th class="num-col">Sync</th><th class="num-col">Async</th></tr></thead>
+          <tbody>
+            <tr><td>SOQL queries issued</td><td class="num">100</td><td class="num">200</td></tr>
+            <tr><td>Records retrieved by SOQL</td><td class="num">50,000</td><td class="num">50,000</td></tr>
+            <tr><td>Records from <code>Database.getQueryLocator</code></td><td class="num">10,000</td><td class="num">10,000</td></tr>
+            <tr><td>SOSL queries issued</td><td class="num">20</td><td class="num">20</td></tr>
+            <tr><td>Records from one SOSL query</td><td class="num">2,000</td><td class="num">2,000</td></tr>
+            <tr><td>DML statements</td><td class="num">150</td><td class="num">150</td></tr>
+            <tr><td>Records processed by DML</td><td class="num">10,000</td><td class="num">10,000</td></tr>
+            <tr><td>Trigger recursion depth</td><td class="num">16</td><td class="num">16</td></tr>
+            <tr><td>Callouts</td><td class="num">100</td><td class="num">100</td></tr>
+            <tr><td>Cumulative callout timeout</td><td class="num">120 s</td><td class="num">120 s</td></tr>
+            <tr><td>Jobs added with <code>System.enqueueJob</code></td><td class="num">50</td><td class="num">1</td></tr>
+            <tr><td><code>sendEmail</code> calls</td><td class="num">10</td><td class="num">10</td></tr>
+            <tr><td>CPU time</td><td class="num">10,000 ms</td><td class="num">60,000 ms</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tw">
+        <table class="kv">
+          <tbody>
+            <tr><td>Code coverage to deploy</td><td><strong>75%</strong>, all tests passing</td></tr>
+            <tr><td>Scratch org lifespan</td><td>1&ndash;30 days, default <strong>7</strong></td></tr>
+            <tr><td>Developer / Developer Pro sandbox storage</td><td><strong>200 MB</strong> / <strong>1 GB</strong></td></tr>
+            <tr><td>Data Import Wizard</td><td>up to <strong>50,000</strong> records</td></tr>
+            <tr><td>Invocable method</td><td><strong>one</strong> per class, at most <strong>one</strong> parameter</td></tr>
+            <tr><td>Exam pass mark</td><td><strong>41 of 60</strong> (68%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="tells">
+      <h2 class="sect"><span class="num">08</span><span>Distractor tells</span></h2>
+      <div class="sect-rule"></div>
+
+      <ol class="prose">
+        <li><strong>An invented name.</strong> <code>@HttpInvocable</code>, <code>lightning-input-currency</code>,
+        <code>$Lightning.useComponent</code>, <code>IN CompanyName Fields</code>, <code>enableLightning</code>,
+        a <code>constant</code> keyword, an <code>@Extends</code> annotation. If you have never seen it, it
+        probably does not exist.</li>
+        <li><strong>The wrong framework's syntax.</strong> <code>aura:handler</code> in an LWC,
+        <code>lightning-flow</code> (kebab case) in Aura, <code>@RemoteAction</code> to wire a component.</li>
+        <li><strong>A "catch" for a limit.</strong> Any option saying a <code>try</code>/<code>catch</code>
+        handles a governor limit is wrong.</li>
+        <li><strong>A validation rule on delete.</strong> Validation rules run on save only.</li>
+        <li><strong>Events travelling down.</strong> Custom events never reach a child.</li>
+        <li><strong>Moving a loop somewhere else.</strong> Making a query-per-record loop asynchronous, or
+        adding a <code>LIMIT</code>, does not bulkify it.</li>
+        <li><strong>A page layout where the record page belongs.</strong> Dynamic actions and Dynamic Forms
+        live in Lightning App Builder.</li>
+      </ol>
+      <div class="call">
+        <span class="tag">Read the question's own verb</span>
+        <p>"Most efficient", "optimal" and "minimize maintenance" all mean <strong>the declarative answer
+        if one fully works</strong>. "Ensure", "enforce" and "every time" mean the option that cannot be
+        bypassed &mdash; the field-level requirement, not the layout one. "First step" means diagnosis
+        (look at the job, the log, the monitor) before any fix.</p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section id="stale">
+      <h2 class="sect"><span class="num">09</span><span>Where the deck is older than the platform</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The exam is pinned to Summer '25. Salesforce has moved on since, and several
+      exam-correct answers are now out of date in a real org. Answer the exam as of Summer '25; build
+      with the current platform.</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Topic</th><th>On the exam</th><th>On the platform today</th></tr></thead>
+          <tbody>
+            <tr><td>Apex default mode</td><td>Apex runs in <strong>system mode</strong>; you enforce access yourself</td><td>From API <strong>67.0</strong>, Apex runs in user mode by default: "the current user's permissions and field-level security (FLS) are enforced"</td></tr>
+            <tr><td><code>WITH SECURITY_ENFORCED</code></td><td>A valid FLS clause</td><td>Not allowed in Apex saved at API 67.0 or later; use <code>WITH USER_MODE</code></td></tr>
+            <tr><td>Ant Migration Tool</td><td>A scripted-deploy tool</td><td>"Retired with Spring '24": it still runs, unsupported. Use Salesforce CLI</td></tr>
+            <tr><td>Agentforce for Developers</td><td>The tool's name in the outline</td><td>Now the <strong>Agentforce Vibes</strong> extension</td></tr>
+            <tr><td>Lightning Locker</td><td>The component security layer</td><td><strong>Lightning Web Security</strong> is the default; Locker was the previous default</td></tr>
+            <tr><td>Lightning Out</td><td>Lightning Components for Visualforce, "based on Lightning Out (Beta)"</td><td>A separate <strong>Lightning Out 2.0</strong> exists for external apps</td></tr>
+            <tr><td>Force.com IDE</td><td>Occasionally offered as a deploy tool</td><td>Retired; never the answer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Items with a second defensible answer</h3>
+      <p>Three deck questions have one keyed answer and another option that is also true. Each explains
+      itself, but know them before you meet the pattern on the exam:</p>
+      <ul>
+        <li><strong>What fires a before trigger on Account?</strong> The deck keys a Data Loader import.
+        Lead conversion fires triggers too.</li>
+        <li><strong>How should code reach production?</strong> The deck keys a change set. Salesforce CLI is
+        equally valid and is the modern choice.</li>
+        <li><strong>Limit an LWC search to records the user can access.</strong> The deck keys
+        <code>with sharing</code>. <code>inherited sharing</code> behaves the same way when the class is
+        the entry point from a Lightning web component.</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section id="plan">
+      <h2 class="sect"><span class="num">10</span><span>Two-week revision plan</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">Weighted toward where the points are, not where the deck is.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th class="num-col">Day</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td><a class="xref" href="#fundamentals">Section&nbsp;3a&ndash;3c</a>: the declarative ladder and the relationships table. Drill Developer Fundamentals items</td></tr>
+            <tr><td class="num"><strong>2</strong></td><td><strong><a class="xref" href="#fundamentals">Section&nbsp;3d</a> Agentforce for Developers</strong> and <a class="xref" href="#ui">section&nbsp;5d</a> Apex as an agent action &mdash; no deck items exist; write an <code>@InvocableMethod</code> with descriptions from memory</td></tr>
+            <tr><td class="num">3</td><td><a class="xref" href="#logic">Section&nbsp;4a&ndash;4b</a>: which automation, and declarations. Drill the automation items</td></tr>
+            <tr><td class="num">4</td><td><a class="xref" href="#logic">Section&nbsp;4c&ndash;4d</a>: queries, DML, <code>Database</code> methods, limits. Drill every code item</td></tr>
+            <tr><td class="num">5</td><td><a class="xref" href="#logic">Section&nbsp;4e&ndash;4f</a>: save order, a recursion guard written from memory, exceptions</td></tr>
+            <tr><td class="num">6</td><td><a class="xref" href="#ui">Section&nbsp;5a</a> security table, cover and reproduce. Drill User Interface items</td></tr>
+            <tr><td class="num">7</td><td><a class="xref" href="#ui">Section&nbsp;5b&ndash;5c</a>: surfacing components, LWC decorators and lifecycle</td></tr>
+            <tr><td class="num">8</td><td><a class="xref" href="#testing">Section&nbsp;6a</a>: write a test with <code>@testSetup</code>, <code>startTest</code>/<code>stopTest</code> and <code>Assert</code></td></tr>
+            <tr><td class="num"><strong>9</strong></td><td><strong><a class="xref" href="#testing">Section&nbsp;6b&ndash;6c</a> flow tests and monitoring</strong> &mdash; no deck items; build a Test Mode scenario with an assertion in a Developer org if you can</td></tr>
+            <tr><td class="num">10</td><td><a class="xref" href="#testing">Section&nbsp;6d</a> tools and environments. Drill Testing items</td></tr>
+            <tr><td class="num">11</td><td><a class="xref" href="#numbers">Section&nbsp;7</a> numbers, cover and reproduce</td></tr>
+            <tr><td class="num">12</td><td><a class="xref" href="#tells">Section&nbsp;8</a> tells and <a class="xref" href="#stale">section&nbsp;9</a> stale answers</td></tr>
+            <tr><td class="num">13</td><td>Full deck run, timed at 1&nbsp;minute 45&nbsp;seconds a question</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#weights">section&nbsp;2</a>'s list of nine uncovered topics. Rest</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section id="sources">
+      <h2 class="sect"><span class="num">11</span><span>Sources</span></h2>
+      <div class="sect-rule"></div>
+
+      <p>Every link below was opened and checked when this guide was written. Last checked December 2026.</p>
+
+      <h4>The exam</h4>
+      <ul class="linklist">
+        <li><a href="https://help.salesforce.com/s/articleView?id=005298965&type=1&language=en_US">Salesforce Certified Platform Developer Exam Guide</a> &mdash; <span class="why">outline, weights, Summer '25 alignment, out-of-scope list.</span></li>
+      </ul>
+
+      <h4>Developer Fundamentals</h4>
+      <ul class="linklist">
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.fields_about_roll_up_summary_fields.htm&type=5&language=en_US">Roll-Up Summary Field</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.customize_formulas.htm&type=5&language=en_US">Build a Formula Field</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.fields_creating_global_picklists.htm&type=5&language=en_US">Global Picklists</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.custom_field_attributes.htm&type=5&language=en_US">Custom Field Attributes</a></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.relationships_manytomany.htm&type=5&language=en_US">Many-to-Many Relationships</a> and <a href="https://help.salesforce.com/s/articleView?id=platform.relationships_considerations.htm&type=5&language=en_US">Relationship Considerations</a> &mdash; <span class="why">junction sharing, reparenting, the roll-up block on conversion.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships-and-polymorph-keys.html">Relationship Fields and Polymorphic Fields</a></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/apex-dev/references/apex-dev/apex-intro-writing-apex.html">Choose a Development Environment for Writing Apex</a> &mdash; <span class="why">what Agentforce for Developers does.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/vs-code-extension.html">Agentforce Vibes</a> &mdash; <span class="why">the extension's current name.</span></li>
+      </ul>
+
+      <h4>Process Automation and Logic</h4>
+      <ul class="linklist">
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm">Execution Governors and Limits</a> &mdash; <span class="why">every number in <a class="xref" href="#numbers">section&nbsp;7</a>'s first table.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_order_of_execution.htm">Triggers and Order of Execution</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_ignoring_operations.htm">Operations That Don't Invoke Triggers</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers_bestpract.htm">Trigger and Bulk Request Best Practices</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_static.htm">Static and Instance Methods, Variables, and Initialization Code</a> &mdash; <span class="why">the recursion guard.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_dml_database.htm">DML Statements vs. Database Class Methods</a> and <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_dml_examples_upsert.htm">Upserting Records</a></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-sosl-in.html">SOSL IN SearchGroup</a> and <a href="https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships-query-using.html">Using Relationship Queries</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_keywords_final.htm">final Keyword</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_interfaces.htm">Interfaces</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_extending.htm">Extending a Class</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_exception_custom.htm">Custom Exceptions</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_InvocableMethod.htm">InvocableMethod Annotation</a> and <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_InvocableVariable.htm">InvocableVariable Annotation</a></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.flow_concepts_type.htm&type=5&language=en_US">Flow Types</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.flow_concepts_trigger_record.htm&type=5&language=en_US">Before-Save Record-Triggered Flows</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.flow_ref_elements_custom_error.htm&type=5&language=en_US">Custom Error Element</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.fields_about_field_validation.htm&type=5&language=en_US">Validation Rules</a></li>
+      </ul>
+
+      <h4>User Interface</h4>
+      <ul class="linklist">
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_keywords_sharing.htm">Sharing Keywords</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_with_security_stripInaccessible.htm">stripInaccessible</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_enforce_usermode.htm">Set an Access Mode for Database Operations</a> &mdash; <span class="why">the API 67.0 user-mode default.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/apex-ref/references/apex-ref/apex-methods-system-sobject-describe.html">DescribeSObjectResult Class</a> &mdash; <span class="why"><code>isDeletable()</code>.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/salesforce-pages-developers-guide/guide/pages-security-tips-xss.html">Cross Site Scripting (XSS)</a>, <a href="https://developer.salesforce.com/docs/platform/salesforce-pages-developers-guide/guide/pages-security-tips-soql-injection.html">SOQL Injection</a>, <a href="https://developer.salesforce.com/docs/platform/salesforce-pages-developers-guide/guide/pages-controller-extension.html">Building a Controller Extension</a>, <a href="https://developer.salesforce.com/docs/platform/salesforce-pages-developers-guide/guide/pages-compref-slds.html">apex:slds</a></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/aura-platform/guide/components-visualforce.html">Use Lightning Components in Visualforce Pages</a> and <a href="https://developer.salesforce.com/docs/platform/aura-platform/guide/components-using-flow.html">Use Aura Components with Flows</a></li>
+        <li>LWC guide: <a href="https://developer.salesforce.com/docs/platform/lwc/guide/reference-decorators.html">Decorators</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/create-lifecycle-hooks.html">Lifecycle Hooks</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/events-create-dispatch.html">Create and Dispatch Events</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/events-propagation.html">Configure Event Propagation</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/apex-wire-method.html">Wire Apex Methods</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/data-ui-api.html">Lightning Data Service</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/create-resources.html">Static Resources</a>, <a href="https://developer.salesforce.com/docs/platform/lwc/guide/security-lwsec-intro.html">Lightning Web Security</a></li>
+        <li><a href="https://developer.salesforce.com/docs/ai/agentforce/guide/agent-invocablemethod.html">Create Custom Actions Using Apex InvocableMethod</a> &mdash; <span class="why">Apex as an Agentforce action.</span></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.lightning_app_builder_create_dynamic_action.htm&type=5&language=en_US">Create Dynamic Actions</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.custom_perms_overview.htm&type=5&language=en_US">Custom Permissions</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.predefined_field_values.htm&type=5&language=en_US">Predefined Field Values</a></li>
+      </ul>
+
+      <h4>Testing, Debugging, and Deployment</h4>
+      <ul class="linklist">
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_data.htm">Isolation of Test Data</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_testsetup_using.htm">Using Test Setup Methods</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_annotation_isTest.htm">IsTest Annotation</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_tools_start_stop_test.htm">Using Limits, startTest, and stopTest</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_testing_best_practices.htm">Testing Best Practices</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_classes_restful_http_testing_httpcalloutmock.htm">HttpCalloutMock</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_code_coverage_intro.htm">Testing and Code Coverage</a> &mdash; <span class="why">75%, and the Developer Console coverage pane.</span></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.flow_concepts_testing.htm&type=5&language=en_US">Testing Your Flow Before Activation</a> and <a href="https://help.salesforce.com/s/articleView?id=platform.automate_flow_test_isolated_test_data_task.htm&type=5&language=en_US">Test a Flow with Isolated Test Data</a> &mdash; <span class="why">Test Mode, assertions, rollback.</span></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/api-tooling/references/tooling-objects/tooling-flowtestcoverage.html">FlowTestCoverage</a></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.automate_ala_monitor.htm&type=5&language=en_US">Monitoring and Managing Paused and Failed Flow Interviews</a> and <a href="https://help.salesforce.com/s/articleView?id=platform.flow_troubleshoot_email.htm&type=5&language=en_US">Troubleshooting Flow Run Time Errors</a></li>
+        <li><a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_debugging_debug_log.htm">Debug Log</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_queueing_jobs.htm">Queueable Apex</a>, <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_batch_interface.htm">Batch Apex</a>, <a href="https://help.salesforce.com/s/articleView?id=platform.code_dev_console.htm&type=5&language=en_US">Developer Console</a></li>
+        <li><a href="https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-setup-enable-devhub.html">Enable Dev Hub</a>, <a href="https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs.html">Scratch Orgs</a>, <a href="https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-scratch-orgs-create.html">Create Scratch Orgs</a>, <a href="https://developer.salesforce.com/docs/platform/salesforce-cli-reference/guide/cli_reference_project.html">project Commands</a></li>
+        <li><a href="https://help.salesforce.com/s/articleView?id=platform.changesets.htm&type=5&language=en_US">Change Sets</a>, <a href="https://developer.salesforce.com/docs/platform/salesforce-migration-guide/guide/meta-development.html">Ant Migration Tool</a> &mdash; <span class="why">retired with Spring '24</span> &mdash; <a href="https://help.salesforce.com/s/articleView?id=platform.data_sandbox_environments.htm&type=5&language=en_US">Sandbox Types</a>, <a href="https://help.salesforce.com/s/articleView?id=xcloud.data_import_wizard.htm&type=5&language=en_US">Data Import Wizard</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    Compiled from the 131 questions in this deck, the official Platform Developer exam guide, and
+    the Salesforce documentation those questions cite. Last reviewed December 2026.
+  </footer>
+
+</div>
