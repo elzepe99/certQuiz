@@ -2943,3 +2943,25 @@ Knowledge article 005298965 (type=1): "Salesforce Certified Platform Developer E
 | Help `platform.code_apex_job` | Apex Jobs lists future methods and queueables as well as batch and scheduled jobs |
 | Help `platform.code_add_users_debug_log` (redirects to `xcloud.`) | trace flags for users, Apex classes and Apex triggers |
 | Help `platform.users_fields_fls` | Set Field-Level Security for a Field on All Profiles. (`platform.admin_fls` does not resolve) |
+
+## Platform Developer, third merge (2026-12-14)
+
+All rendered in the browser on this date. developer.salesforce.com pages were read through their `.md` twin; help.salesforce.com by a top-level navigate and `document.title`.
+
+| URL | What it settles |
+|---|---|
+| help `platform.code_debug_log` | system debug logs kept 24 hours (monitoring 7 days); 20 MB per log; 1,000 MB org cap |
+| help `platform.code_setting_debug_log_levels` | "The level is cumulative": FINE includes DEBUG, INFO, WARN, ERROR |
+| help `platform.flow_considerations_troubleshooting` | no record/collection input variables in debug; Pause or Wait ends debugging |
+| help `ai.copilot_considerations` (sf. redirects here) | language support differs by agent type; toxicity languages differ; instructions English only; Apex/flow custom actions primitive types only; action 60 s, reasoning 30 s, 65,000-char output |
+| help `ai.service_agent_considerations` | inbound messages over the channel's character limit are not delivered |
+| help `platform.customize_functions_includes` | INCLUDES text_literal "cannot be a merge field or the result of a function" |
+| help `xcloud.faq_import_general_what_is_an_external` (sf. redirects here) | Can I import using external IDs? |
+| dev `ai/agentforce/guide/agent-api-considerations` | Agent API 120-second timeout |
+| dev `agentforcevibes/guide/afv-faqs`, `afv-trust` | code not used to train; output "may resemble training data" |
+| dev `agentforcevibes/guide/afv-inline-auto-complete` | Toggle Auto Completions; idle turns it off, re-enables after 1 hour; Inline Suggest needed for accept-next-word |
+| dev `aura-platform/guide/controllers-server-storable-actions`, `ref-jsapi-action-setstorable` | setStorable() before API 44.0; cacheable=true after |
+| dev `apex-dev/.../apex-classes-keywords-sharing` | API 67.0+: no keyword means `with sharing`; 66.0 and earlier: caller's mode unless entry point |
+| dev `lwc/guide/apex-wire-method` | wired Apex must be static and `@AuraEnabled(cacheable=true)` |
+| dev `salesforce-pages-developers-guide/guide/pages-controller-sosc-edit-data` | standardController + recordSetVar mass edit |
+| dev `apex-dev/.../pages-security-tips-soql-injection` | escapeSingleQuotes; static queries with bind variables |

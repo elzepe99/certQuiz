@@ -585,7 +585,7 @@ html { scroll-behavior: smooth; }
     </p>
     <h1>Platform Developer Field Guide</h1>
     <p class="standfirst">
-      Built from the 131 questions in the practice deck, measured against the official exam outline
+      Built from the 168 questions in the practice deck, measured against the official exam outline
       and the Salesforce documentation behind it. Every fact here traces to a rendered Salesforce
       page. <strong>Read <a class="xref" href="#weights">section&nbsp;2</a> and <a class="xref" href="#testing">section&nbsp;6</a> before you sit the exam</strong> &mdash; they
       cover the objectives the deck never asks about, including everything the outline now says about Agentforce.
@@ -668,7 +668,7 @@ html { scroll-behavior: smooth; }
       <div class="sect-rule"></div>
 
       <p class="lede">Official outline weightings against what the practice deck contains. Every
-      one of the 131 questions in this deck was re-read and placed on one of the outline's 21
+      one of the 168 questions in this deck was re-read and placed on one of the outline's 21
       sub-objectives; the domain counts below add those up.</p>
 
       <div class="tw">
@@ -688,40 +688,40 @@ html { scroll-behavior: smooth; }
               <td>Developer Fundamentals</td>
               <td class="num">27%</td><td class="num">~16</td>
               <td class="bar-cell">
-                <span class="bar" style="width:77%"></span>
-                <span class="bar deck" style="width:46%"></span>
+                <span class="bar" style="width:84%"></span>
+                <span class="bar deck" style="width:58%"></span>
               </td>
-              <td class="num">21 &middot; 16.0%</td>
+              <td class="num">31 &middot; 18.5%</td>
               <td><span class="verdict gap">under-trained</span></td>
             </tr>
             <tr>
               <td>Process Automation and Logic</td>
               <td class="num">28%</td><td class="num">~17</td>
               <td class="bar-cell">
-                <span class="bar" style="width:80%"></span>
+                <span class="bar" style="width:87%"></span>
                 <span class="bar deck" style="width:100%"></span>
               </td>
-              <td class="num">46 &middot; 35.1%</td>
+              <td class="num">54 &middot; 32.1%</td>
               <td><span class="verdict over">over-represented</span></td>
             </tr>
             <tr>
               <td>User Interface</td>
               <td class="num">25%</td><td class="num">~15</td>
               <td class="bar-cell">
-                <span class="bar" style="width:71%"></span>
-                <span class="bar deck" style="width:76%"></span>
+                <span class="bar" style="width:78%"></span>
+                <span class="bar deck" style="width:89%"></span>
               </td>
-              <td class="num">35 &middot; 26.7%</td>
+              <td class="num">48 &middot; 28.6%</td>
               <td><span class="verdict ok">about right</span></td>
             </tr>
             <tr>
               <td>Testing, Debugging, and Deployment</td>
               <td class="num">20%</td><td class="num">~12</td>
               <td class="bar-cell">
-                <span class="bar" style="width:57%"></span>
-                <span class="bar deck" style="width:63%"></span>
+                <span class="bar" style="width:62%"></span>
+                <span class="bar deck" style="width:65%"></span>
               </td>
-              <td class="num">29 &middot; 22.1%</td>
+              <td class="num">35 &middot; 20.8%</td>
               <td><span class="verdict ok">about right by count</span></td>
             </tr>
           </tbody>
@@ -735,36 +735,33 @@ html { scroll-behavior: smooth; }
       <div class="call alert">
         <span class="tag">The gap you need to close</span>
         <p><strong>Developer Fundamentals is over a quarter of the exam and under a fifth of the
-        deck</strong>, and within it the deck spends thirteen of its twenty-one items on relationships,
-        field types and external IDs. Process Automation and Logic is the reverse: more than a third
+        deck</strong>, and within it the deck spends sixteen of its thirty-one items on relationships,
+        field types and external IDs. Process Automation and Logic is the reverse: nearly a third
         of the deck for 28% of the exam. Drill this deck to 100% and you will know your governor limits and trigger
-        rules cold, and will have seen nothing at all on Agentforce for Developers, flow tests, or
-        how to monitor a failed flow.</p>
-        <p>Testing reads "about right" by count and is not: its twenty-nine items cluster on Apex test data
+        rules cold, and will have seen only four questions on Agentforce for Developers and nothing on flow
+        tests or how to monitor a failed flow.</p>
+        <p>Testing reads "about right" by count and is not: its thirty-five items cluster on Apex test data
         and deployment, and the outline's newer half &mdash; <strong>tests for flows</strong> and
         <strong>monitoring flows</strong> &mdash; has no item. <a class="xref" href="#testing">Section&nbsp;6</a> covers it.</p>
       </div>
 
-      <h3>Nine topics with no deck item at all</h3>
-      <p>Reading all 131 questions against the outline's sub-objectives, these have nothing behind them,
+      <h3>Six topics with no deck item at all</h3>
+      <p>Reading all 168 questions against the outline's sub-objectives, these have nothing behind them,
       or appear only as a wrong option. They are the material you have not rehearsed.</p>
       <ol class="prose">
-        <li><strong>Agentforce for Developers</strong> &mdash; its use cases and limits are a named Developer Fundamentals objective (<a class="xref" href="#fundamentals">&sect;3</a>)</li>
-        <li><strong>Apex as an Agentforce action</strong> &mdash; named in the User Interface domain (<a class="xref" href="#ui">&sect;5</a>)</li>
-        <li><strong>Flow tests</strong>: Test Mode, assertions, isolated test data (<a class="xref" href="#testing">&sect;6</a>)</li>
-        <li><strong>Monitoring failed and paused flow interviews</strong> and flow error emails (<a class="xref" href="#testing">&sect;6</a>)</li>
-        <li><code>Test.startTest()</code> / <code>Test.stopTest()</code> running asynchronous work, the <code>Assert</code> class, <code>HttpCalloutMock</code> &mdash; distractors only</li>
+        <li><strong>Apex as an Agentforce action</strong> &mdash; named in the User Interface domain; one item covers only the primitive-type limit on custom actions (<a class="xref" href="#ui">section&nbsp;5</a>)</li>
+        <li><strong>Flow tests</strong>: Test Mode, assertions, isolated test data (<a class="xref" href="#testing">section&nbsp;6</a>)</li>
+        <li><strong>Monitoring failed and paused flow interviews</strong> and flow error emails (<a class="xref" href="#testing">section&nbsp;6</a>)</li>
+        <li>The <code>Assert</code> class &mdash; a distractor only</li>
         <li>Salesforce CLI commands: <code>sf org create scratch</code>, <code>sf project deploy start</code></li>
-        <li><code>Database</code> class methods with partial success (<code>allOrNone = false</code>)</li>
-        <li>LWC decorators <code>@api</code> and <code>@track</code>, and lifecycle hooks by name (one item covers <code>@wire</code> syntax)</li>
-        <li><code>WITH USER_MODE</code> and Apex's user-mode default (<a class="xref" href="#stale">&sect;9</a>)</li>
+        <li>LWC decorators <code>@api</code> and <code>@track</code> by name (a few items cover <code>@wire</code> syntax, one <code>connectedCallback</code>)</li>
       </ol>
 
       <div class="call trap">
         <span class="tag">Where the deck over-spends</span>
-        <p>Five deck items turn on <strong>callouts</strong>: exposing a class with
+        <p>Six deck items turn on <strong>callouts</strong>: exposing a class with
         <code>@RestResource</code>, a Queueable that calls an ERP, a quick action that posts to an order
-        system, a flow that fetches orders through an invocable method. The exam guide says integration
+        system, a flow that fetches orders through an invocable method, a test that mocks a REST callout. The exam guide says integration
         design &mdash; "callouts, APIs, and email services" &mdash; is out of scope. Keep the Apex lessons
         those items teach (which annotation, which async type, which keyword) and do not spend revision
         time on the integration patterns themselves. Platform Developer II is where those are tested.</p>
@@ -778,7 +775,7 @@ html { scroll-behavior: smooth; }
 
       <p class="lede">Four objectives: multi-tenancy and design frameworks; declarative versus
       programmatic; the data model; and Agentforce for Developers. The deck covers the first three
-      and is strongest on the data model.</p>
+      well and is strongest on the data model; Agentforce for Developers has a single question.</p>
 
       <h3>3a &middot; Declarative first, then code</h3>
       <p>The exam's default answer is the declarative one whenever it fully meets the requirement. The
@@ -820,9 +817,9 @@ html { scroll-behavior: smooth; }
       JavaScript file and the Apex it calls are the <strong>controller</strong>, and the records are
       the <strong>model</strong>. The XML configuration file is none of the three.</p>
 
-      <h3>3d &middot; Agentforce for Developers <span class="verdict gap">no deck items</span></h3>
+      <h3>3d &middot; Agentforce for Developers <span class="verdict gap">four deck items</span></h3>
       <p>This is a named objective &mdash; "use cases and limitations of using Agentforce for Developers" &mdash;
-      and the deck never mentions it. What the Apex Developer Guide says the tool does:</p>
+      and the deck has four questions on it: deploying what it drafts, why its output can look like existing code, why inline autocomplete goes quiet, and the browser IDE. What the Apex Developer Guide says the tool does:</p>
       <ul>
         <li>It is "an AI-powered developer tool that <strong>generates Apex code from natural language
         prompts</strong> and automatically <strong>suggests code completions</strong> as you type".</li>
@@ -840,6 +837,10 @@ html { scroll-behavior: smooth; }
       </div>
       <p>The tool has since been renamed: current Salesforce documentation calls the extension
       <strong>Agentforce Vibes</strong>. On the exam, expect the Summer '25 name.</p>
+      <p>The rebuilt Agentforce Vibes also does more than the tool the outline describes: it plans
+      multi-step work and can deploy on request. So when a question asks how code the assistant
+      drafted reaches an org, give the answer that is right on every version: a Salesforce CLI deploy,
+      or the deploy command in the Salesforce Extensions for VS Code.</p>
     </section>
 
     <!-- 4 -->
@@ -847,7 +848,7 @@ html { scroll-behavior: smooth; }
       <h2 class="sect"><span class="num">04</span><span>Process Automation and Logic</span></h2>
       <div class="sect-rule"></div>
 
-      <p class="lede">The deck's strongest domain, with 35 items. What follows is the short form of
+      <p class="lede">The deck's strongest domain, with 54 items. What follows is the short form of
       what they teach, plus the three pieces they leave out.</p>
 
       <h3>4a &middot; Which automation</h3>
@@ -885,7 +886,7 @@ html { scroll-behavior: smooth; }
         <li><code>upsert records Field__c;</code> matches on the named external ID. Leave the field off
         and it matches on the record <strong>Id</strong>.</li>
       </ul>
-      <h4>Not in the deck: Database methods and partial success</h4>
+      <h4>Database methods and partial success</h4>
       <p>A DML statement such as <code>insert accts;</code> is all-or-nothing: one bad record throws and
       the whole statement fails. The equivalent <code>Database</code> method takes a second Boolean.
       In the Apex guide's words, "If you specify false for this parameter and if a record fails, the
@@ -979,9 +980,9 @@ html { scroll-behavior: smooth; }
         <code>standardController="Notice__c"</code>; <code>controller=</code> takes an Apex class.</li>
       </ul>
 
-      <h3>5c &middot; Lightning web components <span class="verdict gap">basics not in the deck</span></h3>
-      <p>The deck asks about events, resources and the syntax of a wired Apex call, but never
-      names the decorators or the lifecycle. All of it is short:</p>
+      <h3>5c &middot; Lightning web components <span class="verdict gap">decorators not in the deck</span></h3>
+      <p>The deck asks about events, resources, the syntax of a wired Apex call and
+      <code>connectedCallback</code>, but never names the decorators. All of it is short:</p>
       <div class="tw">
         <table class="kv">
           <tbody>
@@ -999,7 +1000,7 @@ html { scroll-behavior: smooth; }
       <p>A component can reach three kinds of Salesforce resource: static resources, content asset files
       and SVG resources.</p>
 
-      <h3>5d &middot; Apex for components, flows and Agentforce <span class="verdict gap">Agentforce not in the deck</span></h3>
+      <h3>5d &middot; Apex for components, flows and Agentforce <span class="verdict gap">one Agentforce item</span></h3>
       <ul>
         <li><strong>LWC</strong>: <code>@AuraEnabled</code>, plus <code>cacheable=true</code> if it is to be wired.</li>
         <li><strong>Flow</strong>: <code>@InvocableMethod</code>, with inputs and outputs as classes of
@@ -1032,16 +1033,16 @@ html { scroll-behavior: smooth; }
         <li>Deployment to production needs <strong>75%</strong> overall coverage, every test passing, and
         some coverage on <em>every trigger</em>: a helper class at 95% does not cover the trigger that calls it.</li>
       </ul>
-      <h4>Not in the deck: three test tools</h4>
+      <h4>Three test tools the exam names</h4>
       <ol class="prose">
         <li><code>Test.startTest()</code> / <code>Test.stopTest()</code>: "All asynchronous calls made after
         the startTest method are collected by the system. When stopTest is executed, all asynchronous
         processes are run synchronously." That is how you test a future method, a Queueable or a batch
-        &mdash; assert <em>after</em> <code>stopTest()</code>.</li>
+        &mdash; assert <em>after</em> <code>stopTest()</code>. One deck item.</li>
         <li>The <code>Assert</code> class: the testing best-practices page says to "use the methods of the
-        Assert class to prove that the code behaves properly". Coverage without assertions proves nothing.</li>
+        Assert class to prove that the code behaves properly". Coverage without assertions proves nothing. Not in the deck.</li>
         <li><code>HttpCalloutMock</code>: tests cannot make real callouts, so you implement this interface
-        to supply the response.</li>
+        to supply the response. One deck item.</li>
       </ol>
 
       <h3>6b &middot; Testing flows <span class="verdict gap">no deck items</span></h3>
@@ -1070,6 +1071,10 @@ html { scroll-behavior: smooth; }
           </tbody>
         </table>
       </div>
+      <p>Debug log facts worth holding: system debug logs are kept for <strong>24 hours</strong>, each log can be
+      up to <strong>20 MB</strong>, log levels are cumulative (FINE also logs DEBUG, INFO, WARN and ERROR), and trace
+      flags can be set on users, Apex classes and triggers. In the flow debugger you cannot pass in record or
+      collection input variables, and a Pause or Wait element ends the debug run.</p>
 
       <h3>6d &middot; Tools and environments</h3>
       <ul>
@@ -1183,7 +1188,7 @@ html { scroll-behavior: smooth; }
       </div>
 
       <h3>Items with a second defensible answer</h3>
-      <p>Three deck questions have one keyed answer and another option that is also true. Each explains
+      <p>Five deck questions have one keyed answer and another option that is also true. Each explains
       itself, but know them before you meet the pattern on the exam:</p>
       <ul>
         <li><strong>What fires a before trigger on Account?</strong> The deck keys a Data Loader import.
@@ -1193,6 +1198,11 @@ html { scroll-behavior: smooth; }
         <li><strong>Limit an LWC search to records the user can access.</strong> The deck keys
         <code>with sharing</code>. <code>inherited sharing</code> behaves the same way when the class is
         the entry point from a Lightning web component.</li>
+        <li><strong>What sharing does a class with no keyword run with?</strong> The deck keys the
+        calling context, which is right for a class saved at API version 66.0 or earlier. From 67.0 such a
+        class runs <code>with sharing</code>.</li>
+        <li><strong>Keep a match flag in sync when a Contact's Mailing State changes.</strong> The deck keys
+        an Apex trigger. A record-triggered flow on Contact can do the same job.</li>
       </ul>
     </section>
 
@@ -1219,7 +1229,7 @@ html { scroll-behavior: smooth; }
             <tr><td class="num">11</td><td><a class="xref" href="#numbers">Section&nbsp;7</a> numbers, cover and reproduce</td></tr>
             <tr><td class="num">12</td><td><a class="xref" href="#tells">Section&nbsp;8</a> tells and <a class="xref" href="#stale">section&nbsp;9</a> stale answers</td></tr>
             <tr><td class="num">13</td><td>Full deck run, timed at 1&nbsp;minute 45&nbsp;seconds a question</td></tr>
-            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#weights">section&nbsp;2</a>'s list of nine uncovered topics. Rest</td></tr>
+            <tr><td class="num">14</td><td>Re-read <a class="xref" href="#weights">section&nbsp;2</a>'s list of six uncovered topics. Rest</td></tr>
           </tbody>
         </table>
       </div>
@@ -1285,7 +1295,7 @@ html { scroll-behavior: smooth; }
   </main>
 
   <footer class="colophon">
-    Compiled from the 131 questions in this deck, the official Platform Developer exam guide, and
+    Compiled from the 168 questions in this deck, the official Platform Developer exam guide, and
     the Salesforce documentation those questions cite. Last reviewed December 2026.
   </footer>
 

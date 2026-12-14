@@ -274,7 +274,7 @@ N+5 Sources
 - `.verdict.gap` / `.over` / `.ok` chips and `.bar` / `.bar.deck` pairs in the
   domain table, both scaled to the largest value.
 - `<code>` for identifiers (never question ids). **HTML entities, never literal em
-  dashes** — `&mdash;`, `&rarr;`, `&sect;`, `&asymp;`.
+  dashes** — `&mdash;`, `&rarr;`, `&asymp;`. **Never use the section sign (`&sect;`/§)** — the repo owner has asked for it to be left out; write "section&nbsp;3" in cross-references.
 
 **The six fragments share one stylesheet by copy** — lines 5 to 575 are
 byte-identical across all of them. Start a new one by copying those lines rather
