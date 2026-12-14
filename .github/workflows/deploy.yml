@@ -3,22 +3,28 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Lets a failed deploy be retried with a fresh run instead of a re-run,
+  # which would add a second "github-pages" artifact to the same run.
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
+# One deploy at a time; a newer push replaces a queued one but never
+# cancels a deploy that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
-      - uses: actions/setup-node@v4
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -29,9 +35,20 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-      - uses: actions/deploy-pages@v4
+  # A separate job, as in GitHub's Pages starter workflow: it starts only
+  # after the build job has finished and its artifact is listed for the run.
+  # Deploying from the same job looked the artifact up too early and found
+  # none (run 49352537531, 2026-12-14).
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
         id: deployment
