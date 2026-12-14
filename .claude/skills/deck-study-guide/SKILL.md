@@ -78,7 +78,7 @@ one call. No PDF, unlike Databricks.
 | Platform App Builder | `005298964` |
 | Platform Data Architect | `005298972` |
 | Platform Development Lifecycle and Deployment Architect | `005298968` |
-| Platform Developer I | `005298965` |
+| Platform Developer (formerly Platform Developer I) | `005298965` |
 | Platform Developer II | `005298967` |
 | Platform Integration Architect | `005298980` |
 | Platform Sharing and Visibility Architect | `005298977` |
