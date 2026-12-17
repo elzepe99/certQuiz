@@ -135,6 +135,11 @@ filter finds it. `pdfminer` prints "Could not get FontBBox" warnings on it, whic
 harmless. **Read the task statements against the deck's "judgment" items**: on this
 exam the blueprint itself settled four questions that no product page could.
 
+**Claude Certified Associate – Foundations** works differently: its Skilljar page shows
+no download link. The PDF URL is in the catalogue page's inline script, under
+`examGuideUrl`. The exam was rebuilt on 7 December 2026 (v1.1, six domains), and search
+results still return the seven-domain v1.0, so check the version on the first page.
+
 **Slack is not a vendor outline at all any more**: the Slack consultant, admin and
 developer credentials are Salesforce certifications, so the Help-article table above
 applies (`005298991` for Consultant). The named form

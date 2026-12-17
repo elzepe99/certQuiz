@@ -2965,3 +2965,49 @@ All rendered in the browser on this date. developer.salesforce.com pages were re
 | dev `lwc/guide/apex-wire-method` | wired Apex must be static and `@AuraEnabled(cacheable=true)` |
 | dev `salesforce-pages-developers-guide/guide/pages-controller-sosc-edit-data` | standardController + recordSetVar mass edit |
 | dev `apex-dev/.../pages-security-tips-soql-injection` | escapeSingleQuotes; static queries with bind variables |
+
+## 2026-12-16 — Claude Help Center and AI Fluency (claude-associate-foundations pass)
+
+**`support.claude.com` is server-rendered and honest**: `curl` returns the full article body, an invented id returns HTTP 404, and `sitemap.xml` lists every article id. No browser needed. `academy.claude.com` and `anthropic.com` also read with `curl`. `pdftotext` (Git Bash) extracts the PDFs; `pdfminer` is not installed here any more.
+
+**Finding a Claude exam guide:** a 404 page on `anthropic.skilljar.com` still serves the catalogue script, whose `examGuideUrl` fields hold the current PDF for every Claude exam, with weights, price and item counts. The PDF on S3 that third-party sites link is the superseded v1.0.
+
+| Fact | What the page states | Source |
+|---|---|---|
+| Deleting a chat does not delete its memory | "memory entries generated from it aren't removed, but you can delete individual memories" | Chat search and memory |
+| Reset memory | "Permanently deletes all memories including project memories"; cannot be undone | Chat search and memory |
+| Project memory | Each project has its own; it also uses account memory unless "Use account memory" is off, never memory from other projects | Create and manage projects |
+| Incognito retention | 30 days by default, or longer under the organization's setting; not used for training | Use incognito chats |
+| Skills vs project instructions | Skills "activate dynamically when needed and work everywhere across Claude"; shared Skills update for recipients automatically | What are skills; Use skills |
+| Untrusted Skills | Use only from trusted sources; otherwise "thoroughly audit it before use" | Agent Skills overview |
+| High-risk uses | Legal, medical, credit, insurance, employment and more need a qualified human reviewer and disclosure; internal drafting that is not the final recommendation is excluded | Usage Policy |
+| The 4Ds | Delegation, Description, Discernment, Diligence, with three sub-terms each | AI Fluency cheat sheet |
+
+URLs (all returned 200 and were read):
+
+- https://assets.claude.com/4396730ed190e691a3712cf2fd6bfe35509deca2.pdf
+- https://support.claude.com/en/articles/11088861-use-research-on-claude
+- https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations
+- https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf
+- https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
+- https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- https://www.anthropic.com/legal/aup
+- https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment
+- https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
+- https://support.claude.com/en/articles/9797557-usage-limit-best-practices
+- https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on
+- https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
+- https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+- https://support.claude.com/en/articles/12512180-use-skills-in-claude
+- https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description
+- https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
+- https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them
+- https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
+- https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings
+- https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context
+- https://support.claude.com/en/articles/9517075-what-are-projects
+- https://support.claude.com/en/articles/12512176-what-are-skills
+- https://support.claude.com/en/articles/12260368-use-incognito-chats
+- https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
+- https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features
+- https://support.claude.com/en/articles/14546867-set-organization-instructions

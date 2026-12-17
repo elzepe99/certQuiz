@@ -1,6 +1,6 @@
 # CertPrep
 
-A certification practice app: 14 question decks, a study guide for each, and two ways
+A certification practice app: 16 question decks, a study guide for each, and two ways
 to practise — a calm exam-style view and a fast, read-aloud game mode called Blitz.
 
 It is a static site (Vite + React + TypeScript). There is no backend and no login;
@@ -16,12 +16,13 @@ npm run dev      # http://localhost:5173/certQuiz/
 
 ## What's in it
 
-### The decks — 1,863 questions
+### The decks — 2,120 questions
 
 | Deck | Questions |
 |---|---:|
 | Salesforce Certified Administrator | 154 |
 | Salesforce Certified Platform App Builder | 222 |
+| Salesforce Certified Platform Developer | 168 |
 | Salesforce Certified Platform Developer II | 145 |
 | Salesforce Certified Agentforce Specialist | 227 |
 | Salesforce Certified Integration Architect | 146 |
@@ -33,6 +34,7 @@ npm run dev      # http://localhost:5173/certQuiz/
 | Salesforce Certified Data Cloud Consultant | 99 |
 | Salesforce Certified Slack Consultant | 37 |
 | Databricks Certified Data Engineer Associate | 146 |
+| Claude Certified Associate — Foundations | 89 |
 | Claude Certified Architect — Foundations | 28 |
 
 Every answer has been checked against the vendor's official documentation, and every

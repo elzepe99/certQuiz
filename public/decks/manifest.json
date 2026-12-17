@@ -127,6 +127,15 @@
       "guide": "guides/salesforce-admin.html"
     },
     {
+      "id": "claude-associate-foundations",
+      "name": "Claude Certified Associate - Foundations",
+      "shortName": "Claude Associate",
+      "description": "Anthropic foundations certification for business users, covering prompting, output evaluation, choosing Claude capabilities and models, workflow design, Project configuration, and responsible use.",
+      "file": "claude_associate_foundations.json",
+      "guide": "guides/claude-associate-foundations.html",
+      "accentColor": "#6A9BCC"
+    },
+    {
       "id": "claude-architect-foundations",
       "name": "Claude Certified Architect - Foundations",
       "shortName": "Claude Architect",
