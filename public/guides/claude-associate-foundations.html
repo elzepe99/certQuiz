@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Claude Associate Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+</head>
+<body>
+<style>
+:root {
+  --paper:      #F1F4F6;
+  --surface:    #FFFFFF;
+  --surface-2:  #E8ECEF;
+  --ink:        #121A21;
+  --ink-2:      #37444F;
+  --muted:      #5E6C78;
+  --rule:       #D3DBE1;
+  --rule-soft:  #E3E9ED;
+
+  --primary:    #12494F;
+  --primary-2:  #1C6C71;
+  --primary-wash:#E2EEEE;
+
+  --amber:      #8F550A;
+  --amber-wash: #FAEEDC;
+  --amber-rule: #DFB877;
+
+  --crimson:    #962E2E;
+  --crimson-wash:#F9E7E5;
+  --crimson-rule:#DDA39C;
+
+  --good:       #2C6440;
+
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-prose:   "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui:      "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow: 0 1px 2px rgba(18,26,33,.05), 0 8px 24px -12px rgba(18,26,33,.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #0C1216;
+    --surface:    #131B20;
+    --surface-2:  #1B252B;
+    --ink:        #DCE4E8;
+    --ink-2:      #B4C1C9;
+    --muted:      #8496A1;
+    --rule:       #263238;
+    --rule-soft:  #1C262C;
+
+    --primary:    #66C4BC;
+    --primary-2:  #8AD6CE;
+    --primary-wash:#15292C;
+
+    --amber:      #DFA45C;
+    --amber-wash: #221A0F;
+    --amber-rule: #5A431F;
+
+    --crimson:    #E28C80;
+    --crimson-wash:#231314;
+    --crimson-rule:#5C2E2C;
+
+    --good:       #6FBE8B;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper:      #0C1216;
+  --surface:    #131B20;
+  --surface-2:  #1B252B;
+  --ink:        #DCE4E8;
+  --ink-2:      #B4C1C9;
+  --muted:      #8496A1;
+  --rule:       #263238;
+  --rule-soft:  #1C262C;
+
+  --primary:    #66C4BC;
+  --primary-2:  #8AD6CE;
+  --primary-wash:#15292C;
+
+  --amber:      #DFA45C;
+  --amber-wash: #221A0F;
+  --amber-rule: #5A431F;
+
+  --crimson:    #E28C80;
+  --crimson-wash:#231314;
+  --crimson-rule:#5C2E2C;
+
+  --good:       #6FBE8B;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-prose);
+  font-size: 17px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- shell ---------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  column-gap: 56px;
+  row-gap: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px 120px;
+  align-items: start;
+}
+
+/* ---------- masthead ---------- */
+
+.masthead {
+  grid-column: 1 / -1;
+  padding: 64px 0 40px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.eyebrow .sep { color: var(--rule); }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  margin: 0 0 20px;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.standfirst {
+  font-size: 1.18rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 62ch;
+  margin: 0 0 32px;
+}
+
+.standfirst strong { color: var(--ink); font-weight: 600; }
+
+/* exam vitals strip */
+.vitals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.vital {
+  background: var(--surface);
+  padding: 14px 16px 15px;
+}
+
+.vital dt {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.vital dd {
+  font-family: var(--font-mono);
+  font-size: 1.16rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.vital dd .sub {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+
+.vital.flag { background: var(--amber-wash); }
+.vital.flag dd { color: var(--amber); }
+
+/* ---------- toc rail ---------- */
+
+.rail {
+  position: sticky;
+  top: 28px;
+  font-family: var(--font-ui);
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+
+.rail h2 {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  counter-reset: toc;
+}
+
+.rail a {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 8px 5px 4px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: 3px;
+  border-left: 2px solid transparent;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+
+.rail a::before {
+  counter-increment: toc;
+  content: counter(toc);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rail a:hover {
+  background: var(--surface);
+  color: var(--ink);
+  border-left-color: var(--primary);
+}
+
+.rail a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.rail a.key { color: var(--crimson); font-weight: 500; }
+.rail a.key::before { color: var(--crimson); }
+
+.rail .note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- content ---------- */
+
+.content { min-width: 0; }
+
+section { margin: 0 0 64px; scroll-margin-top: 24px; }
+
+h2.sect {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  line-height: 1.14;
+  letter-spacing: -.018em;
+  margin: 0 0 8px;
+  text-wrap: balance;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+h2.sect .num {
+  font-family: var(--font-mono);
+  font-size: .58em;
+  font-weight: 500;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.sect-rule {
+  height: 2px;
+  background: var(--ink);
+  margin: 0 0 24px;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.13rem;
+  letter-spacing: -.008em;
+  margin: 36px 0 12px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 26px 0 10px;
+}
+
+p { margin: 0 0 16px; max-width: 68ch; }
+
+a { color: var(--primary); text-underline-offset: 2px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+
+strong { font-weight: 600; color: var(--ink); }
+em { font-style: italic; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: .855em;
+  background: var(--surface-2);
+  padding: .1em .34em;
+  border-radius: 3px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+ul, ol.prose { margin: 0 0 18px; padding-left: 20px; max-width: 68ch; }
+ul li, ol.prose li { margin-bottom: 8px; }
+ul li::marker { color: var(--primary); }
+ol.prose li::marker { color: var(--muted); font-family: var(--font-mono); font-size: .85em; }
+
+/* ---------- tables ---------- */
+
+.tw {
+  overflow-x: auto;
+  margin: 0 0 22px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 14.2px;
+  line-height: 1.48;
+}
+
+thead th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--rule-soft);
+  vertical-align: top;
+  color: var(--ink-2);
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody td:first-child { color: var(--ink); font-weight: 500; }
+
+tbody td strong { color: var(--ink); font-weight: 600; }
+
+td code, th code { background: transparent; padding: 0; font-size: .9em; }
+
+.num-col, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* two-col comparison tables read better with an emphasized first col */
+table.kv tbody td:first-child { width: 34%; }
+
+/* ---------- weight bars (domain table) ---------- */
+
+.bar {
+  display: block;
+  height: 7px;
+  border-radius: 1px;
+  background: var(--primary);
+  min-width: 2px;
+}
+.bar.deck { background: var(--muted); opacity: .55; }
+.bar-cell { width: 120px; }
+.bar-cell .lab {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.bar + .lab { margin-top: 6px; }
+
+.verdict {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.verdict.gap  { background: var(--crimson-wash); color: var(--crimson); border: 1px solid var(--crimson-rule); }
+.verdict.over { background: var(--surface-2); color: var(--muted); border: 1px solid var(--rule); }
+.verdict.ok   { background: var(--primary-wash); color: var(--primary); border: 1px solid var(--primary); }
+
+/* ---------- callouts ---------- */
+
+.call {
+  border-left: 3px solid var(--primary);
+  background: var(--surface);
+  padding: 16px 20px;
+  margin: 0 0 22px;
+  border-radius: 0 4px 4px 0;
+  max-width: 70ch;
+}
+.call p { margin: 0 0 10px; }
+.call p:last-child { margin-bottom: 0; }
+.call .tag {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.call.trap { border-left-color: var(--amber-rule); background: var(--amber-wash); }
+.call.trap .tag { color: var(--amber); }
+.call.trap strong { color: var(--ink); }
+
+.call.alert { border-left-color: var(--crimson-rule); background: var(--crimson-wash); }
+.call.alert .tag { color: var(--crimson); }
+
+/* ---------- misc ---------- */
+
+.lede {
+  font-size: 1.06rem;
+  color: var(--ink-2);
+  max-width: 66ch;
+  margin: 0 0 24px;
+}
+
+.yes { color: var(--good); font-weight: 600; }
+.no  { color: var(--crimson); font-weight: 600; }
+.warn{ color: var(--amber); font-weight: 600; }
+
+.linklist { list-style: none; padding: 0; margin: 0 0 20px; max-width: 72ch; }
+.linklist li { margin-bottom: 9px; padding-left: 14px; position: relative; font-size: 15px; }
+.linklist li::before {
+  content: "";
+  position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--rule);
+}
+.linklist .why { color: var(--muted); font-size: 14px; }
+
+.prompts { display: flex; flex-direction: column; gap: 12px; margin: 0 0 22px; max-width: 72ch; }
+.prompt {
+  font-family: var(--font-ui);
+  font-size: 14.3px;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 13px 16px;
+  color: var(--ink-2);
+}
+.prompt::before {
+  content: "Prompt";
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.colophon {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 74ch;
+}
+
+.colophon code { font-size: 11.5px; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 20px 80px;
+  }
+  .rail {
+    position: static;
+    max-height: none;
+    margin-bottom: 44px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+  }
+  .rail ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0; }
+  .masthead { padding-top: 44px; margin-bottom: 32px; }
+  body { font-size: 16.5px; }
+  section { margin-bottom: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+html { scroll-behavior: smooth; }
+</style>
+<div class="shell">
+
+  <header class="masthead">
+    <p class="eyebrow">
+      <span>Claude Certified Associate &ndash; Foundations</span>
+      <span class="sep">/</span>
+      <span>Exam guide v1.1, December 2026</span>
+    </p>
+    <h1>Claude Associate Field Guide</h1>
+    <p class="standfirst">
+      Built from the 89 questions in the practice deck, measured against Anthropic's current exam
+      guide. The exam was rebuilt on 7 December 2026, and the deck is strongest on what stayed the
+      same: writing prompts, splitting up work, and deciding what a person must check.
+      <strong>It is weakest on keeping a Claude setup healthy over time</strong>: stale documents,
+      mixed-up memory, changed Skills. That objective has no question at all, and this guide teaches it.
+    </p>
+    <dl class="vitals">
+      <div class="vital"><dt>Questions</dt><dd>70<span class="sub">60 count, 10 do not</span></dd></div>
+      <div class="vital"><dt>Time</dt><dd>120<span class="sub">minutes</span></dd></div>
+      <div class="vital"><dt>Pass mark</dt><dd>720<span class="sub">scaled, 100&ndash;1,000</span></dd></div>
+      <div class="vital"><dt>Fee</dt><dd>$99<span class="sub">valid 12 months</span></dd></div>
+      <div class="vital flag"><dt>Not drilled</dt><dd>12<span class="sub">named skills</span></dd></div>
+    </dl>
+  </header>
+
+  <nav class="rail" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#exam">The exam, factually</a></li>
+      <li><a href="#weights" class="key">Where the points are</a></li>
+      <li><a href="#prompt">Tasks and prompting</a></li>
+      <li><a href="#evaluate" class="key">Evaluating output</a></li>
+      <li><a href="#select" class="key">Capability, model, context</a></li>
+      <li><a href="#workflow">Workflow design</a></li>
+      <li><a href="#config" class="key">Configuration and knowledge</a></li>
+      <li><a href="#govern" class="key">Responsible use</a></li>
+      <li><a href="#practice" class="key">Practice the gaps</a></li>
+      <li><a href="#facts">Facts worth knowing</a></li>
+      <li><a href="#tells">Distractor tells</a></li>
+      <li><a href="#stale">What has changed</a></li>
+      <li><a href="#plan">Two-week plan</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+    <p class="note">Sections in red cover skills the practice deck does not train you for.</p>
+  </nav>
+
+  <main class="content">
+
+    <!-- 1 -->
+    <section id="exam">
+      <h2 class="sect"><span class="num">01</span><span>The exam, factually</span></h2>
+      <div class="sect-rule"></div>
+
+      <div class="call alert">
+        <span class="tag">Check the version of anything else you read</span>
+        <p>The exam guide was revised on <strong>7 December 2026</strong>. The July version had
+        <strong>seven</strong> domains; the current one has <strong>six</strong>. If a course, a
+        video or a practice test lists &ldquo;Troubleshooting and Optimization&rdquo; as a domain, it describes the
+        old exam. The skills are still tested, but they are now spread across the other domains.</p>
+      </div>
+
+      <div class="tw">
+        <table class="kv">
+          <tbody>
+            <tr><td>Official name</td><td>Claude Certified Associate &ndash; Foundations</td></tr>
+            <tr><td>Exam code</td><td><code>CCAO-F</code></td></tr>
+            <tr><td>Items</td><td><strong>70</strong>: 60 scored and 10 unscored, mixed together and not marked</td></tr>
+            <tr><td>Format</td><td>Work scenarios with multiple-choice answers; each item says how many to select</td></tr>
+            <tr><td>Time</td><td><strong>120 minutes</strong>, so about 1 minute 40 seconds per item</td></tr>
+            <tr><td>Passing score</td><td><strong>720</strong> on a scaled 100&ndash;1,000; a fixed standard, not a curve</td></tr>
+            <tr><td>Fee</td><td>US$99 per attempt</td></tr>
+            <tr><td>Prerequisites</td><td>None; regular hands-on use of Claude at work is recommended</td></tr>
+            <tr><td>Validity</td><td><strong>12 months</strong>; on-time renewal is a free, unproctored assessment</td></tr>
+            <tr><td>Retakes</td><td>Wait <strong>14, then 30, then 90 days</strong>; at most <strong>4 attempts</strong> in a rolling 12 months</td></tr>
+            <tr><td>Delivery</td><td>Pearson: online proctored or a test center</td></tr>
+            <tr><td>Changes</td><td>Online: up to 1 hour before. Test center: up to 48 hours before</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>What kind of exam this is</h4>
+      <p>The guide says it plainly: items &ldquo;assess judgment in work scenarios; they do not require recall of
+      published figures such as pricing, context-window sizes, or rate limits.&rdquo; You are the person at work,
+      something has happened, and you choose the best next step. Several options usually look reasonable.
+      The right one fixes the actual cause, at the right level of effort, and keeps a person
+      accountable.</p>
+
+      <h4>The four competencies behind every domain</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Competency</th><th>The question it asks</th><th>Its three parts</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Delegation</strong></td><td>Who should do this work?</td><td>Problem Awareness, Platform Awareness, Task Delegation</td></tr>
+            <tr><td><strong>Description</strong></td><td>Have I said clearly what I want?</td><td>Product (the output), Process (the approach), Performance (the behavior)</td></tr>
+            <tr><td><strong>Discernment</strong></td><td>Is this any good?</td><td>Product (quality), Process (the reasoning), Performance (the interaction)</td></tr>
+            <tr><td><strong>Diligence</strong></td><td>Can I stand behind this?</td><td>Creation (which AI, and how), Transparency (who needs to know), Deployment (verify and vouch)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Description and Discernment work as a loop: you describe, you judge the result, and what you find
+      goes into the next description.</p>
+    </section>
+
+    <!-- 2 -->
+    <section id="weights">
+      <h2 class="sect"><span class="num">02</span><span>Where the points actually are</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The topics in the app are the six current exam domains, so you can practice one domain
+      at a time. The deck does not follow the exam's weights, though.</p>
+
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Domain</th><th class="num-col">Exam</th><th class="num-col">&asymp; Qs</th><th class="bar-cell">Exam vs deck</th><th class="num-col">Deck</th><th>Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 &middot; Task Definition and Prompting</td><td class="num">15%</td><td class="num">9</td><td class="bar-cell"><span class="bar" style="width:64%"></span><span class="bar deck" style="width:95%"></span></td><td class="num">20 &middot; 22.5%</td><td><span class="verdict over">over-drilled</span></td></tr>
+            <tr><td>2 &middot; Output Evaluation and Quality Control</td><td class="num">20%</td><td class="num">12</td><td class="bar-cell"><span class="bar" style="width:85%"></span><span class="bar deck" style="width:67%"></span></td><td class="num">14 &middot; 15.7%</td><td><span class="verdict gap">under</span></td></tr>
+            <tr><td>3 &middot; Capability, Model, and Context Selection</td><td class="num">15%</td><td class="num">9</td><td class="bar-cell"><span class="bar" style="width:64%"></span><span class="bar deck" style="width:57%"></span></td><td class="num">12 &middot; 13.5%</td><td><span class="verdict ok">about right</span></td></tr>
+            <tr><td>4 &middot; Workflow Design and Integration</td><td class="num">18%</td><td class="num">11</td><td class="bar-cell"><span class="bar" style="width:76%"></span><span class="bar deck" style="width:100%"></span></td><td class="num">21 &middot; 23.6%</td><td><span class="verdict over">over-drilled</span></td></tr>
+            <tr><td>5 &middot; Configuration and Knowledge Management</td><td class="num">15%</td><td class="num">9</td><td class="bar-cell"><span class="bar" style="width:64%"></span><span class="bar deck" style="width:38%"></span></td><td class="num">8 &middot; 9.0%</td><td><span class="verdict gap">badly under</span></td></tr>
+            <tr><td>6 &middot; Responsible Use, Data Protection, and Governance</td><td class="num">17%</td><td class="num">10</td><td class="bar-cell"><span class="bar" style="width:72%"></span><span class="bar deck" style="width:67%"></span></td><td class="num">14 &middot; 15.7%</td><td><span class="verdict ok">about right</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:var(--font-ui);font-size:12.5px;color:var(--muted);margin-top:-8px;">
+        Teal bar = share of the exam. Grey bar = share of the deck. Both scaled to the deck's 23.6%.
+      </p>
+
+      <div class="call alert">
+        <span class="tag">Configuration is the domain to study, not drill</span>
+        <p>It is worth about nine scored questions and the deck has eight, seven of them about writing
+        instructions and setting up Projects. One is about connectors. <strong>None asks what to do when
+        a setup that used to work starts giving bad results</strong>, which is a full exam objective and
+        one of the guide's three sample questions. <a class="xref" href="#config">Section&nbsp;7</a> covers it.</p>
+      </div>
+
+      <h4>The 21 objectives, and how many deck questions each has</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Domain</th><th>Objectives (deck questions)</th></tr></thead>
+          <tbody>
+            <tr><td>1 &middot; Prompting</td><td>Prompt construction (3) &middot; Decomposition and sequencing (9) &middot; Diagnosis and iteration (8)</td></tr>
+            <tr><td>2 &middot; Evaluation</td><td>Fitness for purpose (6) &middot; Hallucination detection (3) &middot; <strong>Review depth and escalation (1)</strong> &middot; Adaptation and format (4)</td></tr>
+            <tr><td>3 &middot; Selection</td><td>Capability (3) &middot; Model and effort (4) &middot; Context and memory (5)</td></tr>
+            <tr><td>4 &middot; Workflow</td><td>End-to-end deliverables (4) &middot; Delegation and redesign (6) &middot; Repeatable workflows (6) &middot; Communication (5)</td></tr>
+            <tr><td>5 &middot; Configuration</td><td>Project configuration (3) &middot; <strong>Connectors and knowledge (1)</strong> &middot; Persistent instructions (4) &middot; <strong>Lifecycle and degradation (0)</strong></td></tr>
+            <tr><td>6 &middot; Governance</td><td>Use-case appropriateness (5) &middot; Data protection (5) &middot; Policy, ethics, diligence (4)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Twelve skills the exam guide names and no deck question drills</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Skill</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Fabricated citations and quotes &middot; documents produced by a Skill</td><td><a class="xref" href="#evaluate">Section&nbsp;4</a></td></tr>
+            <tr><td>Research as the right choice &middot; effort level &middot; when the faster, cheaper model wins</td><td><a class="xref" href="#select">Section&nbsp;5</a></td></tr>
+            <tr><td>Reversibility and empathy in delegation &middot; handing a workflow to a colleague</td><td><a class="xref" href="#workflow">Section&nbsp;6</a></td></tr>
+            <tr><td>Upload or connector &middot; keeping knowledge current &middot; diagnosing a setup that has slipped</td><td><a class="xref" href="#config">Section&nbsp;7</a></td></tr>
+            <tr><td>Identifying details in free text &middot; policy gap or training gap</td><td><a class="xref" href="#govern">Section&nbsp;8</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section id="prompt">
+      <h2 class="sect"><span class="num">03</span><span>Task Definition and Prompting</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede"><strong>15% of the exam, 20 deck questions.</strong> The deck trains this well. Learn the
+      patterns below, then spend your time elsewhere.</p>
+
+      <h4>What a good prompt states</h4>
+      <p>Role, context, task, output format, constraints, and <strong>the context Claude does not have by
+      default</strong>: who the reader is, what the result is for, what has already been decided. Anthropic's
+      test: show the prompt to a colleague with little context. &ldquo;If they'd be confused, Claude will be
+      too.&rdquo;</p>
+      <ul>
+        <li><strong>Examples</strong> steer format, tone and structure better than adjectives. Three to five is
+        the recommended number.</li>
+        <li><strong>Long documents go near the top, the question at the end.</strong> In Anthropic's tests this
+        improved quality by up to 30 percent. Put each document in its own labelled block.</li>
+        <li><strong>Name the shape.</strong> If people must compare things, say what the rows and the columns
+        of the table hold.</li>
+      </ul>
+
+      <h4>Breaking work down</h4>
+      <p>Split a task when it has several different outputs, several source sets, or a step that needs
+      checking before the next one starts. Keep it as one prompt when it is one familiar output from one set
+      of inputs. For the order, ask what each step <em>needs</em>:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Situation</th><th>Order</th></tr></thead>
+          <tbody>
+            <tr><td>Report with several sections</td><td>Goals &rarr; inputs per section &rarr; draft each section &rarr; executive summary <strong>last</strong></td></tr>
+            <tr><td>Choosing between vendors or ideas</td><td>Criteria &rarr; data &rarr; score &rarr; rank</td></tr>
+            <tr><td>Designing anything</td><td>Problem and constraints &rarr; options &rarr; compare &rarr; detail</td></tr>
+            <tr><td>Fixing a prompt</td><td>Diagnose &rarr; change &rarr; run &rarr; compare with the original criteria</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Diagnosing a weak result</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>What you see</th><th>Likely gap</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Correct but generic</td><td>Missing context</td><td>Add audience, purpose, what makes this case different</td></tr>
+            <tr><td>Good answer to a different question</td><td>Ambiguous instruction</td><td>State the task and what done looks like</td></tr>
+            <tr><td>Facts that are not in your source</td><td>Absent constraint</td><td>&ldquo;Use only the provided documents; say so if the answer is not there&rdquo;</td></tr>
+            <tr><td>Polished prose nobody can compare</td><td>Wrong format</td><td>Ask for a table and define it</td></tr>
+            <tr><td>One safe idea when you wanted range</td><td>Wrong strategy</td><td>Ask for several distinct options with trade-offs, and no recommendation yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="call">
+        <span class="tag">Iterate, restart, or change approach</span>
+        <p><strong>Iterate</strong> when the result is close and you can name the weakness.
+        <strong>Restart</strong> when the conversation itself is confused, carrying old instructions that
+        compete with new ones. <strong>Change approach</strong>, or bring in a person, when several targeted
+        attempts have stopped helping.</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section id="evaluate">
+      <h2 class="sect"><span class="num">04</span><span>Output Evaluation and Quality Control</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede"><strong>20% of the exam, the largest domain, and 14 deck questions.</strong> The deck
+      covers checking against a specification. It is thin on spotting invented evidence and on deciding how
+      deep a review should go.</p>
+
+      <h4>Three verdicts</h4>
+      <p>The outline asks you to classify an output as <strong>ready to use</strong>, <strong>requiring
+      revision</strong> (Claude can fix it with better direction), or <strong>requiring human
+      correction</strong> (the missing thing is a fact, a judgment or an approval that only a person has).
+      Judge it against the requirement, not the impression: a polished document that skips the one topic you
+      asked for needs revision.</p>
+
+      <h4>Spotting invented content &mdash; the pattern the deck does not show</h4>
+      <p>Anthropic's help center warns that Claude &ldquo;can display quotes that may look authoritative or sound
+      convincing, but are not grounded in fact.&rdquo; Slow down when you see:</p>
+      <ul>
+        <li>a precise percentage with a named analyst firm</li>
+        <li>a quotation attributed to a real person</li>
+        <li>a citation, case or report title you have not opened</li>
+        <li>a specific number where your source only had a general statement</li>
+      </ul>
+      <div class="call alert">
+        <span class="tag">What counts as verification</span>
+        <p><strong>Open the source and find the claim.</strong> If you cannot confirm it, remove it or mark it
+        as unconfirmed. Three things do <em>not</em> count: the fact that a citation is present; asking Claude
+        &ldquo;is this accurate?&rdquo;; and deleting every number so that nothing can be wrong, which throws away
+        what was true. This is the guide's first sample question.</p>
+      </div>
+      <p>You can make checking easier from the start: allow Claude to say it does not know, ask for
+      word-for-word quotes first when working from long documents, and ask for a supporting quote for each
+      claim. Anthropic adds that these methods reduce hallucinations but &ldquo;don't eliminate them
+      entirely.&rdquo;</p>
+
+      <h4>How deep should the review go?</h4>
+      <p>Only one deck question asks this. Ask four things: who will see it, what happens if it is wrong, can it
+      be undone, and does it promise something?</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Output</th><th>Review</th></tr></thead>
+          <tbody>
+            <tr><td>Your own notes, rewritten</td><td>Read it</td></tr>
+            <tr><td>Internal draft a team will use</td><td>Check the facts people will act on</td></tr>
+            <tr><td>Anything going to a customer, a board or the public</td><td>Verify every claim against its source before it leaves</td></tr>
+            <tr><td>A commitment, a legal or medical point, a decision about a person</td><td>Escalate to someone qualified, with the authority to change it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="call trap">
+        <span class="tag">&ldquo;Internal&rdquo; does not mean &ldquo;safe&rdquo;</span>
+        <p>An unfair generalization about a group of people is a problem in an internal brief too. Internal use
+        lowers the polish you need, not the truth.</p>
+      </div>
+
+      <h4>Choosing the format</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Format</th><th>Use it when</th></tr></thead>
+          <tbody>
+            <tr><td>Reply in the chat</td><td>A quick answer you will not reuse</td></tr>
+            <tr><td>Artifact</td><td>Self-contained content you will edit, share or come back to</td></tr>
+            <tr><td>Table or other structured data</td><td>Many records with the same fields, or anything to be compared</td></tr>
+            <tr><td>Result from executed code</td><td>The numbers must be exact</td></tr>
+            <tr><td><strong>Document made with a Skill</strong></td><td>A real Word, Excel, PowerPoint or PDF file, or a document that must follow your organization's template every time</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="select">
+      <h2 class="sect"><span class="num">05</span><span>Capability, Model, and Context Selection</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede"><strong>15% of the exam, 12 deck questions.</strong> The deck covers the model tiers and
+      long conversations. It never makes Research or the fastest model the right answer, and it never
+      mentions effort.</p>
+
+      <h4>Which capability?</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>The need</th><th>Choose</th><th>Why not the neighbour</th></tr></thead>
+          <tbody>
+            <tr><td>One quick fact, up to date</td><td><strong>Web search</strong></td><td>Research is more than you need</td></tr>
+            <tr><td>A report built from many sources, with citations</td><td><strong>Research</strong></td><td>Web search suits questions answered in one or two lookups</td></tr>
+            <tr><td>Exact figures from a file</td><td><strong>Code execution</strong></td><td>A chat reply writes numbers; it does not calculate them</td></tr>
+            <tr><td>The same documents and rules across many chats</td><td><strong>Project</strong></td><td>Attaching files each time is repeated work, and versions drift</td></tr>
+            <tr><td>The same procedure anywhere you work</td><td><strong>Skill</strong></td><td>Project instructions stop at the edge of the Project</td></tr>
+            <tr><td>Live content from Drive, Gmail or another app</td><td><strong>Connector</strong></td><td>An upload is a copy from one moment</td></tr>
+            <tr><td>Something to edit, present or share</td><td><strong>Artifact</strong></td><td>A chat reply gets buried</td></tr>
+            <tr><td>Claude knowing your role and preferences</td><td><strong>Memory</strong></td><td>Not a place for team rules: it belongs to one person</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Many answers are <strong>combinations</strong>. A weekly report might use a Project for the background, a
+      connector for the data, code execution for the totals and a Skill for the layout.</p>
+      <div class="call">
+        <span class="tag">Research in three facts</span>
+        <p>Anthropic describes it as best for gathering that needs <strong>five or more tool calls</strong>. It
+        needs web search turned on, and can also use your connected tools. It is a first draft of the
+        evidence: you still open the sources that matter.</p>
+      </div>
+
+      <h4>Which model, and how much effort?</h4>
+      <p>Two separate choices. The <strong>model</strong> sets what Claude is capable of. The
+      <strong>effort level</strong> sets how thoroughly it works: higher effort takes longer and uses more of
+      your limit.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Task</th><th>Reasonable start</th></tr></thead>
+          <tbody>
+            <tr><td>High volume, simple, easy to check: tagging, sorting, short rewrites</td><td><strong>Haiku</strong>, or low effort</td></tr>
+            <tr><td>Everyday drafting, summaries, analysis</td><td><strong>Sonnet</strong>, default effort</td></tr>
+            <tr><td>Complex reasoning, or accuracy matters more than cost</td><td><strong>Opus</strong>, higher effort for the hardest parts</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="call alert">
+        <span class="tag">The gap: sometimes the cheaper model is the right answer</span>
+        <p>The outline asks you to recognize &ldquo;when the faster, lower-cost option is the right choice&rdquo;.
+        In the deck, every question that asks you to pick a model keys Sonnet or Opus. Do not learn &ldquo;bigger is safer&rdquo;. If the work is
+        simple, repeated and quick to check, the strongest model only adds waiting and cost. Match the tier to
+        <strong>complexity and stakes</strong>.</p>
+      </div>
+      <div class="call trap">
+        <span class="tag">A bigger model does not fix a bad input</span>
+        <p>If the cause is a vague prompt, an old document or the wrong client's memory, a stronger model gives
+        you the same mistake in better sentences. An option that switches models is right only when the problem
+        is the quality of the reasoning.</p>
+      </div>
+
+      <h4>Context and memory</h4>
+      <ul>
+        <li><strong>Long chat, still on topic:</strong> restate the goal and summarize decisions as you go.</li>
+        <li><strong>Long chat, now confused:</strong> summarize the current state, then start a new chat with
+        the summary.</li>
+        <li><strong>You will need these files again:</strong> put them in a Project. Chats in a Project do not
+        share context with each other unless it is in the knowledge base.</li>
+        <li><strong>Something in memory is wrong or sensitive:</strong> edit or delete that entry.</li>
+      </ul>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Action</th><th>What it does to memory</th></tr></thead>
+          <tbody>
+            <tr><td>Delete a chat</td><td><strong>Nothing.</strong> Memories made from it stay until you delete them</td></tr>
+            <tr><td>Delete one memory</td><td>Removes that entry from future chats; text already used in an old chat stays there</td></tr>
+            <tr><td>Pause memory</td><td>Keeps what is stored, stops using it and stops adding to it</td></tr>
+            <tr><td>Reset memory</td><td>Deletes everything, Project memories included. It cannot be undone</td></tr>
+            <tr><td>Turn memory off for one chat</td><td>Must be done before the first message; the chat stays in your history</td></tr>
+            <tr><td>Incognito chat</td><td>Does not use memory or add to it, and is not saved to your history</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="workflow">
+      <h2 class="sect"><span class="num">06</span><span>Workflow Design and Integration</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede"><strong>18% of the exam, 21 deck questions.</strong> Good coverage. Two ideas are missing: why
+      a step stays with a person even when Claude could do it, and how a workflow survives its author.</p>
+
+      <h4>Assigning each step</h4>
+      <p>Sort every step into <strong>AI-executed</strong>, <strong>human-reviewed</strong> or
+      <strong>human-retained</strong>. The outline names the criteria:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Ask</th><th>If yes, keep more human control</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Reversibility</strong></td><td>Is it hard to undo? A sent email, a payment and a public post cannot be taken back; a draft can</td></tr>
+            <tr><td><strong>Stakes</strong></td><td>Would a mistake cost money, trust, safety or someone's job?</td></tr>
+            <tr><td><strong>Judgment or empathy</strong></td><td>Does it need to read a situation or a person? Bad news, an upset customer, a performance conversation</td></tr>
+            <tr><td><strong>Accountability</strong></td><td>Does someone have to answer for the decision by name?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The best answer often divides the work: Claude drafts or sorts everything, and a person decides the
+      cases where those questions say yes. Refusing Claude completely is usually as wrong as removing every
+      review.</p>
+      <div class="call trap">
+        <span class="tag">Signs of over-delegation</span>
+        <p>Review happens <em>after</em> the action (&ldquo;we audit a sample each month&rdquo;). The reviewer
+        approves everything without reading it. Claude checks its own work. Nobody can say who owns the
+        decision.</p>
+      </div>
+
+      <h4>From question to plan</h4>
+      <p>For a research or analysis deliverable: define the questions &rarr; gather with cited sources &rarr;
+      calculate with code execution &rarr; verify &rarr; synthesize into recommendations &rarr; a person
+      decides. When stakeholders contradict each other, record both sides with their sources and send the
+      conflict back to them.</p>
+
+      <h4>Making it repeatable &mdash; and handing it over</h4>
+      <p>A workflow is repeatable when a different person, on a different day, gets the same quality. Fix the
+      input format, write down the expected output, and define what the reviewer checks.</p>
+      <p>The exam also covers handing a workflow to a colleague who then owns it. The deck does not. Before you
+      hand one over, move everything out of your head and your private account:</p>
+      <ul>
+        <li><strong>The rules</strong> go into shared Project instructions or a Skill, not your personal memory
+        or an old chat.</li>
+        <li><strong>The sources</strong> go where the new owner has access. A connector uses each person's own
+        permissions, so your access does not come with it.</li>
+        <li><strong>The rights</strong> must match ownership. &ldquo;Can view&rdquo; on a Project lets someone
+        use it; they need &ldquo;Can edit&rdquo; to maintain it.</li>
+        <li><strong>The notes</strong> say what it is for, what good output looks like, what to check, and when
+        to escalate. Then watch the new owner run it once.</li>
+      </ul>
+
+      <h4>Explaining Claude to other people</h4>
+      <p>Say what it does well, what it does not do reliably, and what people will still check, in the
+      listener's own terms. Overselling and underselling are both wrong. If someone senior wants to remove
+      review, agree with what is true, then explain the specific risk.</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="config">
+      <h2 class="sect"><span class="num">07</span><span>Configuration and Knowledge Management</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede"><strong>15% of the exam, 8 deck questions: the deck's biggest gap.</strong> Read this
+      section twice.</p>
+
+      <h4>Where does each thing belong?</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Put it in&hellip;</th><th>When it is&hellip;</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Project instructions</strong></td><td>A rule for every chat in this Project</td><td>Role, audience, tone, standard structure</td></tr>
+            <tr><td><strong>Project knowledge</strong></td><td>Reference material to look things up in</td><td>Handbook, price list, approved samples</td></tr>
+            <tr><td><strong>Skill</strong></td><td>A procedure needed in more than one place</td><td>The compliance checklist every letter must pass</td></tr>
+            <tr><td><strong>Account instructions</strong></td><td>Your own preference, everywhere</td><td>&ldquo;Keep answers short&rdquo;</td></tr>
+            <tr><td><strong>Organization instructions</strong></td><td>A rule for the whole company, set by an owner</td><td>Compliance wording; these win over a personal instruction that contradicts them</td></tr>
+            <tr><td><strong>The prompt</strong></td><td>True for this request only</td><td>This client, this deadline, this topic</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Anthropic's advice is to keep Project instructions short: general context, key guidelines and Claude's
+      role. &ldquo;Reserve task-specific instructions for the chat itself.&rdquo;</p>
+
+      <h4>Keeping work streams apart</h4>
+      <p>One Project per client or work stream, each with its own instructions, files and memory. A Project never
+      uses another Project's memory. By default, though, it <strong>does</strong> use your general account
+      memory. For confidential work, turn off &ldquo;Use account memory&rdquo; on that Project.</p>
+
+      <h4>Upload or connector?</h4>
+      <div class="tw">
+        <table>
+          <thead><tr><th></th><th>Upload</th><th>Connector</th></tr></thead>
+          <tbody>
+            <tr><td>Freshness</td><td>A copy from one moment. Someone must replace it</td><td>Reads the current version from the source</td></tr>
+            <tr><td>Best for</td><td>Final, stable material: a signed policy, a fixed template</td><td>Material that changes: price lists, trackers, working documents</td></tr>
+            <tr><td>Access</td><td>Everyone who can open the Project can use it</td><td>Each person sees only what they can already open in that app</td></tr>
+            <tr><td>Main risk</td><td>Going out of date without anyone noticing</td><td>Reaching more than the task needs, or pulling in noise</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Details that can decide a scenario: Claude reads only the <strong>text</strong> of a Drive document, not
+      the images inside it. Google Docs added to a Project <strong>sync</strong> from Drive. Files from Drive
+      can be added to the knowledge of <strong>private</strong> Projects, not shared ones. And connect only
+      services you trust and need, with the narrowest access that does the job.</p>
+
+      <h4>Curating knowledge</h4>
+      <ul>
+        <li><strong>One current version of each document.</strong> Two price lists in one Project is a wrong
+        answer waiting to happen.</li>
+        <li><strong>Remove what is no longer used.</strong> More files are not better files.</li>
+        <li><strong>Use clear, descriptive file names</strong>, so that Claude can find the right one when a
+        Project is large.</li>
+        <li><strong>Give every source an owner and a review date.</strong></li>
+      </ul>
+
+      <div class="call alert">
+        <span class="tag">Not in the deck: when a good setup goes bad</span>
+        <p>A setup worked for months and now its output is worse. The exam wants you to <strong>find the layer
+        that changed, and fix that layer</strong>. Start with two questions: <em>what exactly is
+        wrong?</em> and <em>what changed around the time it started?</em> A layer that has not changed is an
+        unlikely cause.</p>
+      </div>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Symptom</th><th>Suspect</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Uses a retired price, policy or name</td><td><strong>Knowledge</strong> is out of date</td><td>Replace the document, and remove the old one</td></tr>
+            <tr><td>Mentions another client or an old project</td><td><strong>Memory</strong> from other work</td><td>Delete those memories; separate the Project's memory</td></tr>
+            <tr><td>Layout or steps changed for everyone at once</td><td><strong>Skill</strong> was updated</td><td>Compare versions; correct the Skill</td></tr>
+            <tr><td>Follows some rules and ignores others</td><td><strong>Instructions</strong> have grown long or contradict each other</td><td>Shorten them, remove the conflict, test again</td></tr>
+            <tr><td>Suddenly cannot find a source</td><td><strong>Connector</strong> or permission</td><td>Reconnect; check access in the original app</td></tr>
+            <tr><td>Fine in the Project, wrong outside it</td><td>The rule lives only in the <strong>Project</strong></td><td>Move it into a Skill</td></tr>
+            <tr><td>Right facts, weak reasoning</td><td><strong>Model or effort</strong></td><td>Now a stronger model or more effort makes sense</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The guide's second sample question has two symptoms at once, retired pricing and another client's
+      terms. They come from two layers, so the right answer fixes both. Rewriting instructions nobody has
+      touched is the distractor. After any fix, run a few normal requests and compare with a result you know
+      was good.</p>
+      <div class="call">
+        <span class="tag">How Skill updates reach people</span>
+        <p>A Skill you <strong>share</strong> with colleagues updates for them automatically at next use, and
+        they have to turn it on first. When a Skill <strong>published</strong> to the organization needs review,
+        people stay on the approved version until the update is approved.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section id="govern">
+      <h2 class="sect"><span class="num">08</span><span>Responsible Use, Data Protection, and Governance</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede"><strong>17% of the exam, 14 deck questions.</strong> Well covered, except for two ideas: personal
+      details hidden in free text, and what kind of gap a policy problem is.</p>
+
+      <h4>Is this use appropriate?</h4>
+      <p>Classify it, and be able to say why:</p>
+      <ul>
+        <li><strong>Appropriate:</strong> approved sources, easy to check, no decision about a person. An
+        internal training summary.</li>
+        <li><strong>Appropriate with safeguards:</strong> useful, but it touches a sensitive area. A draft for a
+        lawyer who will review it.</li>
+        <li><strong>Inappropriate:</strong> Claude alone decides something that matters to a person, or policy
+        forbids it. Final hiring decisions with no review.</li>
+      </ul>
+      <p>Anthropic's Usage Policy lists <strong>high-risk areas</strong>, including legal, medical, credit,
+      insurance, housing, employment, education and public benefits. Advice or decisions there need two things:
+      <strong>a qualified person</strong> who reviews the recommendation and can change it before it is used,
+      and <strong>disclosure</strong> to the person affected that AI was involved. Internal drafting, research
+      or summarizing that is not the final recommendation falls outside those two requirements, but your own
+      organization's rules still apply.</p>
+      <p>For a Skill or connector from outside, check two things: <strong>who made it</strong>, and <strong>what
+      it can do</strong>. Good reviews answer neither.</p>
+
+      <h4>Protecting data: before, not after</h4>
+      <ol class="prose">
+        <li><strong>Classify.</strong> What does policy call this data, and is AI use allowed?</li>
+        <li><strong>Minimize.</strong> Remove every field the task does not need.</li>
+        <li><strong>De-identify.</strong> Replace names and numbers with codes if policy requires it.</li>
+        <li><strong>Read the free text.</strong> The deck does not warn you about this one. A comments column
+        can say &ldquo;since my surgery&rdquo; or name a manager, and it identifies someone even when the name
+        column is gone.</li>
+        <li><strong>Then upload</strong>, with memory settings that match the sensitivity.</li>
+      </ol>
+      <div class="call trap">
+        <span class="tag">Four things that do not protect data you should not share</span>
+        <p><strong>Incognito</strong> controls what is remembered, not what you disclosed, and the chat is still
+        kept for 30 days by default. <strong>A restricted Project</strong> controls who sees the result.
+        <strong>&ldquo;Please don't mention the ID number&rdquo;</strong> controls the output only.
+        <strong>Asking Claude to anonymize the file</strong> comes after you have already shared it.</p>
+      </div>
+
+      <h4>Policy gap or training gap?</h4>
+      <p>The outline expects you to tell them apart, because the fix is different. The deck does not ask. Use this
+      test: <strong>is there a clear rule?</strong></p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>What you find</th><th>Type</th><th>Corrective action</th></tr></thead>
+          <tbody>
+            <tr><td>The rule is clear, but people did not know it or misunderstood it</td><td><strong>Training gap</strong></td><td>Train, give examples, make the right way easy</td></tr>
+            <tr><td>No rule covers the case, or the rule is unclear or outdated</td><td><strong>Policy gap</strong></td><td>Take it to the policy owner; set an interim rule</td></tr>
+            <tr><td>The rule is clear and known, and someone ignored it</td><td>Neither: <strong>a lapse</strong></td><td>Address it with the person; stop and correct the effect</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If ten people make the same mistake, do not start by blaming ten people. And do not write a new policy
+      when a good one already exists and nobody has read it.</p>
+    </section>
+
+    <!-- 9 -->
+    <section id="practice">
+      <h2 class="sect"><span class="num">09</span><span>Practice the gaps</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">Ten short scenarios on what the deck leaves out. They were written for this guide and are not
+      real exam questions. Decide on an answer before you read the second list.</p>
+
+      <ol class="prose">
+        <li>For a year, a Project has written good onboarding emails. This week they give the old office address.
+        Nobody has edited the instructions. What do you check first?</li>
+        <li>You need to sort 3,000 short support messages into five clear categories. A person checks a sample.
+        Which model do you start with?</li>
+        <li>A draft for a client gives a precise percentage and credits a well-known analyst firm. You did not
+        supply that figure. What now?</li>
+        <li>You want to analyze exit interviews. Names and employee numbers are already removed. Is the file
+        ready to upload?</li>
+        <li>Six people in one team pasted customer data into Claude. The policy forbids it clearly, but the team
+        joined after the last training. What kind of gap is it?</li>
+        <li>Your team's price list changes every week and lives in Google Drive. Upload it to the Project, or
+        use the connector?</li>
+        <li>You are moving to another job. A colleague will own your monthly report workflow. Your rules are in
+        your Claude memory. What is missing?</li>
+        <li>You need a ten-page view of a new market with sources, by tomorrow. Chat, web search or
+        Research?</li>
+        <li>Claude can write very good replies to bereaved customers. Should it send them by itself?</li>
+        <li>Every letter changed its layout on Monday, for all five writers, in different Projects. Where do you
+        look?</li>
+      </ol>
+
+      <h4>Answers</h4>
+      <ol class="prose">
+        <li><strong>The knowledge files.</strong> An old fact with unchanged instructions points to an outdated
+        document. Replace it, and check memory for the old address too.</li>
+        <li><strong>The fastest, cheapest tier (Haiku).</strong> High volume, simple categories, easy to check.
+        Move up only if the sample shows errors.</li>
+        <li><strong>Find the original source.</strong> If you cannot confirm the figure, remove it or mark it.
+        Asking Claude to confirm it is not verification.</li>
+        <li><strong>Not yet.</strong> Read the free-text answers for details that identify someone, and check
+        that policy allows this analysis.</li>
+        <li><strong>A training gap.</strong> The rule exists and is clear. Train the team, and deal with the data
+        already shared.</li>
+        <li><strong>The connector</strong>, with access limited to what is needed. A weekly upload will be
+        forgotten one week.</li>
+        <li><strong>Nearly everything.</strong> Memory belongs to your account. Move the rules into a shared Skill
+        or Project, give your colleague edit rights and access to the sources, and write down the
+        checks.</li>
+        <li><strong>Research</strong>, then open the sources behind the main claims yourself.</li>
+        <li><strong>No.</strong> It can draft. The situation needs empathy and the message cannot be unsent, so a
+        person reads, adjusts and sends it.</li>
+        <li><strong>The shared Skill.</strong> One change, many people, different Projects: it is the layer they
+        have in common.</li>
+      </ol>
+    </section>
+
+    <!-- 10 -->
+    <section id="facts">
+      <h2 class="sect"><span class="num">10</span><span>Facts worth knowing</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The exam does not ask for prices or limits. Skip those. These are behaviors that decide which
+      option is right.</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Fact</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td>Deleting a chat does not delete its memories</td><td>Two places to clean up, not one</td></tr>
+            <tr><td>Resetting memory is total and permanent</td><td>Too much when one entry is the problem</td></tr>
+            <tr><td>Incognito chats are kept for 30 days by default, and organization exports include them</td><td>Incognito is not a way around policy</td></tr>
+            <tr><td>Incognito is not available inside Projects</td><td>There, turn memory off for that chat before the first message</td></tr>
+            <tr><td>Memory never stores government ID or financial account numbers</td><td>They are still disclosed if you paste them into a chat</td></tr>
+            <tr><td>Chats in a Project share its knowledge, not each other's content</td><td>Save what matters in the knowledge base</td></tr>
+            <tr><td>Skills work in any chat; Project instructions only in that Project</td><td>Decides most &ldquo;some letters miss the checklist&rdquo; questions</td></tr>
+            <tr><td>A connector uses your own permissions in the other app</td><td>It cannot show you what you could not open</td></tr>
+            <tr><td>Claude asks before it sends an email, by default</td><td>The setting can be changed, so check it</td></tr>
+            <tr><td>Code that runs without errors can still be wrong</td><td>Check results against an expected range</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section id="tells">
+      <h2 class="sect"><span class="num">11</span><span>Distractor tells</span></h2>
+      <div class="sect-rule"></div>
+
+      <div class="call">
+        <span class="tag">Read the question's own verb</span>
+        <p>&ldquo;<strong>First</strong>&rdquo; wants the step the others depend on: purpose, criteria, diagnosis.
+        &ldquo;<strong>Next</strong>&rdquo; wants the smallest action that fixes the stated problem.
+        &ldquo;<strong>Most directly</strong>&rdquo; wants the cause, not something that also plays a part.
+        &ldquo;<strong>Select two</strong>&rdquo; means check each option on its own.</p>
+      </div>
+
+      <ul>
+        <li><strong>Checking after the damage.</strong> Monthly audits and random samples, when the action cannot
+        be undone.</li>
+        <li><strong>Claude as its own auditor.</strong> Asking it to confirm its facts, or to write the checklist
+        for its own review.</li>
+        <li><strong>All or nothing.</strong> &ldquo;Reject Claude completely&rdquo;, &ldquo;delete every number&rdquo;,
+        &ldquo;reset all memory&rdquo;. Look for the targeted version.</li>
+        <li><strong>The wrong layer.</strong> Rewriting instructions for a stale document, or changing model for a
+        vague prompt.</li>
+        <li><strong>A workaround for a clear rule.</strong> Incognito, paraphrasing, waiting. Follow the rule and ask
+        its owner.</li>
+        <li><strong>Depends on people remembering.</strong> &ldquo;Paste the checklist into every chat.&rdquo;</li>
+        <li><strong>Polish as proof.</strong> Length, confidence, headings and the presence of citations are not
+        accuracy.</li>
+      </ul>
+
+      <h4>Three deck questions with a close second answer</h4>
+      <ul>
+        <li><strong>Finding a bottleneck:</strong> the longest queue is the answer; the longest time per item is a
+        strong second.</li>
+        <li><strong>Moving to a fresh chat:</strong> the deck keys one order for the summary and the references. The
+        other way round also works in practice.</li>
+        <li><strong>Redacting a case file:</strong> the answer removes the ID number and address. The option that
+        sends only the issue and the customer's name shares even less, but adds a name nobody needs. In real
+        work, remove all of it.</li>
+      </ul>
+    </section>
+
+    <!-- 12 -->
+    <section id="stale">
+      <h2 class="sect"><span class="num">12</span><span>What has changed</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The deck's answers still hold. The exam and the product have moved around them.</p>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Topic</th><th>What you may read</th><th>Now</th></tr></thead>
+          <tbody>
+            <tr><td>Exam domains</td><td>Seven, with a separate troubleshooting domain</td><td>Six, since 7 December 2026</td></tr>
+            <tr><td>Model tiers</td><td>Haiku, Sonnet, Opus</td><td>There is also <strong>Fable</strong>, above Opus. If a question offers only three, choose among the three</td></tr>
+            <tr><td>Projects</td><td>One kind, which teams can share</td><td>A <strong>new version in beta</strong> works as one conversation and cannot be shared. Sharing needs a classic Project</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="call trap">
+        <span class="tag">Right for the exam, slower in real life</span>
+        <p>The deck teaches you to change one element per iteration, because that shows what worked. That is the
+        exam answer when the goal is <em>learning</em>. For a one-off task, it is fine to fix three clear problems
+        at once.</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section id="plan">
+      <h2 class="sect"><span class="num">13</span><span>Two-week revision plan</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">About 45 minutes a day. In sets of 30, the deck is three sittings.</p>
+
+      <h4>Week 1 &mdash; find your gaps, then fill the deck's</h4>
+      <ol class="prose">
+        <li><strong>Day 1 &middot; Orientation.</strong> <a class="xref" href="#exam">Sections&nbsp;1</a> and
+        <a class="xref" href="#weights">2</a>. Do the three sample questions in the official exam guide and read
+        why the wrong answers are wrong.</li>
+        <li><strong>Day 2 &middot; Deck set 1.</strong> Write down the <em>reason</em> for every miss.</li>
+        <li><strong>Day 3 &middot; Configuration.</strong> <a class="xref" href="#config">Section&nbsp;7</a>. Learn
+        the symptom table well enough to rebuild it on paper.</li>
+        <li><strong>Day 4 &middot; Hands on.</strong> Build one real Project: short instructions, two documents and a
+        Skill for something you repeat. Then replace one document with a new version and see what
+        changes.</li>
+        <li><strong>Day 5 &middot; Deck set 2.</strong></li>
+        <li><strong>Day 6 &middot; Evaluation.</strong> <a class="xref" href="#evaluate">Section&nbsp;4</a>. Run one
+        Research report on a topic you know, and check five claims against their sources.</li>
+        <li><strong>Day 7 &middot; Rest</strong>, or the AI Fluency cheat sheet if you want something light.</li>
+      </ol>
+
+      <h4>Week 2 &mdash; judgment and speed</h4>
+      <ol class="prose">
+        <li><strong>Day 8 &middot; Deck set 3.</strong></li>
+        <li><strong>Day 9 &middot; Selection.</strong> <a class="xref" href="#select">Section&nbsp;5</a>. Open your
+        memory settings: review, edit and delete an entry. Run the same task at two effort levels.</li>
+        <li><strong>Day 10 &middot; Governance.</strong> <a class="xref" href="#govern">Section&nbsp;8</a>, and the
+        high-risk part of the Usage Policy.</li>
+        <li><strong>Day 11 &middot; Practice the gaps.</strong> <a class="xref" href="#practice">Section&nbsp;9</a>
+        without looking at the answers.</li>
+        <li><strong>Day 12 &middot; Full deck in Blitz mode</strong>, with the questions read aloud.</li>
+        <li><strong>Day 13 &middot; Only your misses</strong>, then <a class="xref" href="#tells">section&nbsp;11</a>.</li>
+        <li><strong>Day 14 &middot; Light review.</strong> <a class="xref" href="#facts">Section&nbsp;10</a>, check
+        your ID and your exam setup, and stop early.</li>
+      </ol>
+    </section>
+
+    <!-- 14 -->
+    <section id="sources">
+      <h2 class="sect"><span class="num">14</span><span>Sources</span></h2>
+      <div class="sect-rule"></div>
+
+      <p class="lede">The official pages this guide is built from. Last checked December 2026. The diagnosis tables, the
+      policy-gap test and the practice scenarios are this guide's own explanations of skills the exam guide
+      names.</p>
+
+      <div class="linklist">
+        <p><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf">Exam Guide, v1.1, December 2026 (PDF)</a>
+        <span class="why">Domains, weights, the 21 objectives, three sample questions and the exam policies.</span></p>
+        <p><a href="https://assets.claude.com/4396730ed190e691a3712cf2fd6bfe35509deca2.pdf">AI Fluency: Key Terminology Cheat Sheet (PDF)</a>
+        <span class="why">The four competencies and their parts, in two pages.</span></p>
+        <p><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">How can I create and manage projects?</a>
+        <span class="why">Instructions, knowledge, sharing rights and Project memory.</span></p>
+        <p><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Use Skills in Claude</a>
+        <span class="why">Sharing, publishing, and how updates reach people.</span></p>
+        <p><a href="https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features">Use Claude's personalization features</a>
+        <span class="why">Account instructions, Project instructions and Skills compared.</span></p>
+        <p><a href="https://support.claude.com/en/articles/14546867-set-organization-instructions">Set organization instructions</a>
+        <span class="why">Which instruction wins when two contradict.</span></p>
+        <p><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">Use connectors to extend Claude's capabilities</a>
+        <span class="why">Permissions, and limiting what a connector may do.</span></p>
+        <p><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Use Google Workspace connectors</a>
+        <span class="why">What Claude reads from Drive, syncing, and sending email.</span></p>
+        <p><a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">Use Claude's chat search and memory</a>
+        <span class="why">Deleting, pausing and resetting memory.</span></p>
+        <p><a href="https://support.claude.com/en/articles/12260368-use-incognito-chats">Use incognito chats</a>
+        <span class="why">What incognito does and does not do.</span></p>
+        <p><a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Change the model, effort, and thinking settings</a>
+        <span class="why">Effort levels and when to raise them.</span></p>
+        <p><a href="https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research">When should I use web search, extended thinking, and research?</a>
+        <span class="why">One or two lookups, or five and more.</span></p>
+        <p><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">How do usage and length limits work?</a>
+        <span class="why">Long conversations, and keeping Project instructions short.</span></p>
+        <p><a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">Retrieval augmented generation (RAG) for projects</a>
+        <span class="why">File names and large knowledge bases.</span></p>
+        <p><a href="https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on">Claude is providing incorrect or misleading responses</a>
+        <span class="why">Convincing quotes that are not real, and checking sources.</span></p>
+        <p><a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Choosing the right model</a>
+        <span class="why">Starting with the efficient model or the capable one.</span></p>
+        <p><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Reduce hallucinations</a>
+        <span class="why">Quotes first, permission to say &ldquo;I don't know&rdquo;, sources only.</span></p>
+        <p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a>
+        <span class="why">Examples, long documents, and the colleague test.</span></p>
+        <p><a href="https://www.anthropic.com/legal/aup">Anthropic Usage Policy</a>
+        <span class="why">High-risk areas, human review and disclosure.</span></p>
+      </div>
+
+      <p>Every explanation in the deck also ends with its own links.</p>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
