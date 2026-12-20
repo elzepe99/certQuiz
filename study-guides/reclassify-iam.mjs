@@ -30,6 +30,7 @@ export const CALLS = {
   'd8945628':'CON', '9c41e964':'CON', 'f66f3e91':'CON', 'c69d99c7':'CON', 'd182829d':'CON',
   '5e7db9c7':'CON', '2dfae498':'CON', '2af83e4d':'CON', '215bb6ba':'CON', 'ebadac3e':'CON',
   '7d8397bd':'CON', '6849d97f':'CON',
+  '14872237':'CON', '208b09ee':'CON', '66e85af1':'CON', 'ea5e124e':'CON',
 
   // --- Accepting Third-Party Identity -------------------------------------------
   '334e7d60':'ACC', '0c8ef9d4':'ACC', 'c18bee92':'ACC', '1d59298d':'ACC', 'ce735840':'ACC',
@@ -37,6 +38,7 @@ export const CALLS = {
   'e9b93b97':'ACC', '7fbbab5d':'ACC', '4b2727c1':'ACC', '59e63d81':'ACC', '337c210b':'ACC',
   '7cad7778':'ACC', '691dfc4d':'ACC', '363a20ab':'ACC', 'cadf3745':'ACC', 'e683c669':'ACC',
   'cee7f38e':'ACC', 'd204351d':'ACC', 'f92fcf74':'ACC', '7d27f534':'ACC',
+  'f061c02e':'ACC', 'd51ff920':'ACC', 'edd08a00':'ACC', '7131b9da':'ACC',
 
   // --- Salesforce as an Identity Provider ---------------------------------------
   '714b577a':'IDP', 'fc878c46':'IDP', '156efedb':'IDP', '4ab56a8c':'IDP', '15899789':'IDP',
@@ -46,22 +48,27 @@ export const CALLS = {
   '717f2404':'IDP', 'f2d065ed':'IDP', '9d91e5a2':'IDP', 'ee7f18ad':'IDP', 'b491280a':'IDP',
   '29476674':'IDP', '0901e6fc':'IDP', '545c4607':'IDP', 'bd3a96b8':'IDP', '17eafc8b':'IDP',
   '1fb58f49':'IDP', 'f351e88a':'IDP', 'eeb5dece':'IDP', '1e135665':'IDP', '5b30e615':'IDP',
+  '1b8531a8':'IDP', 'f14f1944':'IDP', '0813e014':'IDP', 'cef594f2':'IDP',
 
   // --- Access Management Best Practices ---------------------------------------
   'f568388f':'AMB', '119806fb':'AMB', 'f5a4335a':'AMB', '9f08f844':'AMB', '8e6a6eab':'AMB',
   'efc3d13e':'AMB', 'c9f1c673':'AMB', '718a5942':'AMB', '0b12745c':'AMB', '8eb5fd50':'AMB',
   '7168b6c2':'AMB', '46545053':'AMB', 'b7fca343':'AMB', '2a790f16':'AMB', '504cf5e3':'AMB',
   '69c81641':'AMB', '387fb895':'AMB', '5a7927de':'AMB',
+  'fe54ebec':'AMB', 'c90e777c':'AMB', '257550a4':'AMB',
 
   // --- Salesforce Identity ------------------------------------------------------------
   '15e77a5d':'SFI', '26865975':'SFI', 'aaa8689c':'SFI', '8a87ff0b':'SFI', '0cb04857':'SFI',
   'f68f7018':'SFI', '76d8034d':'SFI', '3c32a06f':'SFI', '85a253b5':'SFI',
+  'e7dbceb5':'SFI', '4665cb5b':'SFI',
 
   // --- Community (Partner and Customer) -----------------------------------------
   'b9b88960':'COM', '41b2e0a5':'COM', 'cab60f07':'COM', 'cb1525b3':'COM', '2350f422':'COM',
   'b7a788a9':'COM', '5a50aa0b':'COM', 'c89c6e3d':'COM', '43c8e969':'COM', '09873c13':'COM',
   '340019b3':'COM', 'cf2e4959':'COM', 'd193c7d6':'COM', 'e178d75d':'COM', '2f0c70a9':'COM',
   '9f507c0e':'COM', '4549ec9c':'COM', 'cd584102':'COM',
+  '6f2a9bd3':'COM', '1c643b4d':'COM', '49ebc903':'COM', '070880f2':'COM', 'fc16d357':'COM',
+  '3def5304':'COM', '0a5908f2':'COM', '84d6cfb7':'COM',
 };
 
 export const EXAM = { CON:17, ACC:21, IDP:17, AMB:15, SFI:12, COM:18 };
@@ -74,7 +81,7 @@ export const NAMES = {
   COM:'Community (Partner and Customer)',
 };
 
-// Sub-objectives with no deck item, found by reading all 116 against the outline.
+// Sub-objectives with no deck item, found by reading all 141 against the outline.
 export const UNCOVERED = [
   'Embedded Login: what it is and when to use it (a named Community objective)',
   'Salesforce as an OpenID Connect provider: openid scope, id_token, UserInfo, identity URL, discovery',

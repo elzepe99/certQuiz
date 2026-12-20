@@ -3011,3 +3011,22 @@ URLs (all returned 200 and were read):
 - https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
 - https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features
 - https://support.claude.com/en/articles/14546867-set-organization-instructions
+
+## IAM import — 2026-12-20 (25 new questions)
+
+All rendered in the browser this pass.
+
+- **Identity Connect Retirement** — https://help.salesforce.com/s/articleView?id=000390663&language=en_US&type=1
+  Published 3 Oct 2026: "Salesforce is retiring Identity Connect … will only receive security updates … Salesforce isn't building a replacement." Exam answers keying Identity Connect stay correct; say the retirement in the prose.
+- **Identity Connect implementation guide (PDF)** — https://resources.docs.salesforce.com/rel1/doc/en-us/static/pdf/identity_connect_impl_guide.pdf
+  The mapping page has tabs for Profiles, User Roles, Permission Sets and Salesforce Groups (public groups) to AD groups. No custom permission or folder mapping. Section 13.4, the **Active Directory Password Sync Plugin**, syncs AD password changes to the Salesforce user (custom field + trigger on User) to enable "direct authentication with Salesforce, without having to be redirected to Identity Connect … when Identity Connect is behind a firewall". The help page `xcloud.identityconnect_about` mentions none of this. Extract the text with `curl` + pdfminer. It is 7 MB, so pass `maxpages`.
+- **Salesforce SSL/TLS Certificate Trust** — https://help.salesforce.com/s/articleView?id=000385468&language=en_US&type=1
+  "When sending outbound messages, delegated authentication requests, and SAML assertions … Salesforce presents the CA-signed or Self-Signed certificate configured under … Certificate and Key Management > API Client Certificate." Settles both "which certificate does an outbound message send" and mutual TLS as the delegated-auth trust mechanism.
+- **Import a Client Certificate for Your Endpoint URL** — https://help.salesforce.com/s/articleView?id=sf.wf_outbound_messages_client_cert.htm&language=en_US&type=5 (redirects to `platform.`)
+- **FAQs for Delegated Authentication** — `sf.sso_delauthentication_tips.htm` (redirects to `xcloud.`): deploy in the DMZ, TLS with a trusted-CA certificate. **Configure Salesforce for Delegated Authentication** — `xcloud.sso_delauthentication_configuring.htm`
+- **Activations** — https://help.salesforce.com/s/articleView?id=xcloud.security_activation_about.htm&language=en_US&type=5
+  The Activations page lists the IP and browser of verified devices, and an admin can revoke the activation for one, many or all users.
+- **Create Lightweight Contactless Users** — `sf.external_identity_manage_create_contactless_users.htm` (redirects to `xcloud.`): External Identity only, self-registration via a custom page plus API, and "**Delegated admins can't manage contactless users.**"
+- **Login Page Types** — https://help.salesforce.com/s/articleView?id=sf.external_identity_login_discovery_login_types.htm&language=en_US&type=5
+  Login Discovery is the passwordless (email or phone) page; the Experience Builder page "limits users to logging in with a username and password".
+- **Custom Login Flows** — `sf.security_login_flow.htm` (redirects to `xcloud.`): runs after authentication, applies to sites and to OAuth client apps.
