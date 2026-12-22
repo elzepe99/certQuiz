@@ -945,7 +945,9 @@ html { scroll-behavior: smooth; }
         <li><strong>Disable triggers, validation, workflow and approvals</strong> for the load.</li>
         <li><strong>Load parents first, and sort children by parent ID</strong> so batches don't fight over
         one parent's lock.</li>
-        <li><strong>Serial mode</strong> when parallel batches still lock.</li>
+        <li><strong>Serial mode</strong> when parallel batches still lock and you can afford a slower load.</li>
+        <li>A lookup set to <strong>clear its value</strong> when the parent is deleted does not lock that
+        parent while child records load.</li>
         <li><strong>Insert new and update existing</strong> rather than upsert everything: "insert() is fastest,
         update() is next, and upsert() is next after that"; an upsert file with a repeated external ID fails.</li>
         <li><strong>Preserve history</strong> with <em>Set Audit Fields upon Record Creation</em> and

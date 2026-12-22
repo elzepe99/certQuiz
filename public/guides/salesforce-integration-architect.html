@@ -1202,8 +1202,10 @@ html { scroll-behavior: smooth; }
         <li>A <strong>mobile app</strong> reading and writing Salesforce needs the flow that keeps the
         password out of the app. Given the usual options, that is the <strong>User-Agent
         flow</strong> (access token + refresh token).</li>
-        <li>Salesforce now recommends the <strong>web server flow with PKCE</strong> instead. If PKCE
-        appears as an option, it wins; if it doesn't, user-agent is the intended answer. See
+        <li>Salesforce retires the user-agent flow on <strong>February 20, 2027</strong> and already
+        blocks it in orgs created from Winter '27. The replacement is the <strong>web server flow with
+        PKCE</strong>. If a web server option appears, it wins, with or without PKCE in its name; if none
+        does, user-agent is the intended answer. See
         <a class="xref" href="#stale">section&nbsp;13</a>.</li>
         <li><strong>Never</strong>: embedding a shared integration user's credentials in app code, or
         the username-password flow.</li>
@@ -1342,8 +1344,9 @@ html { scroll-behavior: smooth; }
       global search and reports over external data, the data set is large and shouldn't be copied,
       and only small amounts are fetched on demand. It does <strong>not</strong> support
       <strong>master-detail</strong> relationships to external objects, and it is <strong>real-time
-      virtualization, not a scheduled refresh</strong>. Its authorization boundary is the
-      <strong>Identity Type</strong> setting.</p>
+      virtualization, not a scheduled refresh</strong>. <strong>Identity Type</strong>
+      chooses one shared login or one per user, and a <strong>certificate</strong> on the data source
+      lets the other system verify that requests come from your org.</p>
     </section>
 
     <!-- 11 -->
@@ -1689,7 +1692,7 @@ html { scroll-behavior: smooth; }
             <tr>
               <td><strong>User-Agent OAuth flow</strong> for mobile</td>
               <td><span class="yes">&check;</span> Best of the options offered</td>
-              <td>Salesforce recommends <strong>web server flow with PKCE</strong>; user-agent uses the implicit grant and can leak the token via the redirect URL. Admins can block it</td>
+              <td><strong>Retired February 20, 2027</strong>; already blocked in orgs created from Winter '27. Use the <strong>web server flow with PKCE</strong>. User-agent exposes the access token in the redirect URL</td>
             </tr>
             <tr>
               <td><strong>OAuth username-password flow</strong></td>

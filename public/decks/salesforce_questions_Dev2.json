@@ -1841,9 +1841,16 @@
     "optionC": "single message, without formatting, that can be associated with a specific component on the page",
     "optionD": "No formatting; displays all errors on a page",
     "optionE": "",
-    "correct": "B",
-    "explanation": "Standard Salesforce formatting, showing all errors that occur on the page, with more messages addable through ApexPages.addMessage — that is the definition of <apex:messages>. It renders every page-level message, including those the controller adds.\nWhy the other options are wrong:\nOption A (a specific message thrown on a page) — describes <apex:pageMessage>, a single message written in the markup.\nOption C (a single unformatted message tied to a component) — describes <apex:message>.\nOption D (no formatting, all errors) — no Visualforce component matches; <apex:messages> applies standard formatting.\nReferences:\nhttps://developer.salesforce.com/docs/atlas.en-us.pages.meta/pages/pages_compref_messages.htm\nhttps://developer.salesforce.com/docs/atlas.en-us.pages.meta/pages/pages_compref_pageMessages.htm",
-    "_cat": "User Interface"
+    "correct": "D",
+    "explanation": "No formatting, displaying all errors on the page, is the definition of <apex:messages>. It lists every message for every component on the page as a plain list, and any styling is up to you. The similar <apex:pageMessages> shows the same messages in the standard Salesforce style.\nWhy the other options are wrong:\nOption A (standard formatting, a specific message on a page) — describes <apex:pageMessage>, a single styled message written in the markup.\nOption B (standard formatting, all errors on the page) — describes <apex:pageMessages>. Messages added with ApexPages.addMessage appear in both components, so that part does not tell them apart. The formatting does.\nOption C (a single message tied to a component) — describes <apex:message>.\nReferences:\nhttps://developer.salesforce.com/docs/atlas.en-us.pages.meta/pages/pages_compref_messages.htm\nhttps://developer.salesforce.com/docs/atlas.en-us.pages.meta/pages/pages_compref_pageMessages.htm",
+    "_cat": "User Interface",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "The component with the standard Salesforce styling is <apex:pageMessages>. <apex:messages> shows the same messages without that styling.",
+      "from": "B",
+      "to": "D"
+    }
   },
   {
     "id": "10197f02",

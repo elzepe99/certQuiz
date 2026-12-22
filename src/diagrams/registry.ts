@@ -5,6 +5,7 @@ import { historicalDataStore } from './HistoricalDataStore';
 import { eligibilityTimeout } from './EligibilityTimeout';
 import { dreamHouseDataModel } from './DreamHouseDataModel';
 import { employeeTableFormat } from './EmployeeTableFormat';
+import { ssoLandscape } from './SsoLandscape';
 
 export type QuestionDiagram = {
   /** The figure itself — a hand-authored inline SVG component. */
@@ -49,6 +50,8 @@ export const QUESTION_DIAGRAMS: Record<string, QuestionDiagram> = {
   bd39a845: { ...dreamHouseDataModel, minWidth: 900 },
   // Databricks: "a table of the following format is necessary" — the target schema.
   e15b1b0a: { ...employeeTableFormat, minWidth: 460 },
+  // IAM: "Below is the SSO implementation landscape" — PingFederate, two orgs, two apps.
+  d182829d: { ...ssoLandscape, minWidth: 460 },
 };
 
 export function diagramFor(id: string | undefined): QuestionDiagram | undefined {

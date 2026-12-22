@@ -585,7 +585,7 @@ html { scroll-behavior: smooth; }
     </p>
     <h1>Identity Architect Field Guide</h1>
     <p class="standfirst">
-      Built from the 141 questions in the practice deck, cross-checked against the official exam
+      Built from the 140 questions in the practice deck, cross-checked against the official exam
       outline and the documentation those questions cite. Every fact here traces to a rendered
       Salesforce page. <strong>Read <a class="xref" href="#stale">section&nbsp;13</a> before you sit the exam</strong> &mdash; identity is the part
       of the platform Salesforce has changed most since the item bank was frozen.
@@ -632,9 +632,10 @@ html { scroll-behavior: smooth; }
       <div class="call">
         <span class="tag">The most useful fact on this page</span>
         <p>The item bank is pinned to <strong>Summer '23</strong>. My Domain is still something an org
-        "decides not to set up". The User-Agent flow is still the mobile answer. Person Accounts are
+        "decides not to set up". The User-Agent flow can still appear as the mobile answer, although
+        Salesforce retires it on February 20, 2027. Person Accounts are
         still enabled by "contacting Salesforce Support". Embedded Login is still a recommended way to
-        put Salesforce login on an external site. All four are wrong today and right on the exam
+        put Salesforce login on an external site. All four are out of date today and can still appear on the exam
         &mdash; <a class="xref" href="#stale">section&nbsp;13</a> lists every case. Answer as of Summer '23.</p>
       </div>
 
@@ -666,7 +667,7 @@ html { scroll-behavior: smooth; }
 
       <p class="lede">Official outline weightings against the deck. The deck came tagged with six
       categories of its own that do not map onto the outline's six domains, so the deck column re-reads
-      all 141 questions against the current outline.</p>
+      all 140 questions against the current outline.</p>
 
       <div class="tw">
         <table>
@@ -685,42 +686,42 @@ html { scroll-behavior: smooth; }
               <td>Identity Management Concepts</td>
               <td class="num">17%</td><td class="num">~10</td>
               <td class="bar-cell"><span class="bar" style="width:61%"></span><span class="bar deck" style="width:41%"></span></td>
-              <td class="num">16 &middot; 11.3%</td>
+              <td class="num">16 &middot; 11.4%</td>
               <td><span class="verdict gap">under-trained</span></td>
             </tr>
             <tr>
               <td>Accepting Third-Party Identity in Salesforce</td>
               <td class="num">21%</td><td class="num">~13</td>
               <td class="bar-cell"><span class="bar" style="width:76%"></span><span class="bar deck" style="width:72%"></span></td>
-              <td class="num">28 &middot; 19.9%</td>
+              <td class="num">28 &middot; 20.0%</td>
               <td><span class="verdict ok">about right</span></td>
             </tr>
             <tr>
               <td>Salesforce as an Identity Provider</td>
               <td class="num">17%</td><td class="num">~10</td>
               <td class="bar-cell"><span class="bar" style="width:61%"></span><span class="bar deck" style="width:100%"></span></td>
-              <td class="num">39 &middot; 27.7%</td>
+              <td class="num">38 &middot; 27.1%</td>
               <td><span class="verdict over">over-represented</span></td>
             </tr>
             <tr>
               <td>Access Management Best Practices</td>
               <td class="num">15%</td><td class="num">~9</td>
               <td class="bar-cell"><span class="bar" style="width:54%"></span><span class="bar deck" style="width:54%"></span></td>
-              <td class="num">21 &middot; 14.9%</td>
+              <td class="num">21 &middot; 15.0%</td>
               <td><span class="verdict ok">about right</span></td>
             </tr>
             <tr>
               <td>Salesforce Identity</td>
               <td class="num">12%</td><td class="num">~7</td>
               <td class="bar-cell"><span class="bar" style="width:43%"></span><span class="bar deck" style="width:28%"></span></td>
-              <td class="num">11 &middot; 7.8%</td>
+              <td class="num">11 &middot; 7.9%</td>
               <td><span class="verdict gap">under-trained</span></td>
             </tr>
             <tr>
               <td>Community (Partner and Customer)</td>
               <td class="num">18%</td><td class="num">~11</td>
               <td class="bar-cell"><span class="bar" style="width:65%"></span><span class="bar deck" style="width:66%"></span></td>
-              <td class="num">26 &middot; 18.4%</td>
+              <td class="num">26 &middot; 18.6%</td>
               <td><span class="verdict ok">about right</span></td>
             </tr>
           </tbody>
@@ -986,7 +987,7 @@ html { scroll-behavior: smooth; }
           <thead><tr><th>Flow</th><th>Grant</th><th>Who</th><th>Refresh token?</th><th>The tell</th></tr></thead>
           <tbody>
             <tr><td><strong>Web Server</strong></td><td>authorization code</td><td>Server-side web apps that can keep a <strong>client secret</strong>; the <strong>recommended</strong> flow for mobile too, with <strong>PKCE</strong></td><td>Yes (with <code>refresh_token</code> scope)</td><td>"server-side code needs to interact with APIs"; concepts: client secret, scopes, access token, authorization code</td></tr>
-            <tr><td><strong>User-Agent</strong></td><td>implicit</td><td>Browser/mobile apps with no secret; token in the URL fragment</td><td>Only with <code>refresh_token</code> scope <strong>and</strong> a custom-scheme or the <code>&hellip;/oauth2/success</code> callback</td><td>"mobile app&hellip; no re-login" <strong>on the exam</strong>; see <a class="xref" href="#stale">section&nbsp;13</a></td></tr>
+            <tr><td><strong>User-Agent</strong></td><td>implicit</td><td>Browser/mobile apps with no secret; token in the URL fragment. <strong>Retired February 20, 2027</strong>; already blocked in orgs created from Winter '27</td><td>Only with <code>refresh_token</code> scope <strong>and</strong> a custom-scheme or the <code>&hellip;/oauth2/success</code> callback</td><td>"mobile app&hellip; no re-login" in older questions; pick <strong>Web Server with a refresh token</strong> when it is offered; see <a class="xref" href="#stale">section&nbsp;13</a></td></tr>
             <tr><td><strong>JWT Bearer</strong></td><td>JWT signed with a certificate</td><td><strong>Server-to-server</strong>, unattended</td><td>No</td><td>Needs prior authorization: admin pre-approves the app or the user approved once</td></tr>
             <tr><td><strong>SAML Bearer Assertion</strong></td><td>signed SAML assertion &rarr; token endpoint</td><td>Server-to-server where a SAML assertion exists; <strong>connected app with a certificate, administrators authorize the app</strong></td><td>No</td><td>"previously authorized apps"</td></tr>
             <tr><td><strong>SAML Assertion</strong></td><td>the org's <em>web SSO</em> assertion &rarr; token endpoint</td><td>Inbound API clients that already SSO into Salesforce via the org's SAML config</td><td>No</td><td>Uses the SSO Settings, not a connected app certificate &mdash; the distinction one deck item turns on</td></tr>
@@ -1179,7 +1180,7 @@ html { scroll-behavior: smooth; }
           <thead><tr><th>Feature</th><th>What it is</th></tr></thead>
           <tbody>
             <tr><td><strong>Login page types</strong> &mdash; exactly four: <strong>Default</strong>, <strong>Login Discovery</strong>, <strong>Experience Builder</strong>, <strong>Visualforce</strong></td><td>Login Discovery = <strong>passwordless</strong> (email or phone, one-time code, an Apex <code>Auth.LoginDiscoveryHandler</code> decides the user); Experience Builder = drag-and-drop branded page. "Embedded Login" and "Lightning Experience" are not page types</td></tr>
-            <tr><td><strong>Self-registration</strong></td><td>Standard page, or a <strong>custom Visualforce page + <code>CommunitiesSelfRegController</code></strong> to capture custom fields and assign profile/account from them; a different experience per registrant is <strong>audience/visibility on User and Contact fields</strong>, not more controllers</td></tr>
+            <tr><td><strong>Self-registration</strong></td><td>Standard page, or a <strong>custom Visualforce page + <code>CommunitiesSelfRegController</code></strong> to capture custom fields and assign profile/account from them; a different experience per registrant: have that controller <strong>assign a different profile</strong>, which audiences can then target. Audiences on User fields also work, but they do not extend registration</td></tr>
             <tr><td><strong>Dynamic branding</strong> &mdash; the <strong>Experience ID (<code>expid</code>)</strong></td><td><code>site-url/services/oauth2/authorize/expid_value</code>, <code>&hellip;/idp/endpoint/HttpPost/expid_value</code>, or <code>expid={value}</code> on login, self-registration and forgot-password URLs; branding resolves per brand at run time. One site serves 150 sub-brands. Requires a <strong>Lightning template</strong> &mdash; not Salesforce Tabs + Visualforce</td></tr>
             <tr><td><strong>Login flows on a site</strong></td><td>Assigned to the site's profiles; the annual "accept the rules and update your details" gate</td></tr>
             <tr><td><strong>External IdPs on a site</strong></td><td><strong>Auth Providers</strong> enabled on Login &amp; Registration for social/OIDC; the org's <strong>SAML</strong> configurations selectable per site; <strong>JIT</strong> or the registration handler creates the contact + user on first login</td></tr>
@@ -1295,7 +1296,7 @@ html { scroll-behavior: smooth; }
           <thead><tr><th>Topic</th><th>Exam's answer (Summer '23)</th><th>Reality now</th></tr></thead>
           <tbody>
             <tr><td><strong>"UC decides not to set up My Domain"</strong>; My Domain as a <em>prerequisite</em> for Salesforce as IdP</td><td>A real choice with real consequences</td><td><strong>Every org has My Domain</strong> &mdash; required since Winter '22, enhanced domains enforced from Winter '24. The consequences still describe <em>why</em> it matters; the choice no longer exists</td></tr>
-            <tr><td><strong>User-Agent flow</strong> for a mobile app</td><td><span class="yes">Keyed</span></td><td>Salesforce recommends the <strong>web server flow with PKCE</strong> for mobile; the implicit grant leaks tokens via the redirect URL and <strong>admins can block it</strong></td></tr>
+            <tr><td><strong>User-Agent flow</strong> for a mobile app</td><td>Expected when no web server option is offered</td><td><strong>Retired February 20, 2027</strong> and already blocked in orgs created from Winter '27, because it exposes the access token in the redirect URL. The replacement is the <strong>web server flow with PKCE</strong></td></tr>
             <tr><td><strong>Username-Password flow</strong></td><td>What the customer uses</td><td><strong>Being retired for connected apps</strong>; replacements are <strong>client credentials</strong> and web server + PKCE</td></tr>
             <tr><td><strong>Connected Apps</strong></td><td><span class="yes">The object every OAuth answer names</span></td><td><strong>Creation restricted from Spring '26</strong>; External Client Apps are the recommendation. Existing apps keep working; the settings in <a class="xref" href="#idp">section&nbsp;7</a> keep their names</td></tr>
             <tr><td><strong>Embedded Login</strong> as a way to log in from an external site</td><td>A valid design</td><td><strong>Disabled by default since Summer '24</strong>; Salesforce recommends a redirect-based OAuth flow instead. It relies on <strong>third-party cookies</strong> and works only on Chrome while those are allowed</td></tr>
@@ -1427,7 +1428,7 @@ html { scroll-behavior: smooth; }
   </main>
 
   <footer class="colophon">
-    Compiled from the 141 questions in this deck, the official Identity and Access Management Architect exam guide, and
+    Compiled from the 140 questions in this deck, the official Identity and Access Management Architect exam guide, and
     the Salesforce documentation those questions cite. Last reviewed December 2026.
   </footer>
 

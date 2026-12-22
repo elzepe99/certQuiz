@@ -337,9 +337,16 @@
     "optionB": "Data model triggers",
     "optionC": "Sales and Service bundle",
     "optionD": "Data actions and Lightning web components",
-    "correct": "A",
-    "explanation": "Streaming transforms are the feature that accomplishes real-time integration with Salesforce CRM. Streaming transforms in Data Cloud allow real-time processing of data as it arrives from the Salesforce CRM Connector, enabling near-real-time integration. The CRM Connector with streaming capability pushes standard field changes in real time.\nWhy the other options are wrong:\nOption B (Data model triggers) — do not exist as a standard Data Cloud feature.\nOption C (Sales and Service bundle) — a pre-packaged ingestion connector, not a real-time integration mechanism.\nOption D (Data actions and Lightning web components) — used to surface Data Cloud data inside the Salesforce UI, not for real-time CRM integration.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_streaming_transform_overview.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_salesforce_crm_connector.htm&language=en_US&type=5",
-    "_cat": "Data Ingestion and Modeling"
+    "correct": "D",
+    "explanation": "Data actions and Lightning web components are the features that accomplish this. A data action sends an event to a target such as a Salesforce platform event in near real time when data changes in Data Cloud, and Salesforce lists running CRM workflows as a use for it. Lightning web components can then show Data Cloud data on CRM pages.\nWhy the other options are wrong:\nOption A (Streaming transforms) — clean and reshape records as they arrive and write the result to another object inside Data Cloud. They do not connect to the CRM.\nOption B (Data model triggers) — not a Data Cloud feature name.\nOption C (Sales and Service bundle) — a starter package that sets up standard CRM data streams and their mappings. It helps you bring CRM data in, not act on it in real time.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_streaming_transform_overview.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_salesforce_crm_connector.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_data_actions_CDP.htm&language=en_US&type=5",
+    "_cat": "Data Ingestion and Modeling",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Data actions are the documented way to send changes from Data Cloud to Salesforce CRM in near real time. Streaming transforms only reshape data inside Data Cloud.",
+      "from": "A",
+      "to": "D"
+    }
   },
   {
     "id": "8f5494a9",
@@ -568,9 +575,16 @@
     "optionB": "Calculated Insights",
     "optionC": "Data Mapping",
     "optionD": "Identity Resolution",
-    "correct": "D",
-    "explanation": "Identity Resolution is the additional configuration required before segmenting and acting on the data. After data streams are ingested and mapped, Identity Resolution must be run before segmentation can operate on unified profiles. Identity Resolution merges records from multiple sources into Unified Individuals — the entity that segmentation targets. Without it, segments would run on unresolved raw data rather than the consolidated 360-degree view.\nWhy the other options are wrong:\nOption A (Data Activation) — comes after segmentation, not before it.\nOption B (Calculated Insights) — optional and downstream of ingestion; not a prerequisite for segmentation.\nOption C (Data Mapping) — part of the ingestion step the consultant has already completed, not a post-ingestion requirement.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_identity_resolution.htm&language=en_US&type=5",
-    "_cat": "Identity Resolution"
+    "correct": "C",
+    "explanation": "Data Mapping is the configuration required before segmenting and acting on the data. Ingestion only brings the raw data in. Salesforce requires you to map the required fields and relationships to the data model before you can use identity resolution, segmentation or activation. Mappings are created automatically only for streams that come from a standard data bundle.\nWhy the other options are wrong:\nOption A (Data Activation) — comes after segmentation.\nOption B (Calculated Insights) — optional. A segment can use them but does not need them.\nOption D (Identity Resolution) — recommended when you want to segment unified profiles, but not required, because a segment can be built on an object that has not been unified. It also cannot run until the data is mapped.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_identity_resolution.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_required_data_mappings.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_create_a_segment.htm&language=en_US&type=5",
+    "_cat": "Identity Resolution",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Salesforce requires data mapping before identity resolution, segmentation and activation can be used. Identity resolution is recommended for unified profiles, but it is not required to build a segment.",
+      "from": "D",
+      "to": "C"
+    }
   },
   {
     "id": "1d6366ff",
@@ -874,9 +888,16 @@
     "optionB": "Check if the Amazon S3 data source is enabled in Data Cloud Setup",
     "optionC": "Check if the file exists in the specified bucket location",
     "optionD": "Check if correct permissions are configured for the S3 user",
-    "correct": "A,C",
-    "explanation": "Checking that correct permissions are configured for the Data Cloud user, and checking that the file exists in the specified bucket location, are the two steps to take. A 'NO FILE FOUND' error on an S3 data stream refresh means Data Cloud attempted to read the file and either couldn't find it or couldn't access it. If permissions for the Data Cloud user or connected credentials are misconfigured, Data Cloud cannot read the bucket, which can manifest as a not-found error (A); and if the upstream process didn't deliver the file to the configured bucket path, there is nothing to ingest (C).\nWhy the other options are wrong:\nOption B (check the S3 data source is enabled in Data Cloud Setup) — a disabled data source would prevent configuration at all, not cause a refresh failure on a successfully configured stream.\nOption D (check permissions for the S3 user) — overlaps with option A, but A is the more precise check within Data Cloud's configuration.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_data_streams.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_data_ingestion.htm&language=en_US&type=5",
-    "_cat": "Data Ingestion and Modeling"
+    "correct": "C,D",
+    "explanation": "Checking that the file exists in the specified bucket location (C) and that the S3 user has the correct permissions (D) are the two steps to take. The stream was already configured successfully, so the problem is between Data Cloud and the bucket. Either the file is not where the stream expects it, or the credentials cannot read it. Data Cloud reads the bucket as an AWS user, and that user needs permission to find the bucket, list its contents and get its files.\nWhy the other options are wrong:\nOption A (permissions for the Data Cloud user) — these decide who can create and manage the data stream in Salesforce. The scheduled refresh reads the bucket with the S3 credentials, not with a Data Cloud user's permissions.\nOption B (the S3 data source is enabled in Data Cloud Setup) — the stream could not have been configured successfully without it.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_data_streams.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_data_ingestion.htm&language=en_US&type=5\nhttps://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-awss3-bucket-policies.html\nhttps://help.salesforce.com/s/articleView?id=data.c360_a_data_stream_edit_settings.htm&language=en_US&type=5",
+    "_cat": "Data Ingestion and Modeling",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Data Cloud reads the bucket with the S3 user's credentials, so those are the permissions to check. A Data Cloud user's permissions control who can manage the stream, not whether the bucket can be read.",
+      "from": "A,C",
+      "to": "C,D"
+    }
   },
   {
     "id": "008f7008",

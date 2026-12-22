@@ -43,7 +43,7 @@ looking anything up — these recur constantly across Salesforce certifications.
 | PushTopic events | **Legacy.** Salesforce no longer enhances them and points to CDC instead. Still distinct from CDC: PushTopic is scoped by a **SOQL query** and respects **sharing rules**; CDC emits every change on the object and ignores sharing | PushTopic Events (Legacy) |
 | Bulk API concurrency | **Parallel is the default and the fast path**; serial exists to dodge lock contention, at a maximum parallelism of 1 | General Guidelines for Data Loads |
 | Apex REST access mode | **Runs in USER mode by default** — object permissions, FLS, and sharing are all enforced. Bypassing needs an explicit `WITH SYSTEM_MODE` / system-mode DML, plus `without sharing` for record access. Any explanation saying Apex REST "runs in system context" automatically is wrong | Exposing Data with Apex REST Web Service Methods |
-| OAuth for mobile | Salesforce recommends the **web server flow with PKCE** *instead of* the user-agent flow; the user-agent flow uses the implicit grant and can leak the token via the redirect URL, and admins can block it | OAuth 2.0 User-Agent Flow |
+| OAuth for mobile | Salesforce recommends the **web server flow with PKCE** *instead of* the user-agent flow; the user-agent flow uses the implicit grant and can leak the token via the redirect URL. **The user-agent flow is being RETIRED on 20 Feb 2027** and is already blocked in orgs created from Winter '27 (Help 005461282, type=1; one 90-day extension is offered) | OAuth 2.0 User-Agent Flow; Security Change: OAuth User-Agent Flow Retirement |
 | SOAP API call size | **200 records max** per `create()`/`update()`/`upsert()` call; exceeding it fails the whole call | update() |
 | Integration users | Salesforce recommends **one dedicated user per integration** — that is what delivers both least privilege and per-system audit attribution. A Connected App governs OAuth scope, not data access, so shared-user designs fail both tests | Give Integration Users API Only Access |
 | Workflow Rules / Process Builder | **End of support 31 Dec 2025.** Existing automation *continues to run* and can still be edited — this is retirement of support, not removal of capability, so exam answers keying them are still correct. Contrast with the outbound-message session ID, which was genuinely removed | Workflow Rules & Process Builder End of Support |
@@ -3030,3 +3030,19 @@ All rendered in the browser this pass.
 - **Login Page Types** — https://help.salesforce.com/s/articleView?id=sf.external_identity_login_discovery_login_types.htm&language=en_US&type=5
   Login Discovery is the passwordless (email or phone) page; the Experience Builder page "limits users to logging in with a username and password".
 - **Custom Login Flows** — `sf.security_login_flow.htm` (redirects to `xcloud.`): runs after authentication, applies to sites and to OAuth client apps.
+
+## Key screen — 2026-12-22
+
+Rendered at body level. `developer.salesforce.com` returns 403 to WebFetch; read it in the browser.
+
+- **OAuth User-Agent Flow Retirement** — https://help.salesforce.com/s/articleView?id=005461282&language=en_US&type=1
+- **Actions in Lightning Experience** — https://help.salesforce.com/s/articleView?id=platform.actions_in_lex.htm&language=en_US&type=5 : the highlights panel leaves out task, event and log-a-call actions; they live in the Activity tab.
+- **Standard Profiles** — https://help.salesforce.com/s/articleView?id=platform.standard_profiles.htm&language=en_US&type=5 : object permissions on standard profiles cannot be edited.
+- **External Data Source, OData** — https://help.salesforce.com/s/articleView?id=platform.platform_connect_add_external_data_source.htm&language=en_US&type=5 : the certificate verifies that requests come from your org.
+- **Record Locking Cheat Sheet (2016 PDF)** — https://resources.docs.salesforce.com/rel1/doc/en-us/static/pdf/SF_Record-Locking-Cheatsheet_web.pdf : a lookup set to clear its value does not lock the parent on child insert. Trailhead omits this exception.
+- **Data Mapping Requirements** — https://help.salesforce.com/s/articleView?id=data.c360_a_required_data_mappings.htm&language=en_US&type=5
+- **Data Actions** — https://help.salesforce.com/s/articleView?id=data.c360_a_data_actions_CDP.htm&language=en_US&type=5
+- **S3 bucket permissions** — https://developer.salesforce.com/docs/data/data-cloud-int/guide/c360-a-awss3-bucket-policies.html
+- **Import contacts from a mobile device** — https://help.salesforce.com/s/articleView?id=sales.contacts_import_contacts_from_mobile_considerations.htm&language=en_US&type=5
+- **Identity provider chain** — https://help.salesforce.com/s/articleView?id=sf.sso_chain_idps.htm&language=en_US&type=5
+- **MCP schema, InvalidParamsError** — https://modelcontextprotocol.io/specification/2026-07-28/schema : invalid tool arguments go back with `isError: true` since 2025-11-25.

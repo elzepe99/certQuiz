@@ -2587,9 +2587,16 @@
     "optionC": "Enable offline create, edit, and delete in Salesforce for Android and iOS.",
     "optionD": "Allow users to relate a contact to multiple accounts.",
     "optionE": "",
-    "correct": "C",
-    "explanation": "Enabling offline create, edit and delete lets reps add contacts in the Salesforce mobile app even without a connection, which removes the reason they fall back to the phone's own contact list. Enable Offline Access and Offline Edit: \"to allow updating records while offline, select Enable offline create, edit, and delete in Salesforce for Android and iOS\", and the changes sync when connectivity returns.\nWhy the other options are wrong:\nOption A (In-app notifications when a contact is created) — notifies after the fact; it does not make entry easier.\nOption B (Import contacts from the device's contact list) — the Salesforce mobile app has no such import; it is not a documented feature.\nOption D (Relate a contact to multiple accounts) — a data-model feature (Contacts to Multiple Accounts) unrelated to where reps enter contacts.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_enable_offline_access.htm&language=en_US&type=5",
-    "_cat": "User Interface"
+    "correct": "B",
+    "explanation": "Allowing Salesforce to import Contacts from mobile device Contact lists is the recommendation. It is a real setting in the Salesforce mobile app for Android and iOS. When it is on, reps creating a contact can tap Import from Device and pick someone already saved in their phone, instead of typing the details again. Each contact is chosen by hand; it is not an automatic sync.\nWhy the other options are wrong:\nOption A (in-app notifications when a contact is created) — a notification does not move any data into Salesforce.\nOption C (offline create, edit and delete) — also a real setting, but it solves working without a connection, which is not the problem here. Contacts already in the phone would stay there.\nOption D (relate a contact to multiple accounts) — about how contacts and accounts are linked, not where reps enter contacts.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=xcloud.salesforce_app_enable_offline_access.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=sales.contacts_import_contacts_from_mobile_considerations.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=sales.contacts_import_contacts_from_mobile_devices.htm&language=en_US&type=5",
+    "_cat": "User Interface",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Salesforce documents this import as a feature of its mobile app, and it targets the contacts reps already keep in their phones. Offline editing only helps when there is no connection.",
+      "from": "C",
+      "to": "B"
+    }
   },
   {
     "id": "d4dfeb80",
