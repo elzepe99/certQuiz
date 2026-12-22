@@ -33,6 +33,8 @@ export function CommentsPanel() {
   const [comments, setComments] = useState<Comment[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  /** A failed post or delete — shown by the composer, with the list kept. */
+  const [actionError, setActionError] = useState('');
 
   const [body, setBody] = useState('');
   const [posting, setPosting] = useState(false);
@@ -42,6 +44,14 @@ export function CommentsPanel() {
   const [editingName, setEditingName] = useState(false);
 
   const reqIdRef = useRef(0);
+  // The question on screen now, so a slow request cannot land on the next one.
+  const hashRef = useRef(hash);
+  hashRef.current = hash;
+
+  useEffect(() => {
+    setComments([]);
+    setActionError('');
+  }, [deckId, hash]);
 
   const load = useCallback(async () => {
     if (!isCommentsEnabled || !deckId || !hash) return;
@@ -78,12 +88,13 @@ export function CommentsPanel() {
     const author = username.trim();
     if (!text || !author || posting) return;
     setPosting(true);
+    setActionError('');
     try {
       const created = await addComment({ deckId, questionHash: hash, author, body: text });
-      setComments((prev) => [...prev, created]);
+      if (hashRef.current === hash) setComments((prev) => [...prev, created]);
       setBody('');
     } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : 'Failed to post comment.');
+      setActionError(`Comment not posted: ${e instanceof Error ? e.message : 'unknown error'}`);
     } finally {
       setPosting(false);
     }
@@ -92,12 +103,13 @@ export function CommentsPanel() {
   const remove = async (c: Comment) => {
     if (!window.confirm('Delete this comment?')) return;
     const prev = comments;
+    setActionError('');
     setComments((cs) => cs.filter((x) => x.id !== c.id)); // optimistic
     try {
       await deleteComment(c.id);
     } catch (e) {
-      setComments(prev); // rollback
-      setErrorMsg(e instanceof Error ? e.message : 'Failed to delete comment.');
+      if (hashRef.current === hash) setComments(prev); // rollback
+      setActionError(`Comment not deleted: ${e instanceof Error ? e.message : 'unknown error'}`);
     }
   };
 
@@ -230,6 +242,11 @@ export function CommentsPanel() {
 
       {/* Composer */}
       <div className="mt-3 border-t pt-3" style={{ borderColor: 'var(--border-subtle)' }}>
+        {actionError ? (
+          <p role="alert" className="mb-2 text-[13px]" style={{ color: 'var(--danger)' }}>
+            {actionError}
+          </p>
+        ) : null}
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}

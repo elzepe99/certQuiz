@@ -130,6 +130,7 @@ npm run typecheck      # TypeScript check
 
 npm run test:richtext  # code-block detection
 npm run test:sets      # set-splitting arithmetic
+npm run test:quiz      # when an answer can be submitted, and set boundaries
 npm run test:blitz     # Blitz scoring and the read-aloud script
 npm run test:rush      # Jackpot Rush clock, difficulty and slot-machine odds
 

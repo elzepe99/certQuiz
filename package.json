@@ -17,6 +17,7 @@
     "test:sets": "node scripts/test-sets.mjs",
     "test:blitz": "node scripts/test-blitz.mjs",
     "test:rush": "node scripts/test-rush.mjs",
+    "test:quiz": "node scripts/test-quiz.mjs",
     "test:progress": "node scripts/test-progress.mjs"
   },
   "dependencies": {

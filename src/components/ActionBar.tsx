@@ -1,6 +1,6 @@
 import { Flag, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useQuiz, useSetInfo } from '@/state/quizStore';
-import { isMultiCorrectPrompt, requiredAnswerCount } from '@/lib/quiz';
+import { isMultiCorrectPrompt, isSelectionComplete, requiredAnswerCount } from '@/lib/quiz';
 
 type Props = {
   onFinish: () => void;
@@ -34,7 +34,7 @@ export function ActionBar({ onFinish }: Props) {
   const selectedCount = sel ? sel.split(',').filter(Boolean).length : 0;
   const isMulti = q ? isMultiCorrectPrompt(q.question, q.correct) : false;
   const required = q ? requiredAnswerCount(q.question, q.correct) : 1;
-  const selectionSatisfied = isMulti ? selectedCount === required : selectedCount > 0;
+  const selectionSatisfied = q ? isSelectionComplete(q, sel) : false;
 
   const primaryLabel = !isAnswered
     ? 'Submit answer'

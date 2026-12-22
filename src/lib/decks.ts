@@ -11,6 +11,10 @@ async function fetchManifest(): Promise<DeckManifest> {
       if (!r.ok) throw new Error(`Manifest fetch failed: ${r.status}`);
       return r.json() as Promise<DeckManifest>;
     });
+    // Cache successes only, so the next visit retries after a dropped connection.
+    manifestPromise.catch(() => {
+      manifestPromise = null;
+    });
   }
   return manifestPromise;
 }
@@ -23,6 +27,7 @@ async function fetchDeckQuestions(file: string): Promise<Question[]> {
       return r.json() as Promise<Question[]>;
     });
     deckQuestionsPromiseCache.set(file, p);
+    p.catch(() => deckQuestionsPromiseCache.delete(file));
   }
   return p;
 }

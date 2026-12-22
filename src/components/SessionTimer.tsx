@@ -32,7 +32,12 @@ export function SessionTimer({ budget = 60 }: Props) {
       }
     }
     document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      // Leaving the deck inside the app fires no visibilitychange, so bank the
+      // time here or it is lost.
+      pauseSession();
+    };
   }, [pauseSession, resumeSession]);
 
   const sessionElapsed = accumulated + Math.floor((Date.now() - sessionStart) / 1000);
