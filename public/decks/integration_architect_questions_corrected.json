@@ -526,9 +526,16 @@
     "optionC": "Can the fulfillment system implement a contract-first Outbound Messaging interface?",
     "optionD": "Can the fulfillment system participate in idempotent design to avoid duplicate orders?",
     "optionE": "",
-    "correct": "A,D",
-    "explanation": "Acceptable latency (A) is a system constraint that selects synchronous against asynchronous and sizes any retry or queue. Idempotency support (D) is a constraint that decides whether at-least-once delivery is safe or whether the integration must deduplicate itself.\nWhy the other options are wrong:\nOption B (which system validates shipping addresses) — business logic and ownership, not a system constraint.\nOption C (can it implement contract-first Outbound Messaging) — a capability and implementation question; useful to ask, but it chooses a mechanism rather than describing a constraint.\nReferences:\nhttps://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns.html",
-    "_cat": "Translate Needs to Integration Requirements"
+    "correct": "C,D",
+    "explanation": "Whether the fulfillment system can implement a contract-first Outbound Messaging interface (C) and whether it can participate in idempotent design to avoid duplicate orders (D) are the two system constraint questions, because both ask what the other system is able to do. Salesforce's integration patterns guide asks whether the remote system can take part in a contract-first integration, where Salesforce specifies the contract, and gives outbound messaging as the example. The guide also stresses idempotency: a message can be delivered more than once, so the receiver must be able to handle a repeat without creating a second order.\nWhy the other options are wrong:\nOption A (what latency is acceptable) — a good design question that helps you choose between synchronous and asynchronous, but it is a business requirement. It asks how fast orders must arrive, not what either system can do.\nOption B (which system validates shipping addresses) — a question about business process and ownership, not a system constraint.\nReferences:\nhttps://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns.html",
+    "_cat": "Translate Needs to Integration Requirements",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Salesforce's integration patterns guide lists taking part in a contract-first integration as a constraint of the remote system. Acceptable latency is a business requirement: it says how fast orders must arrive, not what the system can do.",
+      "from": "A,D",
+      "to": "C,D"
+    }
   },
   {
     "id": "64dbac17",
@@ -651,9 +658,16 @@
     "optionC": "Configure Special Compatibility for the OData connection.",
     "optionD": "",
     "optionE": "",
-    "correct": "A",
-    "explanation": "Identity Type is the Salesforce Connect setting that decides how requests authenticate outward: Named Principal uses one shared service account for everyone, while Per User makes each Salesforce user supply their own credentials and respects that user's permissions in the source system. That is the authorisation boundary.\nWhy the other options are wrong:\nOption B (configure a certificate) — helps with transport-layer security, but it is not the request-authorisation control being asked about.\nOption C (Special Compatibility) — exists to accommodate non-standard OData providers, not to secure anything.\nReferences:\nhttps://help.salesforce.com/s/articleView?language=en_US&id=sf.platform_connect_identity_type.htm&type=5",
-    "_cat": "Build Solution"
+    "correct": "B",
+    "explanation": "Configuring a certificate for the OData connection is what secures requests originating from Salesforce. When the external data source has a certificate, the org presents it each time it opens a two-way SSL connection with the external system. Salesforce documents that the certificate is used for digital signatures, which verify that requests are coming from your Salesforce org.\nWhy the other options are wrong:\nOption A (configure Identity Type) — only chooses whether everyone shares one login on the external system (Named Principal) or each user has their own (Per User). It can even be set to Anonymous, so it does not prove where a request came from.\nOption C (Special Compatibility) — a switch for Socrata open data endpoints, not a security setting.\nReferences:\nhttps://help.salesforce.com/s/articleView?language=en_US&id=sf.platform_connect_identity_type.htm&type=5\nhttps://help.salesforce.com/s/articleView?id=platform.platform_connect_add_external_data_source.htm&language=en_US&type=5",
+    "_cat": "Build Solution",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Salesforce documents the certificate on an external data source as the setting that verifies requests are coming from your org. Identity Type only chooses between one shared login and one login per user.",
+      "from": "A",
+      "to": "B"
+    }
   },
   {
     "id": "3e9c0602",
@@ -854,7 +868,7 @@
     "optionD": "Workflow-initiated Apex to gather additional information from Salesforce and make a sync callout to the quote engine.",
     "optionE": "",
     "correct": "B",
-    "explanation": "The request has to fire on a schedule — one week before contract expiration — and assemble related account, contact and contract data, so a scheduled Batch Apex job that queries the data and makes a synchronous callout to the quoting engine fits cleanly.\nWhy the other options are wrong:\nOption A (workflow-initiated outbound message with a callback) — outbound messaging is not time-based, and the callback adds a round trip to gather data the job could have queried itself.\nOption C (workflow alert to the rep, who submits from a Visualforce page) — makes a scheduled, automatic process depend on a human remembering to click.\nOption D (workflow-initiated Apex with a synchronous callout) — workflow fires on record change, not one week before a date, so the timing requirement is unmet.\nReferences:\nhttps://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns.html",
+    "explanation": "A scheduled batch Apex job that gathers the additional information from Salesforce and makes a synchronous callout to the quote engine is the recommended solution. It runs every day, finds the contracts that expire in a week, collects the latest account, contact and contract data in one query, and sends it. The quote engine only has to receive the request.\nWhy the other options are wrong:\nOption A (workflow outbound message with a callback) — the timing could work, because time-based workflow rules can send outbound messages. The cost falls on the quote engine: it would have to host a listener built from Salesforce's WSDL and then call back into Salesforce for the related data, and nothing says it can do either.\nOption C (workflow alert to the rep, who submits from a Visualforce page) — makes an automatic process depend on a person remembering to click.\nOption D (workflow-initiated Apex with a synchronous callout) — a workflow rule cannot call Apex. Its time-based actions are email alerts, field updates, tasks and outbound messages.\nReferences:\nhttps://architect.salesforce.com/docs/architect/fundamentals/guide/integration-patterns.html\nhttps://help.salesforce.com/s/articleView?id=000385301&language=en_US&type=1",
     "_cat": "Design Integration Solutions"
   },
   {
@@ -956,13 +970,8 @@
     "optionD": "Redirect to Salesforce via the User-agent oAuth flow to obtain an access token and refresh token.",
     "optionE": "",
     "correct": "D",
-    "explanation": "Of the four, only the User-Agent OAuth flow keeps the user's password out of the app: the app redirects to Salesforce, the user authenticates there, and the app receives an access token and a refresh token.\nWorth knowing beyond this question: Salesforce now recommends the OAuth 2.0 web server flow with PKCE instead, and admins can block apps using the user-agent flow, which returns the token in the redirect URL where other apps on the device may observe it. D remains the best answer here only because no option offers web server plus PKCE.\nWhy the other options are wrong:\nOption A (username and password to the SOAP login() call) — the app handles the raw credentials and stores a session ID, with no refresh mechanism.\nOption B (OAuth Username-Password flow) — nominally OAuth, but the app still collects and transmits the password, losing the point of the redirect.\nOption C (shared integration user credentials in app code) — the worst of the four: one identity for every user, embedded where it can be extracted from the binary.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_user_agent_flow.htm&language=en_US&type=5",
-    "_cat": "Build Solution",
-    "corrected": {
-      "date": "2026-08-08",
-      "via": "validation",
-      "note": "Answer stands at D — it is the best of the options offered. Flagged because Salesforce's current guidance is explicit that the web server flow with PKCE should be used instead of the user-agent flow, which uses the implicit grant and can expose the access token in the redirect URL. The explanation now says so rather than presenting the user-agent flow as the recommended mobile pattern."
-    }
+    "explanation": "Of the four, only the User-Agent OAuth flow keeps the user's password out of the app: the app redirects to Salesforce, the user authenticates there, and the app receives an access token and a refresh token.\nWorth knowing beyond this question: Salesforce is retiring the user-agent flow on February 20, 2027 and already blocks it in orgs created from Winter '27 onward, because it exposes the access token in the redirect URL. Build a new mobile app on the web server flow with PKCE. D is the best answer here only because that flow is not among the options.\nWhy the other options are wrong:\nOption A (username and password to the SOAP login() call) — the app handles the raw credentials and stores a session ID, with no refresh mechanism.\nOption B (OAuth Username-Password flow) — nominally OAuth, but the app still collects and transmits the password, losing the point of the redirect.\nOption C (shared integration user credentials in app code) — the worst of the four: one identity for every user, embedded where it can be extracted from the binary.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_user_agent_flow.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=005461282&language=en_US&type=1",
+    "_cat": "Build Solution"
   },
   {
     "id": "9870fd76",
@@ -1548,13 +1557,8 @@
     "optionD": "Order information sent via a Visualforce page with an Apex callout.",
     "optionE": "",
     "correct": "B,C",
-    "explanation": "A per-user Named Credential only helps where the callout runs as an identifiable user. Process Builder invoking an invocable or @future Apex callout preserves that context, since asynchronous Apex runs as the user who triggered it (B). Salesforce Connect with the OData 2.0 adapter supports a per-user identity type for external object reads and writes, so it qualifies too (C).\nCurrency note: Process Builder reached end of support on 31 December 2025. Existing processes still run, so B remains correct, but Flow is the mechanism for new work.\nWhy the other options are wrong:\nOption A (outbound message with session ID) — fails on identity: outbound messaging runs as the automated process user, defeating per-user identity. It also rests on a retired capability, since Salesforce removed the session ID from outbound messages in February 2026.\nOption D (Visualforce page with an Apex callout) — worth pausing on, because the security setup is not what disqualifies it: such a page genuinely can use a per-user Named Credential. It fails because the requirement is to send on status change, and a Visualforce page waits for someone to open it.\nReferences:\nhttps://help.salesforce.com/s/articleView?language=en_US&id=sf.named_credentials_about.htm&type=5\nhttps://help.salesforce.com/s/articleView?id=sf.workflow_om_considerations.htm&language=en_US&type=5",
-    "_cat": "Build Solution",
-    "corrected": {
-      "date": "2026-08-10",
-      "via": "validation",
-      "note": "Key B,C stands; this is a currency fix rather than a correction. The explanation described Process Builder as the mechanism that 'preserves that context' without noting it reached end of support on 31 Dec 2025, so a reader would take it as current guidance. Added the retirement and named Flow as the replacement, keeping the key because retirement of support is not removal of capability. Also strengthened the rejection of option A, which the old text dismissed only on the automated-process-user grounds: the session ID it depends on was removed from outbound messages in February 2026, so the option describes a capability that no longer exists at all."
-    }
+    "explanation": "A per-user Named Credential only helps where the callout runs as an identifiable user. Process Builder invoking an invocable or @future Apex callout preserves that context, since asynchronous Apex runs as the user who triggered it (B). Salesforce Connect with the OData 2.0 adapter supports a per-user identity type for external object reads and writes, so it qualifies too (C).\nCurrency note: Process Builder reached end of support on 31 December 2025. Existing processes still run, so B remains correct, but Flow is the mechanism for new work.\nWhy the other options are wrong:\nOption A (outbound message with session ID) — fails on identity: an administrator picks one \"User to send as\" for the message, so every order goes out as the same user instead of the person who confirmed it. It also rests on a retired capability, since Salesforce removed the session ID from outbound messages in February 2026.\nOption D (Visualforce page with an Apex callout) — worth pausing on, because the security setup is not what disqualifies it: such a page genuinely can use a per-user Named Credential. It fails because the requirement is to send on status change, and a Visualforce page waits for someone to open it.\nReferences:\nhttps://help.salesforce.com/s/articleView?language=en_US&id=sf.named_credentials_about.htm&type=5\nhttps://help.salesforce.com/s/articleView?id=sf.workflow_om_considerations.htm&language=en_US&type=5\nhttps://developer.salesforce.com/docs/platform/api/guide/sforce-api-om-outboundmessaging-setting-up.html",
+    "_cat": "Build Solution"
   },
   {
     "id": "96f3d6af",
@@ -1673,7 +1677,7 @@
     "optionD": "Write a nightly batch synchronization to send customer information to the external database.",
     "optionE": "",
     "correct": "B",
-    "explanation": "The new customer must receive the welcome email shortly after the call, and the external system exposes a SOAP API, so a declarative workflow outbound message sends the customer information on contact creation without any code.\nWhy the other options are wrong:\nOption A (trigger with an @future method) — custom development to achieve what outbound messaging does declaratively against a SOAP endpoint.\nOption C (outbound message to an ESB) — adds a middleware hop that this single point-to-point requirement does not need.\nOption D (nightly batch synchronisation) — far too slow for an email that must follow the phone call.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=sf.workflow_om_considerations.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=platform.workflow_managing_outbound_messages.htm&language=en_US&type=5",
+    "explanation": "Writing an outbound message to send customer information to the external database is the best fit. It fires as soon as the representative creates the contact, it needs no code, and it uses SOAP. One condition matters: Salesforce defines the message format, so the external system must host a listener built from the WSDL that Salesforce generates. An outbound message cannot call whatever SOAP operations the system already has. If the database could not host that listener, an Apex callout or middleware would be needed.\nWhy the other options are wrong:\nOption A (trigger with an @future method) — works, and could call the database's existing SOAP API directly, but it is custom code where a declarative feature is available.\nOption C (outbound message to an ESB) — adds a middleware product that the scenario never mentions.\nOption D (nightly batch synchronisation) — far too slow for an email that must follow the phone call.\nReferences:\nhttps://help.salesforce.com/s/articleView?id=sf.workflow_om_considerations.htm&language=en_US&type=5\nhttps://help.salesforce.com/s/articleView?id=platform.workflow_managing_outbound_messages.htm&language=en_US&type=5\nhttps://developer.salesforce.com/docs/platform/api/guide/sforce-api-om-outboundmessaging-listener.html",
     "_cat": "Design Integration Solutions"
   },
   {

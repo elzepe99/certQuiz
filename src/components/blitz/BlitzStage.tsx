@@ -7,6 +7,7 @@ import { getOptions, parseExplanation, requiredAnswerCount } from '@/lib/quiz';
 import { formatPoints, speechScript } from '@/lib/blitz';
 import { cancelSpeech, speak, speechSupported } from '@/lib/speech';
 import { sfx } from '@/lib/sfx';
+import { isKeyboardFocusedControl } from '@/lib/shortcuts';
 import { useBlitz } from '@/state/blitzStore';
 
 /** Seconds remaining at which the clock starts ticking audibly. */
@@ -214,6 +215,7 @@ export function BlitzStage({ onQuit }: { onQuit: () => void }) {
         return;
       }
       if (e.key === ' ' || e.key === 'Enter') {
+        if (isKeyboardFocusedControl(e.target)) return;
         e.preventDefault();
         if (phase === 'reading') skipReading();
         else if (phase === 'feedback') advance();

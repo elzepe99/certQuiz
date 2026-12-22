@@ -8,7 +8,7 @@ import {
   saveProgress,
   clearProgress,
 } from '@/lib/storage';
-import { isCorrect as isCorrectFn } from '@/lib/quiz';
+import { isCorrect as isCorrectFn, isSelectionComplete } from '@/lib/quiz';
 import { applyQuestionOrder, setInfoFor, setRange, shuffled, type SetInfo } from '@/lib/sets';
 
 type State = {
@@ -87,11 +87,14 @@ export const useQuiz = create<State>((set, get) => ({
   },
 
   submit: () => {
-    const { progress, deck, questionStartTime } = get();
+    const { progress, deck, questions, questionStartTime } = get();
     if (!deck) return;
     const idx = progress.currentIdx;
-    const sel = progress.answers[idx];
-    if (!sel || progress.submitted[idx]) return;
+    const q = questions[idx];
+    if (!q || progress.submitted[idx]) return;
+    // Checked here, not only on the button: Enter submits too, and half an
+    // answer to a "choose 2" must not be locked in as wrong.
+    if (!isSelectionComplete(q, progress.answers[idx])) return;
     const elapsed = Math.round((Date.now() - questionStartTime) / 1000);
     const timeOnQ = [...progress.timeOnQ];
     timeOnQ[idx] = (timeOnQ[idx] ?? 0) + elapsed;
@@ -147,7 +150,7 @@ export const useQuiz = create<State>((set, get) => ({
 
   prev: () => {
     const { progress } = get();
-    if (progress.currentIdx > 0) {
+    if (progress.currentIdx > get().setInfo().start) {
       get().goTo(progress.currentIdx - 1);
     }
   },

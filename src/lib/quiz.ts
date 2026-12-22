@@ -78,6 +78,12 @@ export function requiredAnswerCount(prompt: string, correct: string): number {
   return 1;
 }
 
+/** Has the reader picked as many options as the question asks for? */
+export function isSelectionComplete(q: Question, selected: string | null | undefined): boolean {
+  const picked = (selected ?? '').split(',').filter(Boolean).length;
+  return picked === requiredAnswerCount(q.question, q.correct);
+}
+
 /** Compare a user's selection (string) against the correct answer.
  *  Both are letter strings; for multi-correct the comparison is set-equal.
  */

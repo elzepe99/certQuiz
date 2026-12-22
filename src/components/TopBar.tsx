@@ -1,5 +1,5 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { BookOpen, ChevronDown } from 'lucide-react';
+import { BookOpen, ChevronDown, ClipboardCheck, PenLine } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { DeckMeta } from '@/types';
 import { SettingsMenu } from '@/components/SettingsMenu';
@@ -104,10 +104,12 @@ export function TopBar({ currentDeck, decks }: Props) {
       <nav className="ml-auto flex shrink-0 items-center gap-1">
         {currentDeck ? (
           <>
-            <NavTab to={`/deck/${currentDeck.id}`} end>
-              Practice
-            </NavTab>
-            <NavTab to={`/deck/${currentDeck.id}/review`}>Review</NavTab>
+            <NavTab to={`/deck/${currentDeck.id}`} end label="Practice" icon={<PenLine size={13} />} />
+            <NavTab
+              to={`/deck/${currentDeck.id}/review`}
+              label="Review"
+              icon={<ClipboardCheck size={13} />}
+            />
             {currentDeck.guide ? <GuideTab guide={currentDeck.guide} /> : null}
           </>
         ) : null}
@@ -143,7 +145,8 @@ function GuideTab({ guide }: { guide: string }) {
       target="_blank"
       rel="noopener noreferrer"
       title="Open the study guide in a new tab"
-      className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors hover:bg-[color:var(--bg-panel-hi)]"
+      aria-label="Guide"
+      className="flex items-center gap-1.5 rounded-md px-2 py-1.5 sm:px-3 text-xs uppercase tracking-[0.1em] transition-colors hover:bg-[color:var(--bg-panel-hi)]"
       style={{
         color: 'var(--text-secondary)',
         fontFamily: 'JetBrains Mono, ui-monospace, monospace',
@@ -155,21 +158,25 @@ function GuideTab({ guide }: { guide: string }) {
   );
 }
 
+/** Icon only on a phone, where three words would leave the deck name no room. */
 function NavTab({
   to,
   end,
-  children,
+  label,
+  icon,
 }: {
   to: string;
   end?: boolean;
-  children: React.ReactNode;
+  label: string;
+  icon: React.ReactNode;
 }) {
   return (
     <NavLink
       to={to}
       end={end}
+      aria-label={label}
       className={({ isActive }) =>
-        `rounded-md px-3 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors ${
+        `rounded-md px-2 py-1.5 sm:px-3 text-xs uppercase tracking-[0.1em] transition-colors ${
           isActive ? '' : 'hover:bg-[color:var(--bg-panel-hi)]'
         }`
       }
@@ -179,7 +186,8 @@ function NavTab({
         fontFamily: 'JetBrains Mono, ui-monospace, monospace',
       })}
     >
-      {children}
+      <span className="sm:hidden">{icon}</span>
+      <span className="hidden sm:inline">{label}</span>
     </NavLink>
   );
 }

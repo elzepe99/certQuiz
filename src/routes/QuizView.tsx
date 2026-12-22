@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { RotateCcw, ArrowRight, Eraser, Zap } from 'lucide-react';
+import { RotateCcw, ArrowRight, Eraser, LayoutGrid, X, Zap } from 'lucide-react';
 import { TopBar } from '@/components/TopBar';
 import { StatusScreen } from '@/components/StatusScreen';
 import { QuestionMap } from '@/components/QuestionMap';
@@ -41,6 +41,11 @@ export function QuizView() {
   const { setIdx, count, start, end, size } = useSetInfo();
 
   const [paneTab, setPaneTab] = useState<RightPaneId>('comments');
+
+  // On a phone the left sidebar opens over the question. Picking a question
+  // closes it, since that is what it was opened for.
+  const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => setNavOpen(false), [idx, deckId]);
 
   useEffect(() => {
     if (deckLoad.status === 'ready') {
@@ -121,12 +126,24 @@ export function QuizView() {
       <div className="grid h-[calc(100vh-60px)] grid-cols-1 md:grid-cols-[300px_1fr] xl:grid-cols-[300px_1fr_340px]">
         {/* Left sidebar */}
         <aside
-          className="hidden overflow-y-auto border-r p-5 md:block"
+          id="deck-nav"
+          className={`overflow-y-auto border-r p-5 md:static md:z-auto md:block ${
+            navOpen ? 'fixed inset-x-0 bottom-0 top-[60px] z-50' : 'hidden'
+          }`}
           style={{
             background: 'var(--bg-panel)',
             borderColor: 'var(--border-subtle)',
           }}
         >
+          <button
+            type="button"
+            onClick={() => setNavOpen(false)}
+            className="mb-3 flex w-full items-center justify-between rounded-[8px] border px-3 py-2.5 text-[13px] md:hidden"
+            style={{ borderColor: 'var(--border-default)', color: 'var(--text-primary)' }}
+          >
+            Back to question
+            <X size={14} />
+          </button>
           {/* Deck progress card */}
           <div
             className="rounded-[12px] border p-3.5"
@@ -287,6 +304,21 @@ export function QuizView() {
           />
           {/* data-rush-zone: what the Jackpot Rush streak lights may warp. */}
           <div className="relative" data-rush-zone>
+            <button
+              type="button"
+              onClick={() => setNavOpen(true)}
+              aria-expanded={navOpen}
+              aria-controls="deck-nav"
+              className="mb-4 flex items-center gap-2 rounded-[8px] border px-3 py-2.5 text-[13px] font-medium md:hidden"
+              style={{
+                background: 'var(--bg-panel)',
+                borderColor: 'var(--border-default)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <LayoutGrid size={14} />
+              Questions and sets
+            </button>
             <Breadcrumbs
               deckName={deckLoad.deck.shortName}
               cat={q._cat || 'General'}

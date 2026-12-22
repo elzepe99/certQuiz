@@ -880,8 +880,9 @@ html { scroll-behavior: smooth; }
       <h4>2.2 &middot; Structured errors &mdash; five deck items</h4>
       <p>Return the failure <strong>as a tool result with <code>isError: true</code></strong>, carrying an <code>errorCategory</code> (transient / validation /
       permission / business), an <code>isRetryable</code> flag and a readable message. MCP separates two
-      channels: a <strong>malformed request</strong> is a JSON-RPC protocol error; an <strong>API
-      failure or business rule</strong> is a tool result with <code>isError</code>. And <strong>a valid empty result is not an error</strong> &mdash; "no
+      channels: an <strong>unknown tool</strong> or a request that breaks the tools/call structure is a
+      JSON-RPC protocol error; a <strong>missing or invalid tool argument</strong>, an <strong>API
+      failure</strong> or a business rule is a tool result with <code>isError</code>. And <strong>a valid empty result is not an error</strong> &mdash; "no
       orders found" is a successful query.</p>
 
       <h4>2.3 &middot; How many tools, and <code>tool_choice</code> &mdash; not in the deck</h4>

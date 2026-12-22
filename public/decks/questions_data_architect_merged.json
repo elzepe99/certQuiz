@@ -995,9 +995,16 @@
     "optionC": "Insert the order in another custom object and use Batch Apex to move the records to Service_Order__c object.",
     "optionD": "Change the lookup configuration to \"Clear the value of this field\" when lookup record is deleted.",
     "optionE": "",
-    "correct": "B",
-    "explanation": "Bulk API serial mode is the recommendation. Serial mode processes one batch at a time, preventing the parent-record lock contention that the weekly Vehicle and Service History sync hits within its short window, and it does so without changing the data model or adding a step.\nWhy the other options are wrong:\nOption A (Bulk API parallel mode) — parallel batches touching the same Vehicle parents are what cause the locking.\nOption C (insert into another object, move with batch Apex) — adds needless complexity and a second pass, and the same parent locks occur during the move.\nOption D (change the lookup's delete behaviour) — addresses what happens on deletion, not load-time locking.\nReferences:\nhttps://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/asynch_api_planning_guidelines.htm\nhttps://developer.salesforce.com/docs/atlas.en-us.salesforce_large_data_volumes_bp.meta/salesforce_large_data_volumes_bp/ldv_deployments_best_practices_api_loading_data.htm",
-    "_cat": "Data Migration"
+    "correct": "D",
+    "explanation": "Changing the lookup configuration to \"Clear the value of this field\" when the lookup record is deleted avoids the locks without slowing the load. Salesforce's record locking guide says that inserting a child record, or changing its lookup value, locks the parent only if the lookup is not set to clear the field when the parent is deleted. With that setting, many Service History records can load in parallel without waiting for the same Vehicle.\nIt does not remove every lock. Updating a Vehicle still locks that Vehicle, so it also helps to sort the Service History records by Vehicle, which keeps records with the same parent in the same batch.\nWhy the other options are wrong:\nOption A (Bulk API parallel mode) — parallel is already the default, and it is what lets two batches compete for the same Vehicle.\nOption B (Bulk API serial mode) — reduces lock contention, but Salesforce warns that it increases processing time. The question asks for no effect on performance, and there are only two hours. It is the fallback when time allows.\nOption C (insert into another object, then move with Batch Apex) — adds a second pass, and the final insert takes the same locks.\nReferences:\nhttps://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/asynch_api_planning_guidelines.htm\nhttps://developer.salesforce.com/docs/atlas.en-us.salesforce_large_data_volumes_bp.meta/salesforce_large_data_volumes_bp/ldv_deployments_best_practices_api_loading_data.htm\nhttps://resources.docs.salesforce.com/rel1/doc/en-us/static/pdf/SF_Record-Locking-Cheatsheet_web.pdf",
+    "_cat": "Data Migration",
+    "corrected": {
+      "date": "2026-12-22",
+      "via": "validation",
+      "note": "Serial mode avoids locks by taking longer, and the question rules out a performance cost. Salesforce's record locking guide says a lookup set to clear its value does not lock the parent when child records are loaded.",
+      "from": "B",
+      "to": "D"
+    }
   },
   {
     "id": "9c969490",

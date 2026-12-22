@@ -311,6 +311,16 @@ export function saveProgress(deckId: string, p: DeckProgress) {
   writeJson(PROGRESS_KEY(deckId), p);
 }
 
+/** Whether anything is saved for a deck, without fetching the deck to find out. */
+export function hasSavedProgress(deckId: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(PROGRESS_KEY(deckId)) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function clearProgress(deckId: string) {
   if (typeof window === 'undefined') return;
   window.localStorage.removeItem(PROGRESS_KEY(deckId));

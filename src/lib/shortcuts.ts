@@ -7,6 +7,30 @@ type Handlers = {
   onShowShortcuts?: () => void;
 };
 
+/**
+ * Whether the reader last moved around with Tab, as opposed to the mouse or the
+ * number keys. Not `:focus-visible`: that turns true on a mouse-clicked button
+ * as soon as any key is pressed, so click-then-Enter would un-pick the option
+ * just clicked instead of submitting it.
+ */
+let tabbing = false;
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', () => (tabbing = false), true);
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Tab') tabbing = true;
+      else if (/^[1-9]$/.test(e.key)) tabbing = false;
+    },
+    true,
+  );
+}
+
+/** True when Enter should press the control the reader tabbed to, not run a shortcut. */
+export function isKeyboardFocusedControl(target: EventTarget | null): boolean {
+  return tabbing && target instanceof HTMLElement && target.matches('button, a[href]');
+}
+
 export function useShortcuts({ onFinish, onShowShortcuts }: Handlers) {
   const submit = useQuiz((s) => s.submit);
   const next = useQuiz((s) => s.next);
@@ -31,7 +55,6 @@ export function useShortcuts({ onFinish, onShowShortcuts }: Handlers) {
       const q = state.questions[idx];
       if (!q) return;
       const isAnswered = !!state.progress.submitted[idx];
-      const hasSel = !!state.progress.answers[idx];
       // Same source as ActionBar's "Finish set" button, so Enter and the button
       // can never disagree about where the set ends.
       const isLast = idx === state.setInfo().end - 1;
@@ -52,9 +75,10 @@ export function useShortcuts({ onFinish, onShowShortcuts }: Handlers) {
 
       switch (e.key) {
         case 'Enter':
+          if (isKeyboardFocusedControl(e.target)) return;
           e.preventDefault();
           if (!isAnswered) {
-            if (hasSel) submit();
+            submit(); // ignored by the store until enough options are picked
           } else if (isLast) {
             onFinish();
           } else {

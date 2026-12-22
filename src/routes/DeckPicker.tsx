@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useMemo, useState } from 'react';
 import { TopBar } from '@/components/TopBar';
 import { loadDeckQuestions, useManifest } from '@/lib/decks';
-import { loadOrderedProgress } from '@/lib/storage';
+import { hasSavedProgress, loadOrderedProgress } from '@/lib/storage';
 import { setBoundaries, setIndexOf } from '@/lib/sets';
 import { isCorrect } from '@/lib/quiz';
 import type { DeckMeta } from '@/types';
@@ -54,14 +54,15 @@ export function DeckPicker() {
     setPage(1);
   }, [query]);
 
-  // Only compute progress for the decks currently on screen — avoids fetching
-  // every deck file up front, which does not scale as the catalog grows.
+  // Only compute progress for decks on screen that have some saved. A deck file
+  // is around 300 KB, and one never opened has nothing to summarise.
   useEffect(() => {
     if (manifest.status !== 'ready' || visibleDecks.length === 0) return;
     let cancelled = false;
     (async () => {
       for (const deck of visibleDecks) {
         if (cancelled) return;
+        if (!hasSavedProgress(deck.id)) continue;
         try {
           const raw = await loadDeckQuestions(deck);
           const { progress: p, questions: qs } = loadOrderedProgress(deck.id, raw);
